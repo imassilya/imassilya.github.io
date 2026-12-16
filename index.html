@@ -25,6 +25,7 @@
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
+  html, body { overflow-x: hidden; }
   body { overflow-x: clip; margin: 0; background: var(--black); color: var(--text); font: 17px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
   a { color: var(--white); }
   a:focus-visible, button:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; border-radius: 6px; }
@@ -135,7 +136,7 @@
   @media (max-width: 700px) { .facts { grid-template-columns: 1fr; gap: 18px; } }
 
   /* ---------- Боты ---------- */
-  .bots { padding-top: 40px; }
+  .bots { padding-top: 40px; overflow: hidden; }
   .bots > .wrap > h2, .bots > .wrap > .lead { display: none; }
   .bot { display: grid; grid-template-columns: 1fr 360px; gap: 64px; padding: 88px 0; border-top: 1px solid var(--line); align-items: center; }
   .bot.flip { grid-template-columns: 360px 1fr; }
