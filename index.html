@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>imass — автоматизация малого бизнеса: Telegram-боты, CRM, отчёты</title>
+<meta name="description" content="Telegram-боты и Mini App для малого бизнеса: онлайн-запись с напоминаниями, приём заявок в Google Таблицу, магазин, платная подписка, ИИ-консультант, боты ВКонтакте, чат на сайте, отчёты, связка с CRM и мониторинг цен. Под ключ, с установкой на сервер.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230b0b0c%22/%3E%3Cg%20transform%3D%22translate%289.6%209.6%29%20scale%28.7%29%22%20fill%3D%22none%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2211%22%20r%3D%227%22%20fill%3D%22%232aabee%22/%3E%3Crect%20x%3D%226%22%20y%3D%2222%22%20width%3D%2212%22%20height%3D%2237%22%20rx%3D%226%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2222%22%20width%3D%2214%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2232%22%20width%3D%2222%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2242%22%20width%3D%2228%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2252%22%20width%3D%2234%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22%232aabee%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  /* ===== Токены: см. DESIGN.md ===== */
+  :root {
+    --black: #000;                      /* фон сайта */
+    --white: #fff;                      /* заголовки, кнопки */
+    --text: rgba(255,255,255,.86);      /* основной текст */
+    --muted: rgba(255,255,255,.58);     /* второстепенный текст */
+    --line: rgba(255,255,255,.14);      /* разделители */
+    --surface: #111214;                 /* приподнятые блоки */
+    /* переписки — тёмная тема Telegram */
+    --tg-bg: #0e1621; --tg-head: #17212b; --tg-in: #182533; --tg-out: #2b5278; --tg-key: #2b5278; --tg-link: #6ab3f3;
+    --staff: #3a3220;
+    --font: Onest, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { overflow-x: hidden; }
+  body { overflow-x: clip; margin: 0; background: var(--black); color: var(--text); font: 17px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: var(--white); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; border-radius: 6px; }
+  h1, h2, h3 { color: var(--white); line-height: 1.1; margin: 0; letter-spacing: -0.025em; font-weight: 800; }
+  h2 { font-size: clamp(32px, 4.6vw, 56px); }
+  h3 { font-size: clamp(22px, 2.4vw, 30px); font-weight: 600; letter-spacing: -0.015em; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+  section { padding: 120px 0; }
+  .lead { color: var(--muted); max-width: 60ch; margin: 18px 0 0; font-size: 18px; }
+  .hidden { display: none !important; }
+  section[id], article[id] { scroll-margin-top: 72px; }
+
+  .btn { display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer; text-decoration: none;
+    background: var(--white); color: #000; font: 600 16px var(--font); padding: 13px 24px; border-radius: 999px; transition: opacity .2s; }
+  .btn:hover { opacity: .82; }
+  .btn.ghost { background: transparent; color: var(--white); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5); }
+  .btn.ghost:hover { opacity: 1; box-shadow: inset 0 0 0 1.5px var(--white); }
+
+  /* ---------- Шапка ---------- */
+  nav { position: fixed; inset: 0 0 auto; z-index: 30; transition: background .3s; }
+  nav.solid { background: rgba(0,0,0,.82); backdrop-filter: blur(10px); }
+  nav .bar { display: flex; align-items: center; gap: 28px; height: 72px; padding: 0 clamp(20px, 4vw, 48px); }
+  nav .logo { display: flex; align-items: center; margin-right: auto; line-height: 0; }
+  nav .logo-svg { height: 28px; width: auto; display: block; }
+  nav a.l { color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav a.l:hover { color: var(--white); }
+  nav .btn { padding: 8px 18px; font-size: 14px; }
+  @media (max-width: 980px) { nav a.l { display: none; } }
+
+  /* ---------- Первый экран: слайды на весь экран ---------- */
+  .hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; color: var(--white); padding: 0; }
+  .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease; }
+  .slide.on { opacity: 1; }
+  .slide img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.08);
+    transition: transform 7s ease-out; filter: saturate(.85) contrast(1.05); }
+  .slide.on img { transform: scale(1); }
+  .slide::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,.35) 35%, rgba(0,0,0,.4) 65%, rgba(0,0,0,.75) 100%); }
+  .slide .cap { position: absolute; inset: 0; z-index: 2; display: grid; place-content: end center; text-align: center;
+    padding: 0 20px calc(clamp(22px, 4vh, 40px) + 70px); }
+  .slide .word { font-size: clamp(22px, 2.4vw, 32px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin: 0;
+    transform: translateY(20px); opacity: 0; transition: transform .9s cubic-bezier(.2,.7,.2,1) .2s, opacity .9s .2s; }
+  .slide .what { font-size: clamp(15px, 1.3vw, 17px); color: rgba(255,255,255,.82); margin: 6px auto 0; max-width: 46ch;
+    transform: translateY(14px); opacity: 0; transition: transform .9s cubic-bezier(.2,.7,.2,1) .35s, opacity .9s .35s; }
+  .hero-main { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; text-align: center;
+    padding: 72px 20px 22vh; pointer-events: none; }
+  .hero-main h1 { font-size: clamp(40px, min(7vw, 10vh), 108px); letter-spacing: -0.045em; line-height: .98; max-width: 15ch;
+    text-shadow: 0 2px 30px rgba(0,0,0,.35); }
+  .hero-main p { font-size: clamp(16px, 1.5vw, 19px); color: rgba(255,255,255,.88); max-width: 50ch; margin: 22px 0 0; }
+  .hero-main .slogan { margin: 18px 0 0; font-size: clamp(18px, 1.9vw, 26px); font-weight: 600; letter-spacing: -0.015em; color: #fff; }
+  .slogan .sdot { display: inline-block; width: .28em; height: .28em; border-radius: 50%; background: var(--accent); margin-left: .08em; }
+  .hero-main .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 30px; pointer-events: auto; }
+  .hero-main .btn.ghost { background: rgba(0,0,0,.25); }
+  @media (max-width: 700px) { .hero-main { padding-bottom: 26vh; } .hero-main p:not(.slogan) { display: none; } }
+  .slide.on .word, .slide.on .what { transform: none; opacity: 1; }
+
+  .hero-foot { position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; display: flex; align-items: flex-end; gap: 24px;
+    padding: 0 clamp(20px, 4vw, 48px) clamp(22px, 4vh, 40px); }
+  .count { font-weight: 800; font-size: clamp(28px, 3vw, 40px); letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .count small { font-size: 13px; font-weight: 500; opacity: .6; letter-spacing: 0; margin-left: 4px; vertical-align: top; }
+  .ctrl { display: flex; gap: 6px; }
+  .ctrl button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: rgba(0,0,0,.15);
+    color: var(--white); cursor: pointer; font: 16px/1 var(--font); display: grid; place-items: center; }
+  .ctrl button:hover { border-color: var(--white); }
+  .bar-prog { width: 90px; height: 2px; background: rgba(255,255,255,.25); align-self: center; overflow: hidden; }
+  .bar-prog i { display: block; height: 100%; width: 0; background: var(--white); }
+  .social { margin-left: auto; display: flex; gap: 22px; font-size: 14px; }
+  .social a { color: rgba(255,255,255,.8); text-decoration: none; }
+  .social a:hover { color: var(--white); }
+  .scroll-hint { display: none; position: absolute; z-index: 5; left: 50%; bottom: clamp(26px, 4.5vh, 44px); transform: translateX(-50%);
+    font-size: 13px; color: rgba(255,255,255,.7); text-decoration: none; }
+  @media (max-width: 700px) {
+    .social { display: none; }
+    .bar-prog { display: none; }
+    .scroll-hint { display: none; }
+    .ctrl { margin-left: auto; }
+  }
+
+  /* ---------- Переход: карточки на чёрном ---------- */
+  .intro { padding: 140px 0 120px; overflow: hidden; }
+  .cards { display: flex; justify-content: center; gap: clamp(14px, 2.4vw, 34px); align-items: flex-start; padding: 0 20px; }
+  .card { width: clamp(150px, 15vw, 210px); flex: none; text-decoration: none; color: inherit; will-change: transform; }
+  .card:nth-child(1) { margin-top: 40px; }
+  .card:nth-child(2) { margin-top: 0; }
+  .card:nth-child(3) { margin-top: 70px; }
+  .card:nth-child(4) { margin-top: 20px; }
+  .card:nth-child(5) { margin-top: 90px; }
+  .card .pic { position: relative; aspect-ratio: 3 / 4.4; overflow: hidden; border-radius: 4px; background: #1a1a1a; }
+  .card .pic img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.85); transition: transform .6s; }
+  .card:hover .pic img { transform: scale(1.05); }
+  .card .note { position: absolute; left: 8px; right: 8px; bottom: 8px; background: rgba(24,37,51,.94); color: #fff;
+    border-radius: 10px; padding: 7px 9px; font-size: 12px; line-height: 1.35; }
+  .card .note b { display: block; font-size: 11px; font-weight: 600; color: var(--tg-link); }
+  .card .num { display: block; text-align: center; margin-top: 16px; font-size: clamp(24px, 2.6vw, 36px); font-weight: 800;
+    color: rgba(255,255,255,.22); letter-spacing: -0.03em; transition: color .3s; }
+  .card .lbl { display: block; text-align: center; font-size: 14px; color: var(--muted); }
+  .card:hover .num, .card:focus-visible .num { color: var(--white); }
+  @media (max-width: 860px) {
+    .cards { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+    .card { scroll-snap-align: center; width: 58vw; max-width: 230px; }
+    .card:nth-child(n) { margin-top: 0; }
+  }
+  .intro-text { text-align: center; max-width: 760px; margin: 96px auto 0; padding: 0 24px; }
+  .intro-text h2 { font-size: clamp(34px, 5vw, 64px); }
+  .intro-text p { color: var(--muted); font-size: 18px; margin: 22px auto 0; max-width: 54ch; }
+  .intro-text .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; max-width: 900px; margin: 72px auto 0; padding: 0 24px;
+    text-align: left; font-size: 15px; color: var(--muted); }
+  .facts div { border-top: 1px solid var(--line); padding-top: 16px; }
+  .facts b { display: block; color: var(--white); font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+  @media (max-width: 700px) { .facts { grid-template-columns: 1fr; gap: 18px; } }
+
+  /* ---------- Боты ---------- */
+  .bots { padding-top: 40px; overflow: hidden; }
+  .bots > .wrap > h2, .bots > .wrap > .lead { display: none; }
+  .bot { display: grid; grid-template-columns: 1fr 360px; gap: 64px; padding: 88px 0; border-top: 1px solid var(--line); align-items: center; }
+  .bot.flip { grid-template-columns: 360px 1fr; }
+  .bot.flip .info { order: 2; }
+  .bot .kind { font-size: 14px; color: var(--muted); margin-bottom: 14px; display: flex; gap: 14px; align-items: baseline; }
+  .bot .kind::before { content: attr(data-n); font-weight: 800; font-size: 15px; color: var(--white); }
+  .bot .task { margin: 16px 0 22px; color: var(--muted); max-width: 56ch; }
+  .bot ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+  .bot li { padding-left: 24px; position: relative; }
+  .bot li::before { content: ""; position: absolute; left: 2px; top: 12px; width: 12px; height: 1.5px; background: rgba(255,255,255,.6); }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 24px; }
+  .stack span { font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .try { margin-top: 26px; display: flex; gap: 10px; flex-wrap: wrap; }
+  @media (max-width: 900px) {
+    .bot, .bot.flip { grid-template-columns: 1fr; gap: 36px; padding: 64px 0; }
+    .bot.flip .info { order: 0; }
+  }
+
+  /* Переписка в стиле тёмной темы Telegram */
+  .chat { background: var(--tg-bg); border-radius: 22px; padding: 16px 12px; display: flex; flex-direction: column; gap: 6px;
+    font-size: 14.5px; line-height: 1.4; color: #e9eef3; box-shadow: 0 0 0 1px var(--line); }
+  .chat .who { display: flex; align-items: center; gap: 10px; background: var(--tg-head); margin: -16px -12px 10px;
+    padding: 10px 14px; border-radius: 22px 22px 0 0; font-weight: 600; font-size: 15px; }
+  .chat .who i { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-style: normal;
+    background: #2f6ea5; font-size: 16px; }
+  .chat .who small { display: block; font-weight: 400; color: #7f91a4; font-size: 12.5px; }
+  .m { max-width: 86%; padding: 7px 11px; border-radius: 14px; white-space: pre-line; }
+  .m.in { background: var(--tg-in); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .m.out { background: var(--tg-out); align-self: flex-end; border-bottom-right-radius: 4px; }
+  .m.staff { background: var(--staff); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .kb { display: grid; gap: 4px; align-self: flex-start; width: 86%; }
+  .kb.cols2 { grid-template-columns: 1fr 1fr; }
+  .kb.cols3 { grid-template-columns: 1fr 1fr 1fr; }
+  .kb span { background: rgba(43,82,120,.55); border-radius: 9px; text-align: center; padding: 6px 4px; font-size: 13.5px; color: #fff; }
+  .chat .sep { align-self: center; font-size: 12.5px; background: rgba(255,255,255,.1); color: #c9d3dd; padding: 2px 10px; border-radius: 10px; margin: 6px 0; }
+
+  /* Живая Mini App */
+  .phone-col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .phone { width: 320px; height: 640px; border-radius: 46px; background: #1b1b1d; padding: 11px; position: relative;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 40px 80px -30px rgba(0,0,0,.9); }
+  .phone iframe { width: 100%; height: 100%; border: 0; border-radius: 36px; background: #fff; display: block; }
+  .phone-note { font-size: 14px; color: var(--muted); text-align: center; max-width: 300px; }
+  @media (max-width: 900px) { .phone { width: 290px; height: 580px; } }
+
+  /* ---------- Интеграции ---------- */
+  #integrations { border-top: 1px solid var(--line); }
+  .feat { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; margin-top: 56px; }
+  .feat > div { display: grid; grid-template-columns: 220px 1fr; gap: 20px; padding: 24px 0; border-top: 1px solid var(--line); }
+  .feat b { color: var(--white); font-size: 18px; font-weight: 600; }
+  .feat p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  @media (max-width: 960px) { .feat { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .feat > div { grid-template-columns: 1fr; gap: 6px; } }
+
+  /* ---------- Цены ---------- */
+  .prices { background: var(--surface); }
+  .price-table { width: 100%; border-collapse: collapse; margin-top: 48px; font-size: 16px; }
+  .price-table th { text-align: left; font-size: 13px; color: var(--muted); font-weight: 500; padding: 0 16px 14px 0; border-bottom: 1px solid rgba(255,255,255,.4); }
+  .price-table td { padding: 20px 16px 20px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .price-table td b { color: var(--white); font-weight: 600; }
+  .price-table td:nth-child(2) { color: var(--muted); font-size: 15px; }
+  .price-table td:nth-child(3), .price-table td:nth-child(4) { white-space: nowrap; }
+  .price-table td:last-child { color: var(--white); font-weight: 600; text-align: right; padding-right: 0; }
+  .price-table th:last-child { text-align: right; padding-right: 0; }
+  @media (max-width: 700px) {
+    .price-table thead { display: none; }
+    .price-table tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .price-table td { border: 0; padding: 0; }
+    .price-table td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+    .price-table td:nth-child(3) { grid-column: 1; grid-row: 3; color: var(--muted); font-size: 14px; }
+    .price-table td:nth-child(4) { grid-column: 2; grid-row: 1; }
+  }
+
+  /* ---------- Как работаю ---------- */
+  .steps ol { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; counter-reset: s; }
+  .steps li { counter-increment: s; border-top: 1px solid var(--line); padding-top: 20px; }
+  .steps li::before { content: "0" counter(s); font-weight: 800; font-size: 44px; letter-spacing: -0.04em; color: rgba(255,255,255,.22);
+    display: block; margin-bottom: 14px; line-height: 1; }
+  .steps li b { display: block; color: var(--white); font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+  .steps li p { margin: 0; font-size: 15.5px; color: var(--muted); }
+  @media (max-width: 900px) { .steps ol { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .steps ol { grid-template-columns: 1fr; } }
+
+  /* ---------- Контакты: снова фото на весь экран ---------- */
+  .contact { position: relative; min-height: 92svh; display: grid; place-items: center; text-align: center; overflow: hidden; }
+  .contact > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.8); }
+  .contact::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #000 0%, rgba(0,0,0,.55) 30%, rgba(0,0,0,.6) 70%, #000 100%); z-index: 1; }
+  .contact .wrap { position: relative; z-index: 2; }
+  .contact .big { font-size: clamp(44px, 6.5vw, 96px); font-weight: 800; letter-spacing: -0.045em; line-height: .95; color: var(--white); margin: 0 0 28px; }
+  .contact h2 { font-size: clamp(32px, 4.2vw, 56px); font-weight: 800; max-width: 20ch; margin: 0 auto; }
+  .contact .lead { margin: 20px auto 36px; color: rgba(255,255,255,.82); font-size: clamp(18px, 1.5vw, 21px); }
+  .contact .mail-text { margin: 22px 0 0; color: rgba(255,255,255,.7); font-size: 15px; user-select: all; }
+  .contact .actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  footer { padding: 28px 0 40px; color: var(--muted); font-size: 13.5px; }
+  footer .wrap { display: flex; gap: 20px; justify-content: space-between; flex-wrap: wrap; }
+
+  /* ===== Цвет: у каждого бота свой оттенок из его фото, общий акцент — синий Telegram ===== */
+  :root { --accent: #2aabee; --accent-h: #1e96d4;
+    --c1: #e0a46a; --c2: #8f9bff; --c3: #74c79a; --c4: #f2895c; --c5: #ec8fb8; }
+  .btn { background: var(--accent); color: #fff; }
+  .btn:hover { opacity: 1; background: var(--accent-h); }
+  .btn.wa { background: #25d366; color: #06301a; }
+  .btn.wa:hover { background: #1ebe5a; }
+  #bot-coffee, .card:nth-child(1) { --c: var(--c1); }
+  #bot-subscription, .card:nth-child(2) { --c: var(--c2); }
+  #bot-shop, .card:nth-child(3) { --c: var(--c3); }
+  #bot-leads, .card:nth-child(4) { --c: var(--c4); }
+  #bot-salon, .card:nth-child(5) { --c: var(--c5); }
+
+  .intro { background:
+      radial-gradient(45% 35% at 15% 25%, rgba(224,164,106,.20), transparent 70%),
+      radial-gradient(40% 35% at 85% 35%, rgba(143,155,255,.18), transparent 70%),
+      radial-gradient(50% 40% at 50% 95%, rgba(42,171,238,.16), transparent 70%), #000; }
+  .card .num { color: var(--c); opacity: .55; }
+  .card:hover .num, .card:focus-visible .num { color: var(--c); opacity: 1; }
+  .card .note b { color: var(--c); }
+  .card .pic { box-shadow: 0 30px 60px -25px color-mix(in srgb, var(--c) 60%, transparent); }
+
+  .bot { position: relative; isolation: isolate; }
+  .bot::before { content: ""; position: absolute; z-index: -1; inset: 0 -12vw; pointer-events: none;
+    background: radial-gradient(45% 65% at 78% 50%, color-mix(in srgb, var(--c) 42%, transparent), transparent 75%); }
+  .bot.flip::before { background: radial-gradient(45% 65% at 22% 50%, color-mix(in srgb, var(--c) 42%, transparent), transparent 75%); }
+  .bot .kind::before { color: var(--c); }
+  .bot .kind { color: color-mix(in srgb, var(--c) 70%, #fff); }
+  .bot li::before { background: var(--c); height: 2px; }
+  .stack span { border-color: color-mix(in srgb, var(--c) 45%, transparent); color: color-mix(in srgb, var(--c) 55%, #fff); }
+  .chat { box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent), 0 40px 80px -40px color-mix(in srgb, var(--c) 55%, transparent); }
+
+  #integrations { background: radial-gradient(50% 60% at 100% 0%, rgba(116,199,154,.14), transparent 70%), #000; }
+  .feat > div:nth-child(1) { --c: var(--c3); } .feat > div:nth-child(2) { --c: var(--c2); } .feat > div:nth-child(3) { --c: var(--accent); }
+  .feat > div:nth-child(4) { --c: var(--c4); } .feat > div:nth-child(5) { --c: var(--c5); } .feat > div:nth-child(6) { --c: var(--c1); }
+  .feat > div { border-top-color: color-mix(in srgb, var(--c) 45%, transparent); }
+  .feat b::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--c); margin-right: 10px; vertical-align: 2px; }
+
+  .more { background: linear-gradient(160deg, #1d1410 0%, #120d0b 60%, #000 100%); }
+  .more .feat > div:nth-child(1) { --c: var(--c2); } .more .feat > div:nth-child(2) { --c: #5b8cff; }
+  .more .feat > div:nth-child(3) { --c: var(--accent); } .more .feat > div:nth-child(4) { --c: var(--c1); }
+  .more .feat > div:nth-child(5) { --c: var(--c3); } .more .feat > div:nth-child(6) { --c: var(--c4); }
+  .more .feat > div:nth-child(7) { --c: var(--c5); }
+
+  .prices { background: linear-gradient(160deg, #0b1a2e 0%, #10223b 55%, #0a1424 100%); }
+  .price-table td:last-child { color: #7cc9f5; }
+  .prices .note { color: var(--muted); font-size: 15px; margin: 22px 0 0; max-width: 70ch; }
+  .price-table th { border-bottom-color: rgba(124,201,245,.5); }
+
+  .steps { background: radial-gradient(50% 60% at 0% 100%, rgba(236,143,184,.14), transparent 70%), #000; }
+  .steps li:nth-child(1) { --c: var(--c1); } .steps li:nth-child(2) { --c: var(--c2); }
+  .steps li:nth-child(3) { --c: var(--c3); } .steps li:nth-child(4) { --c: var(--c4); }
+  .steps li::before { color: var(--c); }
+  .steps li { border-top-color: color-mix(in srgb, var(--c) 50%, transparent); }
+
+  .contact::before { background: linear-gradient(180deg, #000 0%, rgba(40,20,10,.55) 30%, rgba(10,30,60,.6) 70%, #000 100%); }
+
+  /* ---------- Без анимаций, если так настроено в системе ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .slide, .slide img, .slide .word, .slide .what { transition: none !important; }
+    .slide img { transform: none !important; }
+    .card { transform: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="bar">
+    <a class="logo" href="#top" aria-label="imass — на главную"><svg class="logo-svg" role="img" aria-label="imass" viewBox="0 0 379 100" fill="none"><rect x="8.0625" y="17.75" width="29.5625" height="10.75" rx="5.375" fill="#fff"/><rect x="8.0625" y="36.5625" width="45.6875" height="10.75" rx="5.375" fill="#fff"/><rect x="8.0625" y="55.375" width="59.125" height="10.75" rx="5.375" fill="#fff"/><rect x="8.0625" y="74.1875" width="72.5625" height="10.75" rx="5.375" fill="#2aabee"/><g transform="translate(115 0)"><circle cx="10" cy="19" r="9" fill="#2aabee"/><path d="M10 85V47M34 85V58a13 13 0 0 1 26 0V85M60 58a13 13 0 0 1 26 0V85M148 47V85" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><circle cx="129" cy="66" r="19" stroke="#fff" stroke-width="14"/><path d="M198 52C193 45 171 44 170 56C169 66 197 64 197 75C197 88 173 87 168 80 M245 52C240 45 218 44 217 56C216 66 244 64 244 75C244 88 220 87 215 80" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g></svg></a>
+    <a class="l" href="#bots">Боты</a>
+    <a class="l" href="#integrations">Интеграции</a>
+    <a class="l" href="#more">Не только Telegram</a>
+    <a class="l" href="#prices">Цены</a>
+    <a class="l" href="#how">Как работаю</a>
+    <a class="btn js-contact" href="#contact">Написать</a>
+  </div>
+</nav>
+
+<!-- ================= ПЕРВЫЙ ЭКРАН ================= -->
+<header class="hero" id="top" aria-roledescription="карусель" aria-label="Боты для разных видов бизнеса">
+  <div class="slide on" data-i="0">
+    <img src="https://images.unsplash.com/photo-1507915135761-41a0a222c709?auto=format&fit=crop&w=2000&q=70" alt="Бариста наливает молоко в капучино">
+    <div class="cap"><p class="word">Кофейня.</p><p class="what">Гость заказывает в Telegram, бариста получает заказ и жмёт «Готово».</p></div>
+  </div>
+  <div class="slide" data-i="1" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1511283408945-65a38c055808?auto=format&fit=crop&w=2000&q=70" alt="Человек читает телефон в сумерках" loading="lazy">
+    <div class="cap"><p class="word">Подписка.</p><p class="what">Оплата звёздами, личная ссылка в канал и напоминание о продлении.</p></div>
+  </div>
+  <div class="slide" data-i="2" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1765810005650-0f393e45b50c?auto=format&fit=crop&w=2000&q=70" alt="Полки с чаем и посудой в магазине" loading="lazy">
+    <div class="cap"><p class="word">Магазин.</p><p class="what">Каталог, корзина и доставка прямо в чате. Товары владелец добавляет сам.</p></div>
+  </div>
+  <div class="slide" data-i="3" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?auto=format&fit=crop&w=2000&q=70" alt="Квартира во время ремонта" loading="lazy">
+    <div class="cap"><p class="word">Ремонт.</p><p class="what">Заявки ночью и в выходные: анкета, менеджер, Google Таблица.</p></div>
+  </div>
+  <div class="slide" data-i="4" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=2000&q=70" alt="Мастер делает укладку в салоне" loading="lazy">
+    <div class="cap"><p class="word">Салон.</p><p class="what">Запись на свободное время и напоминание о визите за сутки и за 2 часа.</p></div>
+  </div>
+
+  <div class="hero-main">
+    <h1>Автоматизация малого бизнеса</h1>
+    <p class="slogan">Ставлю точку в рутине<span class="sdot" aria-hidden="true"></span></p>
+    <p>Боты, которые записывают клиентов, принимают заявки и заказы, берут оплату и напоминают о визите.</p>
+    <div class="actions">
+      <a class="btn" href="#bots">Посмотреть ботов</a>
+      <a class="btn ghost js-contact" href="#contact">Обсудить задачу</a>
+    </div>
+  </div>
+
+  <div class="hero-foot">
+    <div class="count" aria-live="polite"><span id="cur">01</span><small>/05</small></div>
+    <div class="bar-prog" aria-hidden="true"><i id="prog"></i></div>
+    <div class="ctrl">
+      <button type="button" id="prev" aria-label="Предыдущий слайд">←</button>
+      <button type="button" id="pause" aria-label="Остановить смену слайдов">❚❚</button>
+      <button type="button" id="next" aria-label="Следующий слайд">→</button>
+    </div>
+    <div class="social">
+      <a class="js-tg hidden" target="_blank" rel="noopener">Telegram</a>
+      <a class="js-wa hidden" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="js-mail hidden">Почта</a>
+      <a class="js-kwork hidden" target="_blank" rel="noopener">Kwork</a>
+    </div>
+  </div>
+  <a class="scroll-hint" href="#intro">Листайте вниз</a>
+</header>
+
+<!-- ================= ПЕРЕХОД ================= -->
+<section class="intro" id="intro">
+  <div class="cards" id="cards">
+    <a class="card" href="#bot-coffee" data-speed="0.10">
+      <div class="pic"><img src="https://images.unsplash.com/photo-1507915135761-41a0a222c709?auto=format&fit=crop&w=500&h=740&q=70" alt="" loading="lazy">
+        <div class="note"><b>Кофейня «Зерно»</b>Заказ №27 готов! Заберите у стойки</div></div>
+      <span class="num">01</span><span class="lbl">Mini App кофейни</span>
+    </a>
+    <a class="card" href="#bot-subscription" data-speed="0.22">
+      <div class="pic"><img src="https://images.unsplash.com/photo-1511283408945-65a38c055808?auto=format&fit=crop&w=500&h=740&q=70" alt="" loading="lazy">
+        <div class="note"><b>Клуб</b>Оплата получена. Ваша ссылка в канал</div></div>
+      <span class="num">02</span><span class="lbl">Платная подписка</span>
+    </a>
+    <a class="card" href="#bot-shop" data-speed="0.05">
+      <div class="pic"><img src="https://images.unsplash.com/photo-1765810005650-0f393e45b50c?auto=format&fit=crop&w=500&h=740&q=70" alt="" loading="lazy">
+        <div class="note"><b>Зерно &amp; Лист</b>Корзина: 3 270 ₽. Доставка бесплатно</div></div>
+      <span class="num">03</span><span class="lbl">Магазин</span>
+    </a>
+    <a class="card" href="#bot-leads" data-speed="0.18">
+      <div class="pic"><img src="https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?auto=format&fit=crop&w=500&h=740&q=70" alt="" loading="lazy">
+        <div class="note"><b>МастерДом</b>Заявка №14 · ремонт ванной, 6,5 м²</div></div>
+      <span class="num">04</span><span class="lbl">Приём заявок</span>
+    </a>
+    <a class="card" href="#bot-salon" data-speed="0.12">
+      <div class="pic"><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=500&h=740&q=70" alt="" loading="lazy">
+        <div class="note"><b>Салон «Лаванда»</b>Напоминаем: завтра в 15:00 стрижка</div></div>
+      <span class="num">05</span><span class="lbl">Онлайн-запись</span>
+    </a>
+  </div>
+
+  <div class="intro-text">
+    <h2>Пять готовых решений под типовые задачи</h2>
+    <p>Сотрудники получают всё в Telegram, владелец — отчёты и таблицы. В каждом боте роли «владелец» и «менеджер» и инструкция для персонала прямо в боте.</p>
+  </div>
+  <div class="facts">
+    <div><b>Роли сотрудников</b>Владелец и менеджеры, у каждого своё меню и инструкция</div>
+    <div><b>Интеграции</b>Google Таблицы, CRM, оплата</div>
+    <div><b>Под ключ</b>От сценария до запуска на сервере</div>
+  </div>
+</section>
+
+<!-- ================= БОТЫ ================= -->
+<section class="bots" id="bots">
+  <div class="wrap">
+    <h2>Боты</h2>
+    <p class="lead">Пять готовых решений под типовые задачи малого бизнеса. В каждом — уведомления сотрудникам, роли «владелец» и «менеджер», инструкция для персонала прямо в боте. Компании в примерах вымышлены, функции настоящие.</p>
+
+    <article class="bot" id="bot-coffee">
+      <div class="info">
+        <div class="kind" data-n="01">Mini App · кофейня</div>
+        <h3>Меню кофейни внутри Telegram</h3>
+        <p class="task">Гость открывает меню прямо в чате, собирает заказ и выбирает самовывоз ко времени или доставку. Бариста получает заказ в Telegram и одной кнопкой сообщает, что напиток готов.</p>
+        <ul>
+          <li>Каталог с категориями и поиском, корзина, оформление в два шага</li>
+          <li>Подстраивается под светлую и тёмную тему Telegram</li>
+          <li>Бот сам пересчитывает сумму — подменить цену в приложении нельзя</li>
+          <li>Статусы заказа, уведомления клиенту, выручка и хиты недели для владельца</li>
+        </ul>
+        <div class="stack"><span>Telegram Mini App</span><span>JavaScript</span><span>Python</span><span>aiogram 3</span><span>SQLite</span></div>
+        <div class="try"><a class="btn ghost" href="/coffee-menu/" target="_blank" rel="noopener">Открыть меню в браузере</a>
+          <a class="btn js-bot hidden" data-bot="coffee" target="_blank" rel="noopener">Попробовать в Telegram</a></div>
+      </div>
+      <div class="phone-col">
+        <div class="phone"><iframe src="/coffee-menu/" title="Живое демо: Mini App меню кофейни" loading="lazy"></iframe></div>
+        <div class="phone-note">Это работает по-настоящему: добавьте напитки в корзину и оформите заказ.</div>
+      </div>
+    </article>
+
+    <article class="bot flip" id="bot-subscription">
+      <div class="info">
+        <div class="kind" data-n="02">Бот · закрытый канал</div>
+        <h3>Платная подписка с оплатой звёздами Telegram</h3>
+        <p class="task">Автор продаёт доступ в закрытый канал. Бот принимает оплату, выдаёт личную ссылку, напоминает о продлении и сам удаляет из канала тех, кто не продлил.</p>
+        <ul>
+          <li>Тарифы на месяц, 3 месяца и год — бот показывает выгоду длинных</li>
+          <li>Оплата Telegram Stars без договора с банком</li>
+          <li>Одноразовые ссылки-приглашения, продление прибавляет дни</li>
+          <li>Напоминания за 3 дня и в последний день, автоудаление</li>
+          <li>Поддержка прямо в боте: вопрос → менеджеру, ответ → подписчику</li>
+          <li>Владельцу — выручка, возвраты, выдача доступа вручную</li>
+        </ul>
+        <div class="stack"><span>Python</span><span>aiogram 3</span><span>Telegram Stars</span><span>SQLite</span><span>фоновые задачи</span></div>
+        <div class="try"><a class="btn js-bot hidden" data-bot="subscription" target="_blank" rel="noopener">Попробовать в Telegram</a></div>
+      </div>
+      <div class="chat" aria-label="Пример переписки с ботом подписки">
+        <div class="who"><i>🔒</i><div>Клуб «Инвестиции без воды»<small>бот</small></div></div>
+        <div class="m out">⭐ Оформить подписку</div>
+        <div class="m in">Выберите тариф:</div>
+        <div class="kb"><span>1 месяц — 150 ⭐</span><span>3 месяца — 400 ⭐ · выгода 11%</span><span>1 год — 1400 ⭐ · выгода 22%</span></div>
+        <div class="m in">Оплата получена, спасибо! 🎉
+Подписка активна до 16.03.2027
+Ваша личная ссылка в канал: t.me/+…</div>
+        <div class="sep">через 87 дней</div>
+        <div class="m in">Подписка закончится 16.03.2027. Продлите заранее — дни прибавятся к текущим.</div>
+        <div class="kb"><span>⭐ Продлить</span></div>
+      </div>
+    </article>
+
+    <article class="bot" id="bot-shop">
+      <div class="info">
+        <div class="kind" data-n="03">Бот · интернет-магазин</div>
+        <h3>Магазин кофе и чая с корзиной и доставкой</h3>
+        <p class="task">Покупатель листает каталог, кладёт товары в корзину и оформляет доставку или самовывоз. Владелец добавляет товары с фото прямо из Telegram, без админки и программиста.</p>
+        <ul>
+          <li>Категории, карточки с фото, выбор количества</li>
+          <li>Корзина, бесплатная доставка от заданной суммы</li>
+          <li>Статусы заказа: принят → собирается → в доставке → выполнен</li>
+          <li>Товары, цены и категории — командами в Telegram</li>
+        </ul>
+        <div class="stack"><span>Python</span><span>aiogram 3</span><span>SQLite</span><span>роли сотрудников</span></div>
+        <div class="try"><a class="btn js-bot hidden" data-bot="shop" target="_blank" rel="noopener">Попробовать в Telegram</a></div>
+      </div>
+      <div class="chat" aria-label="Пример переписки с ботом магазина">
+        <div class="who"><i>🛍</i><div>Зерно &amp; Лист<small>бот</small></div></div>
+        <div class="m in"><b>Эфиопия Иргачефф</b>
+Светлая обжарка. Ноты жасмина и персика. 250 г.
+Цена: 890 ₽</div>
+        <div class="kb cols3"><span>➖</span><span>2 шт.</span><span>➕</span></div>
+        <div class="kb"><span>🛒 В корзину — 1 780 ₽</span></div>
+        <div class="m out">🛒 Корзина</div>
+        <div class="m in">• Эфиопия Иргачефф × 2 = 1 780 ₽
+• Френч-пресс 600 мл × 1 = 1 490 ₽
+Доставка курьером — бесплатно 🎉</div>
+        <div class="kb"><span>✅ Оформить заказ</span></div>
+      </div>
+    </article>
+
+    <article class="bot flip" id="bot-leads">
+      <div class="info">
+        <div class="kind" data-n="04">Бот · ремонтная компания</div>
+        <h3>Приём заявок с выгрузкой в Google Таблицу</h3>
+        <p class="task">Заявки не теряются ночью и в выходные. Клиент отвечает на 7 вопросов, менеджер получает готовую карточку, а владелец видит все заявки и статусы в Google Таблице с телефона.</p>
+        <ul>
+          <li>Анкета с проверкой ответов и фото помещения</li>
+          <li>Номер и статус у каждой заявки, клиент видит статус сам</li>
+          <li>Видно, кто из менеджеров взял заявку — никто не звонит дважды</li>
+          <li>Заявки и статусы сами попадают в Google Таблицу</li>
+          <li>Статистика, доля заявок до договора, выгрузка в Excel</li>
+        </ul>
+        <div class="stack"><span>Python</span><span>aiogram 3</span><span>SQLite</span><span>Google Таблицы</span><span>Excel</span></div>
+        <div class="try"><a class="btn js-bot hidden" data-bot="leads" target="_blank" rel="noopener">Попробовать в Telegram</a></div>
+      </div>
+      <div class="chat" aria-label="Пример переписки с ботом заявок">
+        <div class="who"><i>🏠</i><div>МастерДом<small>бот</small></div></div>
+        <div class="m in">1/7. Какой ремонт нужен?</div>
+        <div class="kb"><span>Капитальный ремонт под ключ</span><span>Ремонт ванной и санузла</span><span>Ремонт кухни</span></div>
+        <div class="m out">Ремонт ванной и санузла</div>
+        <div class="m in">2/7. Площадь помещения в м²?</div>
+        <div class="m out">6,5</div>
+        <div class="sep">у менеджера</div>
+        <div class="m staff">Заявка №14 · 🆕 Новая
+🔨 Ремонт ванной · 📐 6,5 м²
+💰 до 300 000 ₽ · ⏳ как можно скорее</div>
+        <div class="kb cols3"><span>🛠 В работе</span><span>✅ Договор</span><span>✖️ Отказ</span></div>
+      </div>
+    </article>
+
+    <article class="bot" id="bot-salon">
+      <div class="info">
+        <div class="kind" data-n="05">Бот · салон красоты</div>
+        <h3>Онлайн-запись без звонков и двойных записей</h3>
+        <p class="task">Администратор больше не отвечает на звонки «а есть окошко?». Клиент сам выбирает свободное время, а бот напоминает о визите и меньше людей не приходит.</p>
+        <ul>
+          <li>Только свободные слоты, защита от двух записей на одно время</li>
+          <li>Напоминания за сутки и за 2 часа с кнопками «Приду» / «Не смогу»</li>
+          <li>Отмена освобождает время сразу, клиент может отменить запись сам</li>
+          <li>Записи по телефону и через бота — в одном расписании</li>
+        </ul>
+        <div class="stack"><span>Python</span><span>aiogram 3</span><span>CSV / Excel</span></div>
+        <div class="try"><a class="btn js-bot hidden" data-bot="salon" target="_blank" rel="noopener">Попробовать в Telegram</a></div>
+      </div>
+      <div class="chat" aria-label="Пример переписки с ботом салона">
+        <div class="who"><i>🌿</i><div>Салон «Лаванда»<small>бот</small></div></div>
+        <div class="m in">Услуга: Женская стрижка (1800 ₽)
+Выберите день:</div>
+        <div class="kb cols2"><span>Чт, 17.12</span><span>Пт, 18.12</span><span>Сб, 19.12</span><span>Пн, 21.12</span></div>
+        <div class="m in">Выберите время:</div>
+        <div class="kb cols3"><span>10:00</span><span>12:00</span><span>15:00</span><span>16:00</span><span>18:00</span><span>19:00</span></div>
+        <div class="m out">15:00</div>
+        <div class="m in">Готово! Вы записаны ✨
+💅 Женская стрижка
+📅 Пт, 18.12.2026, 15:00</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+
+<!-- ================= ИНТЕГРАЦИИ ================= -->
+<section id="integrations">
+  <div class="wrap">
+    <h2>Что можно подключить</h2>
+    <p class="lead">Бот становится частью вашей работы, а не ещё одним окном. Подключаю то, чем вы уже пользуетесь.</p>
+    <div class="feat">
+      <div><b>Google Таблицы</b><p>Заявки, заказы и записи сразу появляются в таблице. Владелец видит всё с телефона, менеджеры — свою часть.</p></div>
+      <div><b>CRM: amoCRM, Битрикс24</b><p>Заявка из Telegram сразу становится сделкой в CRM с контактами и комментарием.</p></div>
+      <div><b>Оплата</b><p>Telegram Stars для цифровых товаров и подписок, ЮKassa или Robokassa — для услуг и доставки.</p></div>
+      <div><b>Уведомления сотрудникам</b><p>Новая заявка, оплата, отмена — сразу нужному человеку. Видно, кто взял задачу, никто не звонит клиенту дважды.</p></div>
+      <div><b>Напоминания и рассылки</b><p>Напоминание о визите, «давно не были», акции по базе клиентов — по расписанию, без ручной работы.</p></div>
+      <div><b>ИИ-консультант</b><p>Нейросеть отвечает на вопросы о ценах и услугах по вашему прайсу, предлагает записаться и передаёт сложные вопросы человеку. GigaChat или YandexGPT — оплата в рублях.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= НЕ ТОЛЬКО TELEGRAM ================= -->
+<section id="more" class="more">
+  <div class="wrap">
+    <h2>Не только Telegram</h2>
+    <p class="lead">Те же сценарии работают и в других каналах, а часть рутины можно убрать вообще без мессенджера.</p>
+    <div class="feat">
+      <div><b>Бот ВКонтакте</b><p>Заявки, запись и ответы на частые вопросы прямо в сообщениях сообщества. Подходит, если клиенты пишут вам в группу ВК.</p></div>
+      <div><b>Мини-приложение ВКонтакте</b><p>Меню, каталог или запись в красивом интерфейсе прямо внутри ВКонтакте. Заказ сразу приходит менеджеру в сообщения сообщества или в Telegram.</p></div>
+      <div><b>Чат на сайте</b><p>Окно на сайте собирает имя, телефон и задачу клиента и сразу передаёт заявку менеджеру в Telegram или в CRM.</p></div>
+      <div><b>Отчёты по расписанию</b><p>Каждое утро владелец получает сводку: заявки, продажи, выручка за вчера. Данные собираются из таблиц, CRM и ботов сами.</p></div>
+      <div><b>Связка сайта, CRM и таблиц</b><p>Заявка с сайта сама попадает в amoCRM или Битрикс24, в Google Таблицу и менеджеру. Никто не копирует данные руками.</p></div>
+      <div><b>Мониторинг цен и объявлений</b><p>Скрипт следит за ценами конкурентов, новыми объявлениями или остатками на складе и присылает уведомление, когда что-то изменилось.</p></div>
+      <div><b>Письма клиентам</b><p>Подтверждение заказа, напоминание о записи, «давно не были», поздравление с днём рождения — по базе клиентов и по расписанию.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ЦЕНЫ ================= -->
+<section id="prices" class="prices">
+  <div class="wrap">
+    <h2>Готовые решения</h2>
+    <p class="lead">Цена зависит от того, что нужно именно вам. Ниже — ориентир для старта: точную сумму и срок называю после короткого разговора, до начала работы.</p>
+    <table class="price-table">
+      <thead><tr><th>Решение</th><th>Что входит</th><th>Срок</th><th>Цена</th></tr></thead>
+      <tbody>
+        <tr><td><b>Онлайн-запись</b></td><td>Услуги, свободные слоты, напоминания, отмена, расписание для администратора</td><td>от 3 дней</td><td>от 5 000 ₽</td></tr>
+        <tr><td><b>Приём заявок</b></td><td>Анкета, статусы, уведомления менеджерам, Google Таблица, выгрузка в Excel</td><td>от 3 дней</td><td>от 10 000 ₽</td></tr>
+        <tr><td><b>Магазин в Telegram</b></td><td>Каталог с фото, корзина, доставка и самовывоз, статусы, управление товарами</td><td>от 1 недели</td><td>от 20 000 ₽</td></tr>
+        <tr><td><b>Платная подписка</b></td><td>Тарифы, оплата Stars, доступ в канал, напоминания, автоудаление, поддержка</td><td>от 1 недели</td><td>от 20 000 ₽</td></tr>
+        <tr><td><b>Mini App</b></td><td>Приложение внутри Telegram: меню, каталог или запись с красивым интерфейсом</td><td>от 2 недель</td><td>от 30 000 ₽</td></tr>
+        <tr><td><b>ИИ-консультант</b></td><td>Ответы по вашему прайсу и услугам, запись, передача вопроса человеку</td><td>от 1 недели</td><td>от 15 000 ₽</td></tr>
+        <tr><td><b>Бот ВКонтакте</b></td><td>Заявки, запись и ответы на частые вопросы в сообщениях сообщества</td><td>от 3 дней</td><td>от 10 000 ₽</td></tr>
+        <tr><td><b>Мини-приложение ВКонтакте</b></td><td>Меню, каталог или запись внутри ВКонтакте в стиле VK, заказы — менеджеру</td><td>от 2 недель</td><td>от 30 000 ₽</td></tr>
+        <tr><td><b>Чат на сайте</b></td><td>Окно на сайте собирает заявку и передаёт её менеджеру в Telegram или CRM</td><td>от 2 дней</td><td>от 8 000 ₽</td></tr>
+        <tr><td><b>Отчёты по расписанию</b></td><td>Ежедневная сводка заявок, продаж и выручки владельцу в Telegram или на почту</td><td>от 2 дней</td><td>от 7 000 ₽</td></tr>
+        <tr><td><b>Связка сайта, CRM и таблиц</b></td><td>Заявки с сайта сами попадают в amoCRM или Битрикс24, Google Таблицу и менеджеру</td><td>от 2 дней</td><td>от 10 000 ₽</td></tr>
+        <tr><td><b>Мониторинг цен и объявлений</b></td><td>Слежение за ценами конкурентов, объявлениями или остатками с уведомлениями</td><td>от 3 дней</td><td>от 10 000 ₽</td></tr>
+        <tr><td><b>Письма клиентам</b></td><td>Подтверждения, напоминания, «давно не были» и поздравления по базе клиентов</td><td>от 2 дней</td><td>от 7 000 ₽</td></tr>
+        <tr><td><b>Сервер и поддержка</b></td><td>Хостинг, обновления, мелкие правки, бот работает 24/7</td><td>—</td><td>от 1 500 ₽ / мес</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Срок считается с момента, когда вы дали доступы и мы согласовали сценарий. Нужно быстрее — сделаю срочно за доплату.</p>
+  </div>
+</section>
+
+<!-- ================= КАК РАБОТАЮ ================= -->
+<section class="steps" id="how">
+  <div class="wrap">
+    <h2>Как работаю</h2>
+    <p class="lead">Вы описываете задачу своими словами — дальше я веду проект до запуска и остаюсь на связи.</p>
+    <ol>
+      <li><b>Разбираю задачу</b><p>Спрашиваю, как вы работаете сейчас, и предлагаю, что автоматизировать. Называю срок и цену до начала.</p></li>
+      <li><b>Показываю сценарий</b><p>Расписываю шаги бота и тексты кнопок. Согласуем до того, как я пишу код.</p></li>
+      <li><b>Делаю и даю потестировать</b><p>Вы пробуете бота в Telegram, я вношу правки по вашим замечаниям.</p></li>
+      <li><b>Запускаю на сервере</b><p>Бот работает круглосуточно. Объясняю сотрудникам, как им пользоваться, и поддерживаю после запуска.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= КОНТАКТЫ ================= -->
+<section class="contact" id="contact">
+  <img src="https://images.unsplash.com/photo-1507915135761-41a0a222c709?auto=format&fit=crop&w=2000&q=60" alt="" loading="lazy">
+  <div class="wrap">
+    <h2>Расскажите, что нужно автоматизировать</h2>
+    <p class="lead">Отвечу в течение дня: предложу решение, срок и цену. Если подойдёт готовый бот из портфолио — адаптирую его под вас быстрее и дешевле.</p>
+    <div class="actions">
+      <a class="btn js-tg hidden" target="_blank" rel="noopener">Написать в Telegram</a>
+      <a class="btn wa js-wa hidden" target="_blank" rel="noopener">Написать в WhatsApp</a>
+      <a class="btn ghost js-mail hidden">Написать на почту</a>
+      <a class="btn ghost js-kwork hidden" target="_blank" rel="noopener">Профиль на Kwork</a>
+    </div>
+    <p class="mail-text js-mailtext"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>imass — ставлю точку в рутине. </span><span>Компании в примерах вымышлены — это демо-проекты для портфолио. Функции ботов настоящие и работают так, как описано.</span><span>Фото: Unsplash</span></div>
+</footer>
+
+<script>
+  /* ===== Настройки: заполните — и кнопки появятся на сайте ===== */
+  const CONTACTS = {
+    telegram: "ilyaimass",   // ваш username без @
+    whatsapp: "https://wa.me/message/NDMLFIR2P5B6G1",  // ссылка на WhatsApp
+    email: "ilyaimass1@gmail.com",
+    kwork: "",      // ссылка на профиль, например "https://kwork.ru/user/ivan"
+  };
+  const BOTS = {    // username демо-ботов без @ — появится кнопка «Попробовать в Telegram»
+    coffee: "kofe_zerno_bot",
+    subscription: "subscription111_bot",
+    shop: "zerno_list_shop_bot",
+    leads: "remont1919_bot",
+    salon: "lavanda_demobooking_bot",
+  };
+
+  const show = (el, href) => { el.href = href; el.classList.remove("hidden"); };
+  document.querySelectorAll(".js-bot").forEach((a) => { const u = BOTS[a.dataset.bot]; if (u) show(a, "https://t.me/" + u); });
+  if (CONTACTS.telegram) document.querySelectorAll(".js-tg").forEach((a) => show(a, "https://t.me/" + CONTACTS.telegram));
+  if (CONTACTS.whatsapp) document.querySelectorAll(".js-wa").forEach((a) => show(a, CONTACTS.whatsapp));
+  if (CONTACTS.email) document.querySelectorAll(".js-mail").forEach((a) => show(a, "mailto:" + CONTACTS.email));
+  if (CONTACTS.email) document.querySelectorAll(".js-mailtext").forEach((p) => { p.textContent = "Почта: " + CONTACTS.email; });
+  if (CONTACTS.kwork) document.querySelectorAll(".js-kwork").forEach((a) => show(a, CONTACTS.kwork));
+
+  /* ===== Слайды на первом экране ===== */
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const slides = [...document.querySelectorAll(".slide")];
+  const cur = document.getElementById("cur"), prog = document.getElementById("prog"), pauseBtn = document.getElementById("pause");
+  const DURATION = 5500;
+  let i = 0, playing = !reduce, started = performance.now();
+
+  function go(n) {
+    slides[i].classList.remove("on"); slides[i].setAttribute("aria-hidden", "true");
+    i = (n + slides.length) % slides.length;
+    slides[i].classList.add("on"); slides[i].removeAttribute("aria-hidden");
+    cur.textContent = String(i + 1).padStart(2, "0");
+    started = performance.now();
+  }
+  function setPlaying(p) {
+    playing = p; started = performance.now();
+    pauseBtn.textContent = p ? "❚❚" : "▶";
+    pauseBtn.setAttribute("aria-label", p ? "Остановить смену слайдов" : "Запустить смену слайдов");
+    if (!p) prog.style.width = "0";
+  }
+  document.getElementById("next").onclick = () => go(i + 1);
+  document.getElementById("prev").onclick = () => go(i - 1);
+  pauseBtn.onclick = () => setPlaying(!playing);
+  setPlaying(playing);
+
+  const hero = document.getElementById("top");
+  let heroVisible = true;
+  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; }).observe(hero);
+
+  (function tick(now) {
+    if (playing && heroVisible && !document.hidden) {
+      const t = (now - started) / DURATION;
+      prog.style.width = Math.min(t, 1) * 100 + "%";
+      if (t >= 1) go(i + 1);
+    } else if (playing) { started = now - (parseFloat(prog.style.width) || 0) / 100 * DURATION; }
+    requestAnimationFrame(tick);
+  })(performance.now());
+
+  /* свайп на телефоне */
+  let x0 = null;
+  hero.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  hero.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1));
+  });
+
+  /* ===== Шапка темнеет после первого экрана ===== */
+  const nav = document.getElementById("nav");
+  const onScroll = () => nav.classList.toggle("solid", window.scrollY > window.innerHeight * 0.85);
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  /* ===== Карточки поднимаются с разной скоростью ===== */
+  const cards = [...document.querySelectorAll(".card")];
+  const wide = window.matchMedia("(min-width: 861px)");
+  if (!reduce) {
+    const intro = document.getElementById("intro");
+    const move = () => {
+      const r = intro.getBoundingClientRect();
+      const k = wide.matches ? Math.max(-1, Math.min(1, (window.innerHeight - r.top) / window.innerHeight - 1)) : 0;
+      cards.forEach((c) => { c.style.transform = `translateY(${-k * parseFloat(c.dataset.speed) * 600}px)`; });
+    };
+    window.addEventListener("scroll", () => requestAnimationFrame(move), { passive: true });
+    wide.addEventListener("change", move); move();
+  }
+</script>
+</body>
+</html>
