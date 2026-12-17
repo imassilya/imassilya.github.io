@@ -126,6 +126,17 @@
   .contact .btn{width:100%;position:relative}
   .contact > small{display:block;text-align:center;color:var(--muted);margin-top:10px;font-size:12.5px;position:relative}
 
+
+  /* окно записи на компьютере */
+  .modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(46,40,54,.45);backdrop-filter:blur(4px);padding:20px}
+  .modal.open{display:flex}
+  .modal-box{background:var(--paper);border-radius:22px;max-width:420px;width:100%;padding:34px 32px 28px;text-align:center;position:relative;box-shadow:0 30px 80px -30px rgba(46,40,54,.5)}
+  .modal-box h3{font-size:30px;margin-bottom:6px}
+  .modal-box p{color:var(--muted);font-size:14.5px;margin-bottom:20px}
+  .qr{width:200px;height:200px;margin:0 auto 20px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:16px}
+  .qr img,.qr canvas{width:100%!important;height:100%!important}
+  .modal-box .btn{width:100%;margin-bottom:10px}
+  .modal-box .x{position:absolute;right:14px;top:12px;width:36px;height:36px;border:0;background:none;font-size:26px;line-height:1;color:var(--muted);cursor:pointer}
   footer{padding:34px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   footer a{color:var(--lav-deep)}
@@ -300,6 +311,18 @@
   </section>
 </main>
 
+
+<div class="modal" id="book" role="dialog" aria-modal="true" aria-labelledby="book-title">
+  <div class="modal-box">
+    <button class="x" aria-label="Закрыть">×</button>
+    <h3 id="book-title">Запись в Telegram</h3>
+    <p>Наведите камеру телефона на код — бот записи откроется в Telegram</p>
+    <div class="qr" id="qr"></div>
+    <a class="btn btn-fill" id="open-app" href="#">Открыть Telegram на компьютере</a>
+    <a class="btn btn-line" id="open-web" href="#" target="_blank" rel="noopener">Открыть в браузере</a>
+  </div>
+</div>
+
 <footer>
   <div class="wrap">
     <span>© Лаванда. Демонстрационный сайт: салон, отзывы и цены вымышлены.</span>
@@ -307,10 +330,29 @@
   </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
   // ссылка на бота записи: меняется в одном месте
-  const BOT = "https://t.me/lavanda_demobooking_bot";
-  document.querySelectorAll('.js-book').forEach(a => { a.href = BOT; a.target = "_blank"; a.rel = "noopener"; });
+  const BOT_NAME = "lavanda_demobooking_bot";
+  const BOT = "https://t.me/" + BOT_NAME;
+  const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  const modal = document.getElementById('book');
+  document.getElementById('open-app').href = "tg://resolve?domain=" + BOT_NAME;
+  document.getElementById('open-web').href = "https://web.telegram.org/k/#@" + BOT_NAME;
+  let qrDone = false;
+  function openModal(){
+    modal.classList.add('open');
+    if (!qrDone && window.QRCode) { new QRCode(document.getElementById('qr'), {text: BOT, width: 176, height: 176, colorDark: "#2e2836", colorLight: "#ffffff"}); qrDone = true; }
+    modal.querySelector('.x').focus();
+  }
+  function closeModal(){ modal.classList.remove('open'); }
+  modal.addEventListener('click', e => { if (e.target === modal || e.target.classList.contains('x')) closeModal(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  document.querySelectorAll('.js-book').forEach(a => {
+    a.href = BOT; a.target = "_blank"; a.rel = "noopener";
+    // на телефоне ссылка сразу открывает приложение; на компьютере показываем QR и варианты
+    if (!isMobile) a.addEventListener('click', e => { e.preventDefault(); openModal(); });
+  });
 
   const header = document.querySelector('header');
   addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 10), {passive:true});
