@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лаванда — салон красоты: стрижки, окрашивание, маникюр</title>
+<meta name="description" content="Салон красоты «Лаванда»: стрижки, окрашивание, маникюр и брови. Онлайн-запись за минуту через Telegram.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f3eef7'/%3E%3Cpath d='M32 54V26' stroke='%237d6a9c' stroke-width='3' stroke-linecap='round'/%3E%3Cg fill='%239a86bd'%3E%3Cellipse cx='27' cy='30' rx='4' ry='6'/%3E%3Cellipse cx='37' cy='30' rx='4' ry='6'/%3E%3Cellipse cx='28' cy='20' rx='3.5' ry='5.5'/%3E%3Cellipse cx='36' cy='20' rx='3.5' ry='5.5'/%3E%3Cellipse cx='32' cy='11' rx='3.5' ry='5.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f8f5f9;          /* фон: молочный с лавандовым оттенком */
+    --paper:#fdfbfe;       /* карточки */
+    --ink:#2e2836;         /* текст */
+    --muted:#6f6679;       /* второстепенный текст */
+    --line:#e7dfee;        /* линии и рамки */
+    --lav:#9a86bd;         /* лаванда */
+    --lav-deep:#7d6a9c;    /* кнопки, акценты */
+    --lav-soft:#efe8f6;    /* подложки иконок */
+    --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans:"Manrope", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+  .eyebrow{font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.005em}
+  h2{font-size:clamp(32px,3.6vw,46px);line-height:1.1;margin:14px 0 28px}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:54px;padding:0 30px;border-radius:12px;font:500 15px/1 var(--sans);transition:background .2s,color .2s,border-color .2s,transform .2s;cursor:pointer;border:1px solid transparent}
+  .btn-fill{background:var(--lav-deep);color:#fff}
+  .btn-fill:hover{background:#6c5a8a}
+  .btn-line{border-color:#cdbfe0;color:var(--ink);background:transparent}
+  .btn-line:hover{border-color:var(--lav-deep);color:var(--lav-deep)}
+  .btn:focus-visible,a:focus-visible{outline:2px solid var(--lav-deep);outline-offset:3px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:rgba(248,245,249,.86);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+  header.scrolled{border-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:84px}
+  .logo{display:flex;flex-direction:column;gap:4px}
+  .logo b{font:500 28px/1 var(--serif);letter-spacing:.14em}
+  .logo span{font:500 10px/1 var(--sans);letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+  .menu{display:flex;gap:34px;font-size:15px}
+  .menu a{color:var(--ink);opacity:.85}
+  .menu a:hover{opacity:1;color:var(--lav-deep)}
+  .nav .btn{height:46px;padding:0 24px}
+  .burger{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer}
+  .burger i{display:block;width:24px;height:1.5px;background:var(--ink);margin:6px auto}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1fr 1.02fr;gap:40px;align-items:center;padding:36px 0 70px}
+  .loc{display:flex;align-items:center;gap:10px;margin-bottom:26px}
+  .hero h1{font-size:clamp(42px,5.2vw,72px);line-height:1.04;margin-bottom:24px}
+  .hero h1 em{font-style:italic;color:var(--lav-deep)}
+  .lead{font-size:18px;color:var(--muted);max-width:30em;margin-bottom:36px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding-top:26px}
+  .facts div{padding:0 14px;border-left:1px solid var(--line);text-align:center}
+  .facts div:first-child{border-left:0;padding-left:0}
+  .facts svg{width:26px;height:26px;stroke:var(--lav-deep);fill:none;stroke-width:1.4;margin:0 auto 10px}
+  .facts b{display:block;font-weight:600;font-size:15px}
+  .facts small{color:var(--muted);font-size:12.5px;line-height:1.35;display:block;margin-top:2px}
+  .hero-pic{position:relative;height:620px}
+  .hero-pic .shape{position:absolute;inset:0;border-radius:46% 0 0 46% / 60% 0 0 40%;overflow:hidden;margin-right:calc((100vw - min(1180px,100vw - 48px))/-2)}
+  .hero-pic img{width:100%;height:100%;object-fit:cover}
+  .hero-pic .sprig{position:absolute;left:-34px;bottom:34px;width:150px;height:150px;border-radius:50%;overflow:hidden;border:6px solid var(--bg);box-shadow:0 18px 40px -18px rgba(70,50,100,.35)}
+
+  /* services */
+  section{padding:84px 0}
+  .services{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:stretch}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px 22px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -22px rgba(70,50,100,.3)}
+  .ico{width:52px;height:52px;border-radius:50%;background:var(--lav-soft);display:grid;place-items:center;margin-bottom:18px}
+  .ico svg{width:26px;height:26px;stroke:var(--lav-deep);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:26px;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:14.5px;line-height:1.5;flex:1}
+  .price{margin-top:16px;font-size:17px}
+  .price span{color:var(--muted);font-size:14px;margin-right:4px}
+  .card.wide{grid-column:1 / -1;flex-direction:row;align-items:center;gap:20px}
+  .card.wide .ico{margin:0;flex:none}
+  .card.wide div{flex:1}
+  .card.wide .price{margin:0;white-space:nowrap}
+  .interior{border-radius:var(--r);overflow:hidden;min-height:520px;position:relative}
+  .interior img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .interior figcaption{position:absolute;left:20px;bottom:20px;background:rgba(253,251,254,.92);border-radius:12px;padding:12px 16px;font-size:14px;max-width:70%}
+
+  .perks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:var(--lav-soft);border-radius:var(--r);padding:22px 28px;margin-top:36px}
+  .perks div{display:flex;align-items:center;gap:14px;font-size:14px;line-height:1.35}
+  .perks svg{width:28px;height:28px;flex:none;stroke:var(--lav-deep);fill:none;stroke-width:1.3}
+
+  /* works */
+  .works-head{display:flex;justify-content:space-between;align-items:end;gap:20px}
+  .gallery{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:260px 260px;gap:16px}
+  .gallery figure{border-radius:var(--r);overflow:hidden;position:relative}
+  .gallery figure:first-child{grid-row:1 / 3}
+  .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .gallery figure:hover img{transform:scale(1.04)}
+  .gallery figcaption{position:absolute;left:14px;bottom:14px;color:#fff;font-size:13px;letter-spacing:.04em;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+
+  /* about + contacts */
+  .about{display:grid;grid-template-columns:1.35fr 1fr;gap:28px}
+  .about h2{font-size:clamp(28px,3vw,38px)}
+  .rating{display:inline-flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:30px;padding:8px 16px;font-size:14px;margin-bottom:22px}
+  .rating b{font-size:18px}
+  .stars{color:var(--lav-deep);letter-spacing:2px}
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .rev{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;font-size:14px;display:flex;flex-direction:column;gap:14px}
+  .rev q{flex:1;line-height:1.5}
+  .who{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12.5px}
+  .who i{width:32px;height:32px;border-radius:50%;background:var(--lav-soft);display:grid;place-items:center;font-style:normal;color:var(--lav-deep);font-weight:600}
+  .contact{position:relative;border-radius:var(--r);background:linear-gradient(160deg,#fdfbfe 0%,#f1eaf7 100%);border:1px solid var(--line);padding:32px 30px;overflow:hidden}
+  .contact .bg{position:absolute;right:-60px;top:-20px;width:300px;height:360px;opacity:.5;mask-image:linear-gradient(to left,#000 30%,transparent);-webkit-mask-image:linear-gradient(to left,#000 30%,transparent)}
+  .contact .bg img{width:100%;height:100%;object-fit:cover}
+  .contact ul{list-style:none;display:grid;gap:18px;margin:22px 0 28px;position:relative}
+  .contact li{display:flex;gap:14px;align-items:flex-start;font-size:15px}
+  .contact li svg{width:22px;height:22px;flex:none;stroke:var(--lav-deep);fill:none;stroke-width:1.4;margin-top:1px}
+  .contact .btn{width:100%;position:relative}
+  .contact small{display:block;text-align:center;color:var(--muted);margin-top:10px;font-size:12.5px;position:relative}
+
+  footer{padding:34px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{color:var(--lav-deep)}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+  /* responsive */
+  @media (max-width:1020px){
+    .menu{display:none}
+    .burger{display:block}
+    .nav .btn{display:none}
+    .menu.open{display:flex;position:absolute;top:84px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 24px 20px}
+    .menu.open a{padding:12px 0;border-bottom:1px solid var(--line)}
+    .hero{grid-template-columns:1fr;padding-top:10px}
+    .hero-pic{height:420px;order:-1}
+    .hero-pic .shape{border-radius:0 0 40% 40% / 0 0 18% 18%;margin:0 -24px}
+    .hero-pic .sprig{width:110px;height:110px;left:auto;right:16px;bottom:-30px}
+    .services,.about{grid-template-columns:1fr}
+    .interior{min-height:340px}
+    .perks{grid-template-columns:1fr 1fr}
+    .gallery{grid-template-columns:1fr 1fr;grid-template-rows:200px 200px 200px}
+    .gallery figure:first-child{grid-row:auto;grid-column:1 / -1}
+  }
+  @media (max-width:640px){
+    .wrap{width:calc(100% - 32px)}
+    section{padding:60px 0}
+    .facts{grid-template-columns:1fr 1fr;row-gap:22px}
+    .facts div:nth-child(3){border-left:0;padding-left:0}
+    .cards{grid-template-columns:1fr}
+    .card.wide{flex-direction:column;align-items:flex-start}
+    .perks{grid-template-columns:1fr}
+    .reviews{grid-template-columns:1fr}
+    .works-head{flex-direction:column;align-items:flex-start}
+    .cta .btn{flex:1}
+    .hero-pic .shape{margin:0 -16px}
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Лаванда — на главную"><b>ЛАВАНДА</b><span>салон красоты</span></a>
+    <nav class="menu" id="menu">
+      <a href="#services">Услуги</a>
+      <a href="#works">Работы</a>
+      <a href="#about">О салоне</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="btn btn-fill js-book" href="#contacts">Записаться</a>
+    <button class="burger" aria-label="Открыть меню" aria-controls="menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="rv">
+      <div class="loc eyebrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Москва</div>
+      <h1>Стрижки, цвет и маникюр <em>в спокойном ритме</em></h1>
+      <p class="lead">Уютный салон рядом с домом: внимательные мастера, честные цены и запись онлайн за минуту — без звонков и ожидания ответа.</p>
+      <div class="cta">
+        <a class="btn btn-fill js-book" href="#contacts">Записаться онлайн</a>
+        <a class="btn btn-line" href="#services">Услуги и цены</a>
+      </div>
+      <div class="facts">
+        <div><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><b>4.9</b><small>рейтинг на картах</small></div>
+        <div><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><b>с 2019 года</b><small>работаем для вас</small></div>
+        <div><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><b>стерильно</b><small>одноразовые расходники</small></div>
+        <div><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b>1 500+</b><small>постоянных гостей</small></div>
+      </div>
+    </div>
+    <div class="hero-pic rv">
+      <div class="shape"><img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=1400&q=80&auto=format&fit=crop" alt="Руки с аккуратным нюдовым маникюром" fetchpriority="high"></div>
+      <div class="sprig"><img src="https://images.unsplash.com/photo-1528756514091-dee5ecaa3278?w=400&q=80&auto=format&fit=crop" alt="Веточки лаванды"></div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="eyebrow rv">Услуги</div>
+      <h2 class="rv">Всё для волос, рук и бровей<br>в одном месте</h2>
+      <div class="services">
+        <div class="cards">
+          <article class="card rv">
+            <div class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="6" cy="6" r="2.5"/><path d="M8 7.5L20 18M8 16.5L20 6"/></svg></div>
+            <h3>Женская стрижка</h3>
+            <p>Подберём форму под тип волос и образ жизни, укладка в подарок.</p>
+            <div class="price" data-price="haircut_w"><span>от</span>1 800 ₽</div>
+          </article>
+          <article class="card rv">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c-3 4-6 6.5-6 10a6 6 0 0 0 12 0c0-3.5-3-6-6-10z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/></svg></div>
+            <h3>Окрашивание</h3>
+            <p>Однотонное, мелирование, тонирование. Бережные красители без резкого запаха.</p>
+            <div class="price" data-price="coloring"><span>от</span>4 500 ₽</div>
+          </article>
+          <article class="card rv">
+            <div class="ico"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="6" height="12" rx="2"/><path d="M10 9V6h4v3M11 3h2v3h-2z"/></svg></div>
+            <h3>Маникюр</h3>
+            <p>Аппаратный или комбинированный маникюр с покрытием, которое держится до трёх недель.</p>
+            <div class="price" data-price="manicure"><span>от</span>2 000 ₽</div>
+          </article>
+          <article class="card rv">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12c3-4 6-5 9-5s6 1 9 5"/><path d="M5 15c2.5-2 4.5-2.8 7-2.8s4.5.8 7 2.8"/></svg></div>
+            <h3>Брови</h3>
+            <p>Коррекция и окрашивание: аккуратная форма, которая подходит именно вашему лицу.</p>
+            <div class="price" data-price="brows"><span>от</span>1 000 ₽</div>
+          </article>
+          <article class="card wide rv">
+            <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.8 3.8-5.5 7-5.5s6 1.7 7 5.5"/></svg></div>
+            <div><h3>Мужская стрижка</h3><p>Классика или современная форма, стрижка машинкой и ножницами, оформление контура.</p></div>
+            <div class="price" data-price="haircut_m"><span>от</span>1 200 ₽</div>
+          </article>
+        </div>
+        <figure class="interior rv">
+          <img src="https://images.unsplash.com/photo-1636990490461-b98d2302b9fb?w=1100&q=80&auto=format&fit=crop" alt="Светлый интерьер салона с зеркалами и креслами" loading="lazy">
+          <figcaption>Светлый зал на 4 кресла, кофе и тишина</figcaption>
+        </figure>
+      </div>
+      <div class="perks rv">
+        <div><svg viewBox="0 0 24 24"><path d="M5 19c2-8 7-13 14-14-1 7-6 12-14 14zM5 19l6-6"/></svg>Одноразовые расходники</div>
+        <div><svg viewBox="0 0 24 24"><path d="M12 3c-3 4-6 6.5-6 10a6 6 0 0 0 12 0c0-3.5-3-6-6-10z"/></svg>Бережная профессиональная косметика</div>
+        <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.8 3.8-5.5 7-5.5s6 1.7 7 5.5"/></svg>Мастера с опытом от 5 лет</div>
+        <div><svg viewBox="0 0 24 24"><path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M11 3v3"/></svg>Чай, кофе и плед</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="works" style="padding-top:0">
+    <div class="wrap">
+      <div class="works-head">
+        <div><div class="eyebrow rv">Работы</div><h2 class="rv">Немного из того, что мы любим делать</h2></div>
+        <a class="btn btn-line rv js-book" href="#contacts" style="margin-bottom:28px">Хочу так же</a>
+      </div>
+      <div class="gallery">
+        <figure class="rv"><img src="https://images.unsplash.com/photo-1554519934-e32b1629d9ee?w=900&q=80&auto=format&fit=crop" alt="Длинные волосы мягкого блонда после окрашивания" loading="lazy"><figcaption>Мягкий блонд</figcaption></figure>
+        <figure class="rv"><img src="https://images.unsplash.com/photo-1707812343087-c9ff9e5abb43?w=700&q=80&auto=format&fit=crop" alt="Мастер делает мелирование в фольге" loading="lazy"><figcaption>Мелирование</figcaption></figure>
+        <figure class="rv"><img src="https://images.unsplash.com/photo-1690749138086-7422f71dc159?w=700&q=80&auto=format&fit=crop" alt="Мастер наносит покрытие на ногти" loading="lazy"><figcaption>Маникюр</figcaption></figure>
+        <figure class="rv"><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=700&q=80&auto=format&fit=crop" alt="Стилист делает укладку феном" loading="lazy"><figcaption>Стрижка и укладка</figcaption></figure>
+        <figure class="rv"><img src="https://images.unsplash.com/photo-1519415387722-a1c3bbef716c?w=700&q=80&auto=format&fit=crop" alt="Коррекция бровей" loading="lazy"><figcaption>Брови</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" style="padding-top:0">
+    <div class="wrap about">
+      <div>
+        <div class="eyebrow rv">О салоне</div>
+        <h2 class="rv">Мы делаем так, чтобы в кресле можно было выдохнуть: без спешки, с вниманием к деталям</h2>
+        <div class="rating rv" id="reviews"><b>4.9</b><span class="stars">★★★★★</span><span>на Яндекс Картах</span></div>
+        <div class="reviews">
+          <div class="rev rv"><q>Наконец нашла мастера, который слышит. Стрижка легко укладывается сама, хожу уже год.</q><div class="who"><i>А</i>Анна</div></div>
+          <div class="rev rv"><q>Записалась через Telegram за минуту, накануне пришло напоминание. Очень удобно.</q><div class="who"><i>М</i>Марина</div></div>
+          <div class="rev rv"><q>Маникюр держится три недели, в салоне тихо и пахнет лавандой. Рекомендую.</q><div class="who"><i>Е</i>Екатерина</div></div>
+        </div>
+      </div>
+      <aside class="contact rv" id="contacts">
+        <div class="bg"><img src="https://images.unsplash.com/photo-1625934036482-2dccff707564?w=700&q=70&auto=format&fit=crop" alt="" loading="lazy"></div>
+        <div class="eyebrow" style="position:relative">Ждём вас</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Москва, ул. Примерная, 12<br><small style="color:var(--muted)">вход со двора</small></span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg><span>+7 (900) 000-00-00</span></li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Пн–Сб, 10:00–20:00<br><small style="color:var(--muted)">воскресенье — выходной</small></span></li>
+        </ul>
+        <a class="btn btn-fill js-book" href="#contacts">Выбрать время</a>
+        <small>Онлайн-запись в Telegram за 1 минуту</small>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Лаванда. Демонстрационный сайт: салон, отзывы и цены вымышлены.</span>
+    <span>Сайт и бот записи — <a href="https://imass.ru/" target="_blank" rel="noopener">imass</a></span>
+  </div>
+</footer>
+
+<script>
+  // ссылка на бота записи: меняется в одном месте
+  const BOT = "https://t.me/lavanda_demobooking_bot";
+  document.querySelectorAll('.js-book').forEach(a => { a.href = BOT; a.target = "_blank"; a.rel = "noopener"; });
+
+  const header = document.querySelector('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 10), {passive:true});
+
+  const burger = document.querySelector('.burger'), menu = document.getElementById('menu');
+  burger.addEventListener('click', () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); }));
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
