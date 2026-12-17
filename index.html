@@ -227,6 +227,7 @@
   .contact .big { font-size: clamp(44px, 6.5vw, 96px); font-weight: 800; letter-spacing: -0.045em; line-height: .95; color: var(--white); margin: 0 0 28px; }
   .contact h2 { font-size: clamp(32px, 4.2vw, 56px); font-weight: 800; max-width: 20ch; margin: 0 auto; }
   .contact .lead { margin: 20px auto 36px; color: rgba(255,255,255,.82); font-size: clamp(18px, 1.5vw, 21px); }
+  .contact .mail-text { margin: 22px 0 0; color: rgba(255,255,255,.7); font-size: 15px; user-select: all; }
   .contact .actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
   footer { padding: 28px 0 40px; color: var(--muted); font-size: 13.5px; }
   footer .wrap { display: flex; gap: 20px; justify-content: space-between; flex-wrap: wrap; }
@@ -236,6 +237,8 @@
     --c1: #e0a46a; --c2: #8f9bff; --c3: #74c79a; --c4: #f2895c; --c5: #ec8fb8; }
   .btn { background: var(--accent); color: #fff; }
   .btn:hover { opacity: 1; background: var(--accent-h); }
+  .btn.wa { background: #25d366; color: #06301a; }
+  .btn.wa:hover { background: #1ebe5a; }
   #bot-coffee, .card:nth-child(1) { --c: var(--c1); }
   #bot-subscription, .card:nth-child(2) { --c: var(--c2); }
   #bot-shop, .card:nth-child(3) { --c: var(--c3); }
@@ -351,6 +354,7 @@
     </div>
     <div class="social">
       <a class="js-tg hidden" target="_blank" rel="noopener">Telegram</a>
+      <a class="js-wa hidden" target="_blank" rel="noopener">WhatsApp</a>
       <a class="js-mail hidden">Почта</a>
       <a class="js-kwork hidden" target="_blank" rel="noopener">Kwork</a>
     </div>
@@ -629,9 +633,11 @@
     <p class="lead">Отвечу в течение дня: предложу решение, срок и цену. Если подойдёт готовый бот из портфолио — адаптирую его под вас быстрее и дешевле.</p>
     <div class="actions">
       <a class="btn js-tg hidden" target="_blank" rel="noopener">Написать в Telegram</a>
+      <a class="btn wa js-wa hidden" target="_blank" rel="noopener">Написать в WhatsApp</a>
       <a class="btn ghost js-mail hidden">Написать на почту</a>
       <a class="btn ghost js-kwork hidden" target="_blank" rel="noopener">Профиль на Kwork</a>
     </div>
+    <p class="mail-text js-mailtext"></p>
   </div>
 </section>
 
@@ -643,6 +649,7 @@
   /* ===== Настройки: заполните — и кнопки появятся на сайте ===== */
   const CONTACTS = {
     telegram: "ilyaimass",   // ваш username без @
+    whatsapp: "https://wa.me/message/NDMLFIR2P5B6G1",  // ссылка на WhatsApp
     email: "ilyaimass1@gmail.com",
     kwork: "",      // ссылка на профиль, например "https://kwork.ru/user/ivan"
   };
@@ -657,9 +664,10 @@
   const show = (el, href) => { el.href = href; el.classList.remove("hidden"); };
   document.querySelectorAll(".js-bot").forEach((a) => { const u = BOTS[a.dataset.bot]; if (u) show(a, "https://t.me/" + u); });
   if (CONTACTS.telegram) document.querySelectorAll(".js-tg").forEach((a) => show(a, "https://t.me/" + CONTACTS.telegram));
+  if (CONTACTS.whatsapp) document.querySelectorAll(".js-wa").forEach((a) => show(a, CONTACTS.whatsapp));
   if (CONTACTS.email) document.querySelectorAll(".js-mail").forEach((a) => show(a, "mailto:" + CONTACTS.email));
+  if (CONTACTS.email) document.querySelectorAll(".js-mailtext").forEach((p) => { p.textContent = "Почта: " + CONTACTS.email; });
   if (CONTACTS.kwork) document.querySelectorAll(".js-kwork").forEach((a) => show(a, CONTACTS.kwork));
-  if (CONTACTS.telegram) document.querySelectorAll(".js-contact").forEach((a) => { a.href = "https://t.me/" + CONTACTS.telegram; a.target = "_blank"; });
 
   /* ===== Слайды на первом экране ===== */
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
