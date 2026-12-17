@@ -77,9 +77,11 @@
   .hero-main h1 { font-size: clamp(40px, min(7vw, 10vh), 108px); letter-spacing: -0.045em; line-height: .98; max-width: 15ch;
     text-shadow: 0 2px 30px rgba(0,0,0,.35); }
   .hero-main p { font-size: clamp(16px, 1.5vw, 19px); color: rgba(255,255,255,.88); max-width: 50ch; margin: 22px 0 0; }
+  .hero-main .slogan { margin: 18px 0 0; font-size: clamp(18px, 1.9vw, 26px); font-weight: 600; letter-spacing: -0.015em; color: #fff; }
+  .slogan .sdot { display: inline-block; width: .28em; height: .28em; border-radius: 50%; background: var(--accent); margin-left: .08em; }
   .hero-main .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 30px; pointer-events: auto; }
   .hero-main .btn.ghost { background: rgba(0,0,0,.25); }
-  @media (max-width: 700px) { .hero-main { padding-bottom: 26vh; } .hero-main p { display: none; } }
+  @media (max-width: 700px) { .hero-main { padding-bottom: 26vh; } .hero-main p:not(.slogan) { display: none; } }
   .slide.on .word, .slide.on .what { transform: none; opacity: 1; }
 
   .hero-foot { position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; display: flex; align-items: flex-end; gap: 24px;
@@ -340,6 +342,7 @@
 
   <div class="hero-main">
     <h1>Автоматизация малого бизнеса</h1>
+    <p class="slogan">Ставлю точку в рутине<span class="sdot" aria-hidden="true"></span></p>
     <p>Боты, которые записывают клиентов, принимают заявки и заказы, берут оплату и напоминают о визите.</p>
     <div class="actions">
       <a class="btn" href="#bots">Посмотреть ботов</a>
@@ -645,7 +648,7 @@
 </section>
 
 <footer>
-  <div class="wrap"><span>Компании в примерах вымышлены — это демо-проекты для портфолио. Функции ботов настоящие и работают так, как описано.</span><span>Фото: Unsplash</span></div>
+  <div class="wrap"><span>imass — ставлю точку в рутине. </span><span>Компании в примерах вымышлены — это демо-проекты для портфолио. Функции ботов настоящие и работают так, как описано.</span><span>Фото: Unsplash</span></div>
 </footer>
 
 <script>
