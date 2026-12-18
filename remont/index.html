@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ровно — ремонт квартир под ключ (демо-сайт)</title>
+<meta name="description" content="Демо-лендинг: ремонт квартир под ключ, расчёт стоимости по площади и заявка, которая приходит в Telegram.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --concrete:#d6d5d1; --wall:#ecebe7; --graphite:#23262b; --ink:#3b3f46; --muted:#6c7079;
+    --tape:#f2c230; --blue:#2d5da8; --line:rgba(35,38,43,.16);
+    --display:"Unbounded",system-ui,sans-serif; --sans:"Golos Text",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--wall);color:var(--ink);font:400 17px/1.6 var(--sans)}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+  h1,h2,h3{font-family:var(--display);color:var(--graphite);margin:0;letter-spacing:-.01em;line-height:1.08}
+  h2{font-size:clamp(28px,3.6vw,44px);font-weight:700}
+  .btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 30px;border:0;border-radius:6px;
+    background:var(--graphite);color:#fff;font:600 16px/1 var(--sans);cursor:pointer;text-decoration:none}
+  .btn:hover{background:#000}
+  .btn.tape{background:var(--tape);color:var(--graphite)}
+  .btn.tape:hover{background:#e3b21f}
+
+  header.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+  .brand{font:700 22px/1 var(--display);color:var(--graphite);text-decoration:none;display:flex;gap:10px;align-items:center}
+  .brand i{width:26px;height:26px;border:3px solid var(--graphite);border-radius:3px;position:relative}
+  .brand i::after{content:"";position:absolute;left:3px;right:3px;top:9px;height:3px;background:var(--tape)}
+  nav.links{display:flex;gap:28px;font-weight:500}
+  nav.links a{text-decoration:none}
+  nav.links a:hover{color:var(--blue)}
+
+  /* Первый экран: калькулятор на рулетке */
+  .hero{background:var(--concrete);border-bottom:1px solid var(--line);padding:56px 0 0;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:end}
+  .hero h1{font-size:clamp(36px,5.4vw,72px);font-weight:700;max-width:12ch}
+  .hero p.sub{margin:22px 0 0;max-width:46ch;color:var(--ink);font-size:19px}
+  .calc{background:var(--graphite);color:#fff;border-radius:10px 10px 0 0;padding:28px 28px 32px}
+  .calc h3{color:#fff;font-size:18px;font-weight:500;font-family:var(--sans)}
+  .calc .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0 24px}
+  .calc .seg label{position:relative}
+  .calc .seg input{position:absolute;opacity:0}
+  .calc .seg span{display:block;text-align:center;padding:12px 6px;border-radius:6px;background:rgba(255,255,255,.08);cursor:pointer;font-size:15px}
+  .calc .seg input:checked+span{background:var(--tape);color:var(--graphite);font-weight:600}
+  .calc .seg input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+  .area-row{display:flex;justify-content:space-between;align-items:baseline}
+  .area-row output{font:700 34px/1 var(--display);color:var(--tape)}
+  .tape{position:relative;height:64px;margin:14px 0 6px;border-radius:4px;background:var(--tape);color:var(--graphite);overflow:hidden}
+  .tape .ticks{position:absolute;inset:0;background:
+     repeating-linear-gradient(90deg,var(--graphite) 0 2px,transparent 2px 100%) 0 0/calc(100%/12) 26px no-repeat,
+     repeating-linear-gradient(90deg,rgba(35,38,43,.7) 0 1px,transparent 1px 100%) 0 0/calc(100%/60) 14px no-repeat;
+     background-repeat:repeat-x}
+  .tape .nums{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:space-between;padding:0 6px;font:600 12px/1 var(--sans)}
+  .tape input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+  .tape .mark{position:absolute;top:0;bottom:0;width:3px;background:var(--blue);pointer-events:none}
+  .tape:focus-within{outline:3px solid #fff;outline-offset:3px}
+  .total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(255,255,255,.18);margin-top:22px;padding-top:18px}
+  .total b{font:700 clamp(26px,3vw,36px)/1 var(--display)}
+  .total small{color:rgba(255,255,255,.6);font-size:14px}
+  .calc .btn{width:100%;margin-top:20px}
+
+  section{padding:96px 0}
+  .lead{color:var(--muted);max-width:56ch;margin:16px 0 0;font-size:18px}
+
+  /* Прайс как смета */
+  .estimate{margin-top:40px;border-top:2px solid var(--graphite)}
+  .estimate .row{display:grid;grid-template-columns:1fr 2fr 160px;gap:24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .estimate .row b{font:500 20px/1.2 var(--display);color:var(--graphite)}
+  .estimate .row span{color:var(--muted)}
+  .estimate .row em{font-style:normal;font-weight:600;color:var(--graphite);text-align:right}
+
+  /* Этапы — реальная последовательность */
+  .steps{background:var(--graphite);color:#e6e7ea}
+  .steps h2{color:#fff}
+  .steps ol{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s}
+  .steps li{counter-increment:s;padding:0 22px 0 0;border-top:3px solid var(--tape);padding-top:18px}
+  .steps li::before{content:counter(s);display:block;font:700 30px/1 var(--display);color:var(--tape);margin-bottom:12px}
+  .steps li b{display:block;color:#fff;font-weight:600;margin-bottom:6px}
+  .steps li p{margin:0;font-size:15px;color:#b9bcc3}
+
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:44px}
+  .facts div{border-left:3px solid var(--blue);padding-left:18px}
+  .facts b{display:block;font:500 19px/1.3 var(--display);color:var(--graphite);margin-bottom:8px}
+  .facts p{margin:0;color:var(--muted);font-size:16px}
+
+  /* Заявка */
+  .order{background:var(--concrete)}
+  .order-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  form.lead-form{background:#fff;border-radius:10px;padding:30px;display:grid;gap:16px;border:1px solid var(--line)}
+  form.lead-form label{display:grid;gap:6px;font-weight:500;font-size:15px;color:var(--graphite)}
+  form.lead-form input,form.lead-form select,form.lead-form textarea{font:400 16px/1.4 var(--sans);padding:13px 14px;border:1px solid #b9bbc0;border-radius:6px;background:#fff;color:var(--graphite)}
+  form.lead-form textarea{min-height:90px;resize:vertical}
+  .err{color:#b3261e;font-size:14px;min-height:20px;margin:0}
+  .hp{position:absolute;left:-9999px}
+  .tg{display:none;background:#17212b;border-radius:16px;padding:14px;color:#fff;font-size:15px}
+  .tg.show{display:block}
+  .tg .head{display:flex;gap:10px;align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:12px}
+  .tg .head i{width:34px;height:34px;border-radius:50%;background:var(--tape);display:grid;place-items:center;font-style:normal;color:var(--graphite);font-weight:700}
+  .tg .head small{display:block;color:#7f91a4;font-size:13px}
+  .tg .msg{background:#182533;border-radius:12px 12px 12px 4px;padding:10px 12px;white-space:pre-line;line-height:1.5}
+  .tg .note{color:#9fb0c0;font-size:13.5px;margin:12px 2px 0}
+  .tg a{color:#6ab3f3}
+  footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
+
+  @media (max-width:900px){
+    nav.links{display:none}
+    .hero-grid,.order-grid{grid-template-columns:1fr}
+    .steps ol{grid-template-columns:1fr 1fr;gap:28px 20px}
+    .facts{grid-template-columns:1fr}
+    .estimate .row{grid-template-columns:1fr auto}
+    .estimate .row span{grid-column:1/-1;grid-row:2}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="#"><i aria-hidden="true"></i>Ровно</a>
+      <nav class="links" aria-label="Разделы">
+        <a href="#prices">Цены</a><a href="#steps">Как работаем</a><a href="#order">Заявка</a>
+      </nav>
+    </header>
+    <div class="hero-grid">
+      <div style="padding-bottom:64px">
+        <h1>Ремонт квартир под ключ с ценой в договоре</h1>
+        <p class="sub">Считаем смету до начала работ и не меняем её по ходу. Своя бригада, закупка материалов и вывоз мусора — без вашего участия.</p>
+      </div>
+      <div class="calc" id="calc">
+        <h3>Сколько будет стоить ваш ремонт</h3>
+        <div class="seg" role="radiogroup" aria-label="Тип ремонта">
+          <label><input type="radio" name="kind" value="4500" data-name="Косметический"><span>Косметический</span></label>
+          <label><input type="radio" name="kind" value="9000" data-name="Капитальный" checked><span>Капитальный</span></label>
+          <label><input type="radio" name="kind" value="15000" data-name="Дизайнерский"><span>Дизайнерский</span></label>
+        </div>
+        <div class="area-row"><span>Площадь квартиры</span><output id="areaOut" for="area">54 м²</output></div>
+        <div class="tape">
+          <div class="ticks" aria-hidden="true"></div>
+          <div class="nums" aria-hidden="true"><span>20</span><span>40</span><span>60</span><span>80</span><span>100</span><span>120</span></div>
+          <div class="mark" id="mark" aria-hidden="true"></div>
+          <input type="range" id="area" min="20" max="120" step="1" value="54" aria-label="Площадь квартиры в квадратных метрах">
+        </div>
+        <div class="total"><div><small>Работы, без материалов</small></div><b id="total">486 000 ₽</b></div>
+        <a class="btn tape" href="#order" id="calcGo">Получить точную смету</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="prices">
+  <div class="wrap">
+    <h2>Цены за квадратный метр</h2>
+    <p class="lead">Цена работ — за метр площади пола. Материалы считаем отдельно по чекам, без наценки.</p>
+    <div class="estimate">
+      <div class="row"><b>Косметический</b><span>Покраска стен, обои, ламинат, замена розеток и выключателей</span><em>от 4 500 ₽/м²</em></div>
+      <div class="row"><b>Капитальный</b><span>Демонтаж, электрика и сантехника, выравнивание стен, стяжка, плитка</span><em>от 9 000 ₽/м²</em></div>
+      <div class="row"><b>Дизайнерский</b><span>Всё из капитального по проекту дизайнера, сложные потолки и свет</span><em>от 15 000 ₽/м²</em></div>
+      <div class="row"><b>Санузел</b><span>Плитка, инсталляция, душевая без поддона, скрытые люки</span><em>от 180 000 ₽</em></div>
+    </div>
+  </div>
+</section>
+
+<section class="steps" id="steps">
+  <div class="wrap">
+    <h2>Как проходит ремонт</h2>
+    <ol>
+      <li><b>Замер</b><p>Приезжаем в удобный день, обсуждаем задачу на месте.</p></li>
+      <li><b>Смета и договор</b><p>Фиксируем цену и сроки. Смета не растёт по ходу работ.</p></li>
+      <li><b>Черновые работы</b><p>Демонтаж, электрика, трубы, стяжка, штукатурка.</p></li>
+      <li><b>Чистовая отделка</b><p>Плитка, полы, покраска, двери, сантехника.</p></li>
+      <li><b>Сдача</b><p>Уборка, акт и гарантия 2 года на все работы.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Почему с нами спокойно</h2>
+    <div class="facts">
+      <div><b>Отчёт каждый день</b><p>Прораб присылает фото и что сделано за день. Не нужно ездить на объект.</p></div>
+      <div><b>Оплата по этапам</b><p>Платите после приёмки каждого этапа, а не всю сумму вперёд.</p></div>
+      <div><b>Гарантия 2 года</b><p>Если что-то отойдёт или потечёт, приедем и исправим бесплатно.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="order" id="order">
+  <div class="wrap order-grid">
+    <div>
+      <h2>Оставьте заявку на замер</h2>
+      <p class="lead">Перезвоним в течение часа в рабочее время и договоримся о дне замера. Замер бесплатный.</p>
+      <div class="tg" id="tg" aria-live="polite">
+        <div class="head"><i>Р</i><div>Заявки «Ровно»<small>бот · в Telegram менеджера</small></div></div>
+        <div class="msg" id="tgMsg"></div>
+        <p class="note">Это демо-сайт: заявка никуда не ушла. В рабочем проекте она так приходит менеджеру в Telegram через секунду после отправки. <a href="https://t.me/remont1919_bot" target="_blank" rel="noopener">Попробовать бота заявок</a></p>
+      </div>
+    </div>
+    <form class="lead-form" id="form" novalidate>
+      <label>Имя<input name="name" autocomplete="name" required></label>
+      <label>Телефон<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+7 900 000-00-00"></label>
+      <label>Что нужно сделать
+        <select name="kind" id="kindSel">
+          <option>Косметический ремонт</option><option selected>Капитальный ремонт</option><option>Дизайнерский ремонт</option><option>Только санузел</option>
+        </select></label>
+      <label>Площадь, м²<input name="area" id="areaField" inputmode="numeric" value="54"></label>
+      <label>Комментарий<textarea name="comment" placeholder="Например: новостройка, нужен ремонт к марту"></textarea></label>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit">Отправить заявку</button>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap">Демо-сайт: компания «Ровно» вымышленная, цены приведены для примера.</div></footer>
+
+<script>
+  const area=document.getElementById("area"), out=document.getElementById("areaOut"), total=document.getElementById("total"),
+        mark=document.getElementById("mark"), kinds=document.querySelectorAll('input[name="kind"]');
+  const fmt=n=>n.toLocaleString("ru-RU")+" ₽";
+  function calc(){
+    const k=[...kinds].find(r=>r.checked), a=+area.value;
+    out.textContent=a+" м²"; total.textContent=fmt(a*+k.value);
+    mark.style.left=((a-area.min)/(area.max-area.min)*100)+"%";
+    area.setAttribute("aria-valuetext",a+" квадратных метров");
+  }
+  area.addEventListener("input",calc); kinds.forEach(r=>r.addEventListener("change",calc)); calc();
+  document.getElementById("calcGo").addEventListener("click",()=>{
+    const k=[...kinds].find(r=>r.checked).dataset.name;
+    document.getElementById("areaField").value=area.value;
+    const sel=document.getElementById("kindSel"); [...sel.options].forEach(o=>{o.selected=o.text.startsWith(k)});
+  });
+  document.getElementById("form").addEventListener("submit",e=>{
+    e.preventDefault(); const f=e.target, err=document.getElementById("err");
+    if(f.website.value) return;
+    if(!f.name.value.trim()){err.textContent="Напишите, как к вам обращаться.";f.name.focus();return}
+    if(f.phone.value.replace(/\D/g,"").length<10){err.textContent="Проверьте телефон: нужно 10–11 цифр.";f.phone.focus();return}
+    err.textContent="";
+    const now=new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
+    document.getElementById("tgMsg").textContent=
+      "🆕 Заявка с сайта · "+now+"\n👤 "+f.name.value.trim()+"\n📞 "+f.phone.value.trim()+"\n🛠 "+f.kind.value+(f.area.value?", "+f.area.value+" м²":"")+
+      (f.comment.value.trim()?"\n💬 "+f.comment.value.trim():"");
+    const tg=document.getElementById("tg"); tg.classList.add("show"); tg.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+</script>
+</body>
+</html>
