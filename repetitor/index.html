@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Математика с Ириной — подготовка к ОГЭ и ЕГЭ (демо-сайт)</title>
+<meta name="description" content="Демо-лендинг репетитора по математике: форматы занятий, цены и запись на пробный урок с заявкой в Telegram.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=IBM+Plex+Sans:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ffffff; --grid:#dfe8f4; --ink:#1f3f8f; --text:#2a2f3a; --muted:#5e6676;
+    --margin:#e05252; --pencil:#8a8f99; --soft:#f3f6fb;
+    --serif:"Literata",Georgia,serif; --sans:"IBM Plex Sans",system-ui,sans-serif; --hand:"Caveat",cursive;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--text);font:400 17px/1.65 var(--sans)}
+  a{color:var(--ink)}
+  :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  h1,h2,h3{font-family:var(--serif);color:#14192a;margin:0;line-height:1.12;font-weight:700}
+  h2{font-size:clamp(28px,3.4vw,42px)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 28px;border-radius:999px;border:0;
+    background:var(--ink);color:#fff;font:600 16px/1 var(--sans);text-decoration:none;cursor:pointer}
+  .btn:hover{background:#17306e}
+  .btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+
+  /* Первый экран: страница тетради */
+  .sheet{position:relative;background:
+      linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px,#fff;
+    border-bottom:1px solid var(--grid)}
+  .sheet::before{content:"";position:absolute;top:0;bottom:0;left:max(28px,calc((100% - 1120px)/2 + 8px));width:2px;background:var(--margin);opacity:.8}
+  header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0 20px 32px}
+  .name{font:700 20px/1 var(--serif);color:#14192a;text-decoration:none}
+  nav.links{display:flex;gap:26px;font-weight:500}
+  nav.links a{text-decoration:none;color:var(--text)}
+  nav.links a:hover{color:var(--ink)}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:48px 0 88px 32px}
+  .hero h1{font-size:clamp(36px,5vw,64px);max-width:13ch}
+  .hero p{max-width:44ch;margin:22px 0 30px;font-size:19px;color:var(--text)}
+  .hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+  .task{position:relative;font-family:var(--hand);color:var(--ink);font-size:clamp(26px,2.6vw,34px);line-height:48px;padding:0 8px}
+  .task .q{color:#14192a}
+  .task .tick{color:var(--margin);font-size:1.6em;position:absolute;right:10px;top:150px;transform:rotate(-8deg)}
+  .task .mark{display:inline-block;border:2px solid var(--margin);border-radius:50%;padding:0 10px;color:var(--margin);transform:rotate(-4deg)}
+  .task small{display:block;font-family:var(--sans);font-size:14px;line-height:1.4;color:var(--pencil);margin-top:14px}
+
+  section{padding:92px 0}
+  .lead{color:var(--muted);max-width:58ch;margin:14px 0 0;font-size:18px}
+
+  .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+  .about dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:14px 22px}
+  .about dt{font:700 34px/1 var(--serif);color:var(--ink)}
+  .about dd{margin:0;align-self:center;color:var(--muted)}
+
+  .formats{background:var(--soft)}
+  .ftable{width:100%;border-collapse:collapse;margin-top:40px;background:#fff}
+  .ftable th,.ftable td{text-align:left;padding:20px 22px;border-bottom:1px solid var(--grid);vertical-align:top}
+  .ftable th{font:500 14px/1.3 var(--sans);color:var(--muted);background:#fff}
+  .ftable td b{display:block;font:700 19px/1.3 var(--serif);color:#14192a}
+  .ftable td:last-child{white-space:nowrap;font-weight:600;color:#14192a;text-align:right}
+  .ftable th:last-child{text-align:right}
+
+  .faq details{border-bottom:1px solid var(--grid);padding:18px 0}
+  .faq summary{cursor:pointer;font:600 18px/1.4 var(--sans);color:#14192a;list-style:none;display:flex;justify-content:space-between;gap:20px}
+  .faq summary::after{content:"+";color:var(--ink);font-size:24px;line-height:1}
+  .faq details[open] summary::after{content:"−"}
+  .faq p{margin:10px 0 0;color:var(--muted);max-width:68ch}
+
+  .signup{background:
+      linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px,#fff}
+  .signup-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  form.lead-form{background:#fff;border:2px solid #14192a;border-radius:14px;padding:30px;display:grid;gap:16px;box-shadow:8px 8px 0 var(--grid)}
+  form.lead-form label{display:grid;gap:6px;font-weight:500;font-size:15px;color:#14192a}
+  form.lead-form input,form.lead-form select{font:400 16px/1.4 var(--sans);padding:12px 14px;border:1px solid #b8c2d4;border-radius:8px;color:#14192a;background:#fff}
+  .err{color:#b3261e;font-size:14px;min-height:20px;margin:0}
+  .hp{position:absolute;left:-9999px}
+  .tg{display:none;background:#17212b;border-radius:16px;padding:14px;color:#fff;font-size:15px;margin-top:26px}
+  .tg.show{display:block}
+  .tg .head{display:flex;gap:10px;align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:12px}
+  .tg .head i{width:34px;height:34px;border-radius:50%;background:var(--ink);display:grid;place-items:center;font-style:normal;font-weight:700}
+  .tg .head small{display:block;color:#7f91a4;font-size:13px}
+  .tg .msg{background:#182533;border-radius:12px 12px 12px 4px;padding:10px 12px;white-space:pre-line;line-height:1.5}
+  .tg .note{color:#9fb0c0;font-size:13.5px;margin:12px 2px 0}
+  footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
+
+  @media (max-width:900px){
+    nav.links{display:none}
+    .hero,.about,.signup-grid{grid-template-columns:1fr}
+    .ftable thead{display:none}
+    .ftable tr{display:grid;grid-template-columns:1fr auto;padding:16px 18px;border-bottom:1px solid var(--grid)}
+    .ftable td{padding:0;border:0}
+    .ftable td:nth-child(2){grid-column:1/-1;grid-row:2;color:var(--muted);margin-top:6px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <div class="wrap">
+    <header class="top">
+      <a class="name" href="#">Математика с Ириной</a>
+      <nav class="links" aria-label="Разделы"><a href="#about">Обо мне</a><a href="#formats">Занятия и цены</a><a href="#faq">Вопросы</a><a href="#signup">Пробный урок</a></nav>
+    </header>
+    <div class="hero">
+      <div>
+        <h1>Готовлю к ОГЭ и ЕГЭ по математике так, чтобы задачи стали понятными</h1>
+        <p>Разбираем не «как решать номер 13», а почему решение работает. Занятия онлайн, 60 минут, с домашними заданиями и проверкой.</p>
+        <div class="acts"><a class="btn" href="#signup">Записаться на пробный урок</a><a class="btn line" href="#formats">Посмотреть цены</a></div>
+      </div>
+      <div class="task" aria-label="Пример решённой задачи">
+        <div class="q">№ 13. Решите уравнение</div>
+        <div>2cos²x − 3cos x + 1 = 0</div>
+        <div>t = cos x,&nbsp; 2t² − 3t + 1 = 0</div>
+        <div>t₁ = 1,&nbsp; t₂ = ½</div>
+        <div>x = 2πk,&nbsp; x = ±π/3 + 2πk</div>
+        <div><span class="mark">2 балла</span></div>
+        <span class="tick" aria-hidden="true">✓</span>
+        <small>Так выглядит разбор на занятии: каждое действие записано и объяснено.</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>Обо мне</h2>
+      <p class="lead">Учитель математики, 9 лет работаю с учениками 7–11 классов. Сама проверяю пробники по критериям ФИПИ, поэтому знаю, за что снимают баллы.</p>
+    </div>
+    <dl>
+      <dt>9 лет</dt><dd>занимаюсь подготовкой к экзаменам</dd>
+      <dt>78</dt><dd>средний балл моих учеников на ЕГЭ профильного уровня</dd>
+      <dt>1 : 1</dt><dd>только индивидуальные занятия, без групп</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="formats" id="formats">
+  <div class="wrap">
+    <h2>Занятия и цены</h2>
+    <p class="lead">Первое занятие — пробное: определяем уровень и составляем план до экзамена.</p>
+    <table class="ftable">
+      <thead><tr><th>Формат</th><th>Что входит</th><th>Цена</th></tr></thead>
+      <tbody>
+        <tr><td><b>Пробный урок</b></td><td>Диагностика по экзаменационным заданиям, план подготовки</td><td>бесплатно</td></tr>
+        <tr><td><b>ОГЭ, 9 класс</b></td><td>Занятие 60 минут, домашнее задание с проверкой</td><td>1 800 ₽</td></tr>
+        <tr><td><b>ЕГЭ, профиль</b></td><td>Занятие 60 минут, вторая часть с разбором критериев</td><td>2 200 ₽</td></tr>
+        <tr><td><b>Школьная программа</b></td><td>Закрываем пробелы, помогаем с контрольными</td><td>1 600 ₽</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2>Частые вопросы</h2>
+    <div style="margin-top:28px">
+      <details><summary>Сколько нужно занятий до экзамена?</summary><p>Обычно 2 занятия в неделю с сентября. Если начинаем позже, план будет плотнее — скажу честно после пробного урока.</p></details>
+      <details><summary>Как проходят онлайн-занятия?</summary><p>По видеосвязи с общей онлайн-доской. Все записи остаются у ученика, к ним можно вернуться перед экзаменом.</p></details>
+      <details><summary>Как родители узнают о прогрессе?</summary><p>Раз в месяц присылаю короткий отчёт: что прошли, результаты пробников, над чем работаем дальше.</p></details>
+      <details><summary>Можно ли перенести занятие?</summary><p>Да, если предупредить за сутки. Перенос без предупреждения оплачивается.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="signup" id="signup">
+  <div class="wrap signup-grid">
+    <div>
+      <h2>Запишитесь на пробный урок</h2>
+      <p class="lead">Отвечу в тот же день и предложу время. Пробный урок бесплатный и ни к чему не обязывает.</p>
+      <div class="tg" id="tg" aria-live="polite">
+        <div class="head"><i>И</i><div>Заявки с сайта<small>бот · в Telegram Ирины</small></div></div>
+        <div class="msg" id="tgMsg"></div>
+        <p class="note">Это демо-сайт: заявка никуда не ушла. В рабочем проекте она так приходит репетитору в Telegram сразу после отправки.</p>
+      </div>
+    </div>
+    <form class="lead-form" id="form" novalidate>
+      <label>Имя ученика или родителя<input name="name" autocomplete="name" required></label>
+      <label>Класс
+        <select name="grade"><option>7 класс</option><option>8 класс</option><option selected>9 класс</option><option>10 класс</option><option>11 класс</option></select></label>
+      <label>Цель
+        <select name="goal"><option>ОГЭ</option><option>ЕГЭ, профиль</option><option>ЕГЭ, база</option><option>Школьная программа</option></select></label>
+      <label>Телефон или ник в Telegram<input name="contact" required placeholder="+7 900 000-00-00 или @username"></label>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit">Записаться на пробный урок</button>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap">Демо-сайт: репетитор вымышленный, цены и результаты приведены для примера.</div></footer>
+
+<script>
+  document.getElementById("form").addEventListener("submit",e=>{
+    e.preventDefault(); const f=e.target, err=document.getElementById("err");
+    if(f.website.value) return;
+    if(!f.name.value.trim()){err.textContent="Напишите, как к вам обращаться.";f.name.focus();return}
+    if(f.contact.value.trim().length<5){err.textContent="Оставьте телефон или ник в Telegram, чтобы я могла ответить.";f.contact.focus();return}
+    err.textContent="";
+    const now=new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
+    document.getElementById("tgMsg").textContent=
+      "📚 Запись на пробный урок · "+now+"\n👤 "+f.name.value.trim()+"\n🎓 "+f.grade.value+", "+f.goal.value+"\n📞 "+f.contact.value.trim();
+    const tg=document.getElementById("tg"); tg.classList.add("show"); tg.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+</script>
+</body>
+</html>
