@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Набросок от imass</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;800&display=swap" rel="stylesheet">
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115196327', 'ym');
+    ym(115196327, 'init', {ssr:true, webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115196327" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<style>
+:root{
+  --ink:#15181d; --muted:#5b6370; --line:#d9dde3; --bg:#eef0f3; --card:#fff;
+  --brand:#2aabee; --acc:#7c4dff; --acc-ink:#fff; --acc-soft:#efe9ff; --site-bg:#faf8f5; --site-ink:#221d1a;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.55 Onest,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* верхняя строка imass */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.top a.brand{display:flex;align-items:center;text-decoration:none}
+.top svg{height:26px;width:auto}
+.top .for{font-size:14px;color:var(--muted);text-align:right}
+
+/* заголовок */
+.intro{padding:28px 0 36px;max-width:780px}
+.intro h1{margin:0;font-weight:800;font-size:clamp(34px,5.4vw,60px);line-height:1.04;letter-spacing:-.035em}
+.intro p{margin:20px 0 0;font-size:19px;color:var(--muted);max-width:620px}
+
+/* сцена: сайт + телефон */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+.browser{background:var(--card);border-radius:18px;box-shadow:0 1px 0 var(--line),0 24px 60px -30px rgba(20,24,30,.35);overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#f3f4f6;border-bottom:1px solid var(--line)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#d5d8dd}
+.bar span{margin-left:10px;flex:1;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 12px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site{background:var(--site-bg);color:var(--site-ink);padding:34px 36px 38px}
+.site-nav{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.site-nav b{font-size:20px;letter-spacing:-.02em}
+.site-nav em{font-style:normal;opacity:.65}
+.site h2{margin:40px 0 0;font-weight:800;font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.03em;max-width:520px}
+.site .lead{margin:14px 0 0;opacity:.72;max-width:460px}
+.site .cta{display:inline-block;margin-top:24px;background:var(--acc);color:var(--acc-ink);border-radius:999px;padding:14px 26px;font-weight:600;font-size:16px}
+.price-list{margin:34px 0 0;padding:0;list-style:none;border-top:1px solid rgba(0,0,0,.1);max-width:520px}
+.price-list li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid rgba(0,0,0,.1);font-size:16px}
+.price-list li span:last-child{font-weight:600;white-space:nowrap}
+.site small{display:block;margin-top:10px;font-size:12px;opacity:.5}
+
+.phone{background:#0e1621;border-radius:40px;padding:14px;box-shadow:0 30px 70px -30px rgba(20,24,30,.6)}
+.screen{background:#0e1621;border-radius:28px;overflow:hidden;color:#fff}
+.tg-head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#17212b}
+.ava{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--acc);color:var(--acc-ink)}
+.tg-head b{display:block;font-size:15px}
+.tg-head small{color:#7f91a4;font-size:12px}
+.chat{display:flex;flex-direction:column;gap:8px;padding:16px 12px 18px;min-height:470px;font-size:14.5px;line-height:1.4}
+.msg{max-width:86%;padding:9px 12px;border-radius:14px;background:#182533;align-self:flex-start;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.msg.me{align-self:flex-end;background:#2b5278}
+.msg.on{opacity:1;transform:none}
+.kb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.kb span{background:#24313f;border-radius:9px;padding:8px 6px;text-align:center;font-size:13px}
+.kb span.pick{background:var(--acc);color:var(--acc-ink)}
+.notify{margin-top:16px;background:var(--card);border-radius:16px;padding:14px 16px;font-size:14px;box-shadow:0 1px 0 var(--line)}
+.notify b{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){.msg{transition:none}}
+
+/* польза и цена */
+.gain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:72px 0 0;padding-top:28px;border-top:1px solid var(--line)}
+.gain h3{margin:0 0 6px;font-size:19px;letter-spacing:-.01em}
+.gain p{margin:0;color:var(--muted);font-size:16px}
+.offer{margin:64px 0 0;background:var(--ink);color:#fff;border-radius:24px;padding:40px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.offer h2{margin:0;font-weight:800;font-size:clamp(26px,3.4vw,38px);line-height:1.1;letter-spacing:-.03em}
+.offer p{margin:12px 0 0;color:#aab3bf}
+.tariffs{display:grid;gap:10px}
+.tariffs div{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;border:1px solid rgba(255,255,255,.16);border-radius:14px}
+.tariffs b{white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;border-radius:999px;padding:15px 26px;font-size:16px}
+.btn.main{background:var(--brand);color:#fff}
+.btn.ghost{border:1.5px solid rgba(255,255,255,.35);color:#fff}
+.note{margin:28px 0 56px;font-size:13px;color:var(--muted);max-width:760px}
+
+@media (max-width:900px){
+  .stage{grid-template-columns:1fr}
+  .phone{max-width:360px;margin:0 auto;width:100%}
+  .gain{grid-template-columns:1fr;gap:20px}
+  .offer{grid-template-columns:1fr;padding:28px}
+  .site{padding:26px 22px 30px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="https://imass.ru/" aria-label="imass — на главную">
+      <svg viewBox="0 0 379 100" fill="none" aria-hidden="true"><rect x="8" y="17.75" width="29.5" height="10.75" rx="5.4" fill="#15181d"/><rect x="8" y="36.5" width="45.7" height="10.75" rx="5.4" fill="#15181d"/><rect x="8" y="55.4" width="59.1" height="10.75" rx="5.4" fill="#15181d"/><rect x="8" y="74.2" width="72.6" height="10.75" rx="5.4" fill="#2aabee"/><g transform="translate(115 0)"><circle cx="10" cy="19" r="9" fill="#2aabee"/><path d="M10 85V47M34 85V58a13 13 0 0 1 26 0V85M60 58a13 13 0 0 1 26 0V85M148 47V85" stroke="#15181d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><circle cx="129" cy="66" r="19" stroke="#15181d" stroke-width="14"/><path d="M198 52C193 45 171 44 170 56C169 66 197 64 197 75C197 88 173 87 168 80 M245 52C240 45 218 44 217 56C216 66 244 64 244 75C244 88 220 87 215 80" stroke="#15181d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+    </a>
+    <div class="for">Набросок для <span id="for-name"></span></div>
+  </header>
+
+  <section class="intro">
+    <h1 id="title"></h1>
+    <p id="lead"></p>
+  </section>
+
+  <section class="stage" aria-label="Как это могло бы выглядеть">
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i><span id="url"></span></div>
+      <div class="site">
+        <div class="site-nav"><b data-name></b><em id="site-city"></em></div>
+        <h2 id="site-h"></h2>
+        <p class="lead" id="site-lead"></p>
+        <span class="cta" id="site-cta"></span>
+        <ul class="price-list" id="site-prices"></ul>
+        <small>Услуги и цены в наброске — для примера, на настоящем сайте будут ваши.</small>
+      </div>
+    </div>
+    <div>
+      <div class="phone"><div class="screen">
+        <div class="tg-head"><div class="ava" id="ava"></div><div><b data-name></b><small>бот</small></div></div>
+        <div class="chat" id="chat" aria-live="polite"></div>
+      </div></div>
+      <div class="notify"><b>Вам в Telegram</b><span id="owner"></span></div>
+    </div>
+  </section>
+
+  <section class="gain" id="gain"></section>
+
+  <section class="offer">
+    <div>
+      <h2 id="offer-h"></h2>
+      <p>Срок — от 2 до 7 дней. Запускаю на сервере, показываю, как пользоваться, первые 7 дней правки бесплатно.</p>
+      <div class="actions">
+        <a class="btn main" href="https://imass.ru/#contact" id="contact">Обсудить с Ильёй</a>
+        <a class="btn ghost" id="live" target="_blank" rel="noopener">Попробовать живой пример</a>
+      </div>
+    </div>
+    <div class="tariffs" id="tariffs"></div>
+  </section>
+
+  <p class="note">Это набросок, который Илья из <a href="https://imass.ru/">imass</a> сделал, чтобы показать идею. Это не официальный сайт этого бизнеса, и он ничего не принимает: записи и заявки здесь никуда не уходят. Название взято из Google Карт.</p>
+</div>
+
+<script>
+(function(){
+  const q = new URLSearchParams(location.search);
+  const clean = s => (s || "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 60);
+  const name = clean(q.get("n")) || "Ваш бизнес";
+  const quoted = q.get("n") ? "«" + name + "»" : name;
+  const city = clean(q.get("c"));
+
+  const BOOK = {
+    verbTitle: "так к вам могли бы записываться клиенты",
+    siteLead: "",
+    lead: "Клиент сам выбирает услугу и время на сайте или в Telegram, вам приходит уведомление, ему — напоминание накануне. Без звонков и переписки.",
+    cta: "Записаться онлайн",
+    live: "https://t.me/lavanda_demobooking_bot",
+    gain: [["Меньше звонков","Записи приходят сами, даже ночью и в выходные, пока вы работаете с клиентами."],
+           ["Меньше неявок","Бот напоминает о визите накануне, а клиент может перенести запись в одно нажатие."],
+           ["Всё в одном месте","Расписание на день и все записи — в Telegram у вас и у мастеров."]],
+    tariffs: [["Бот записи в Telegram","от 3 000 ₽"],["Сайт + бот записи","от 10 000 ₽"]],
+    offer: "Сделаю такую запись для " ,
+  };
+  const T = {
+    salon:  {...BOOK, acc:"#b0477a", soft:"#fbf3f6", h:"Красота без ожидания", ask:"Записаться", services:[["Стрижка","от 1 500 ₽"],["Окрашивание","от 3 500 ₽"],["Укладка","от 1 200 ₽"],["Уход для волос","от 2 000 ₽"]], pick:"Окрашивание"},
+    nails:  {...BOOK, acc:"#c2405c", soft:"#fcf4f2", h:"Маникюр, на который легко записаться", ask:"Записаться", services:[["Маникюр с покрытием","от 1 800 ₽"],["Педикюр","от 2 200 ₽"],["Наращивание","от 3 000 ₽"],["Снятие","от 400 ₽"]], pick:"Маникюр с покрытием"},
+    barber: {...BOOK, acc:"#b5651d", soft:"#f6f2ec", h:"Стрижка в удобное время", ask:"Записаться", services:[["Мужская стрижка","от 1 400 ₽"],["Борода","от 900 ₽"],["Стрижка + борода","от 2 100 ₽"],["Детская стрижка","от 1 000 ₽"]], pick:"Стрижка + борода"},
+    massage:{...BOOK, acc:"#3f7f6e", soft:"#f2f6f3", h:"Запись на массаж и уход за минуту", ask:"Записаться", services:[["Классический массаж","от 2 500 ₽"],["Массаж спины","от 1 500 ₽"],["Чистка лица","от 3 000 ₽"],["Уход для лица","от 2 500 ₽"]], pick:"Классический массаж"},
+    groom:  {...BOOK, acc:"#3a78b5", soft:"#f1f5f9", h:"Груминг без звонков", ask:"Записаться", services:[["Комплекс для собак","от 2 500 ₽"],["Гигиеническая стрижка","от 1 500 ₽"],["Груминг кошек","от 3 000 ₽"],["Стрижка когтей","от 400 ₽"]], pick:"Комплекс для собак"},
+    auto:   {...BOOK, siteLead:"Выберите услугу и свободное время — без звонка и ожидания на линии.", verbTitle:"так к вам могли бы записываться на ремонт и шиномонтаж", lead:"Клиент сам выбирает услугу и свободное время, вам приходит заявка с маркой машины, клиенту — напоминание. В сезон телефон разгружается.", cta:"Записаться на сервис", acc:"#e0661b", soft:"#f4f4f2", h:"Запишитесь на сервис без звонка", ask:"Записаться", services:[["Шиномонтаж","от 2 000 ₽"],["Замена масла","от 900 ₽"],["Диагностика","от 1 500 ₽"],["Развал-схождение","от 1 800 ₽"]], pick:"Шиномонтаж",
+             gain:[["Телефон не разрывается","В сезон смены резины запись идёт сама, мастера не отвлекаются на звонки."],["Нет накладок","Бот показывает только свободное время, два клиента на одно окно не попадут."],["Клиенты возвращаются","Бот напомнит клиенту о ТО или сезонной смене шин."]]},
+    remont: {siteLead:"Укажите площадь — калькулятор сразу покажет примерную стоимость, а замерщик приедет бесплатно.", verbTitle:"так к вам могли бы приходить заявки на ремонт", lead:"Калькулятор стоимости по площади и короткая анкета. Каждая заявка сразу приходит вам в Telegram — ничего не теряется на почте.", cta:"Рассчитать стоимость", live:"https://imass.ru/remont/", acc:"#e2ad00", ink:"#1a1a1a", soft:"#f4f2ec", h:"Ремонт под ключ со сметой за день", ask:"Оставить заявку", services:[["Косметический ремонт","от 4 500 ₽/м²"],["Капитальный ремонт","от 9 000 ₽/м²"],["Ванная под ключ","от 120 000 ₽"],["Выезд замерщика","бесплатно"]], pick:"Ванная под ключ",
+             gain:[["Заявки не теряются","Каждая заявка с телефоном и площадью сразу у вас в Telegram и в таблице."],["Клиент видит цену сразу","Калькулятор даёт ориентир, к вам приходят уже готовые к разговору."],["Видно, кто взял заявку","Менеджеры отмечают заявки, никто не звонит клиенту дважды."]],
+             tariffs:[["Бот для заявок","от 2 500 ₽"],["Лендинг с заявками в Telegram","от 10 000 ₽"]], offer:"Сделаю такой сайт для "},
+    clean:  {siteLead:"Ответьте на три вопроса — и сразу узнаете стоимость уборки.", verbTitle:"так к вам могли бы приходить заявки на уборку", lead:"Клиент отвечает на пару вопросов — площадь, тип уборки, дата — и сразу видит примерную цену. Вам приходит готовая заявка.", cta:"Рассчитать уборку", live:"https://t.me/remont1919_bot", acc:"#1f9d8b", soft:"#f0f6f5", h:"Чистая квартира без лишних созвонов", ask:"Рассчитать уборку", services:[["Поддерживающая уборка","от 2 900 ₽"],["Генеральная уборка","от 6 500 ₽"],["После ремонта","от 9 000 ₽"],["Мытьё окон","от 1 500 ₽"]], pick:"Генеральная уборка",
+             gain:[["Заявка с расчётом","Площадь, тип уборки и дата — менеджеру остаётся только подтвердить."],["Ответ за секунды","Бот отвечает клиенту сразу, пока он не ушёл к конкурентам."],["Повторные заказы","Бот сам напомнит клиенту о следующей уборке."]],
+             tariffs:[["Бот для заявок с расчётом","от 2 500 ₽"],["Сайт + бот","от 10 000 ₽"]], offer:"Сделаю такую запись для "},
+    kids:   {...BOOK, siteLead:"Выберите направление и удобное время — первое занятие бесплатно.", verbTitle:"так родители могли бы записываться на пробное занятие", lead:"Родитель выбирает направление, возраст ребёнка и удобное время. Заявка сразу приходит вам в Telegram.", cta:"Записаться на пробное", live:"https://imass.ru/repetitor/", acc:"#3d6fd6", soft:"#f1f4fa", h:"Пробное занятие — в два клика", ask:"Записаться на пробное", services:[["Развивающие занятия, 3–6 лет","от 600 ₽"],["Английский","от 800 ₽"],["Подготовка к школе","от 700 ₽"],["Пробное занятие","бесплатно"]], pick:"Английский",
+             gain:[["Заявки в любое время","Родители записываются вечером, когда у них есть минута, а не в часы работы."],["Меньше пропусков","Бот напоминает о занятии накануне."],["Всё по группам","Вы видите, кто куда записан, и сколько мест осталось."]]},
+    cafe:   {siteLead:"Соберите заказ с телефона — заберёте без очереди.", verbTitle:"так ваши гости могли бы заказывать заранее", lead:"Меню в Telegram: гость собирает заказ с телефона и забирает без очереди. Заказ сразу приходит бариста.", cta:"Открыть меню", live:"https://t.me/kofe_zerno_bot", acc:"#8a5a3b", soft:"#f6f1ea", h:"Кофе, который уже ждёт вас", ask:"Открыть меню", services:[["Капучино 300 мл","220 ₽"],["Флэт уайт","240 ₽"],["Круассан","180 ₽"],["Чизкейк","290 ₽"]], pick:"Капучино 300 мл",
+             gain:[["Без очереди","Гость заказывает по дороге и забирает готовый кофе."],["Больше заказов утром","Предзаказ разгружает час пик, бариста успевает больше."],["Своя база гостей","Можно рассказывать о новинках и акциях постоянным гостям."]],
+             tariffs:[["Меню и предзаказ в Telegram","от 7 000 ₽"],["Бот предзаказа","от 5 000 ₽"]], offer:"Сделаю такое меню для "},
+    flowers:{siteLead:"Выберите букет и время доставки — остальное сделаем мы.", verbTitle:"так у вас могли бы заказывать букеты", lead:"Каталог букетов с ценами, корзина и оформление доставки в Telegram. Заказ сразу приходит вам — без переписки «а сколько стоит этот».", cta:"Выбрать букет", live:"https://t.me/zerno_list_shop_bot", acc:"#5f8a54", soft:"#f3f6f0", h:"Букет с доставкой за пару минут", ask:"Каталог", services:[["Букет «Нежность»","2 900 ₽"],["101 роза","от 12 000 ₽"],["Сезонный букет","от 2 200 ₽"],["Доставка по городу","от 400 ₽"]], pick:"Букет «Нежность»",
+             gain:[["Заказ без переписки","Клиент видит цены и оформляет заказ сам, вы получаете готовый заказ."],["Работает ночью","К 8 Марта и 14 февраля заказы принимаются круглосуточно."],["Повторные продажи","Бот напомнит о дне рождения или годовщине, если клиент попросит."]],
+             tariffs:[["Магазин в Telegram","от 5 000 ₽"],["Сайт + магазин","от 10 000 ₽"]], offer:"Сделаю такой магазин для "},
+  };
+  const key = (q.get("t") || "salon").toLowerCase();
+  const d = T[key] || T.salon;
+  d.gain = d.gain || BOOK.gain; d.tariffs = d.tariffs || BOOK.tariffs; d.offer = d.offer || BOOK.offer;
+
+  const root = document.documentElement.style;
+  root.setProperty("--acc", d.acc); root.setProperty("--site-bg", d.soft);
+  if (d.ink) root.setProperty("--acc-ink", d.ink);
+  document.querySelectorAll("[data-name]").forEach(e => e.textContent = q.get("n") ? quoted : name);
+  document.getElementById("for-name").textContent = q.get("n") ? quoted : "вас";
+  document.title = "Набросок для " + (q.get("n") ? quoted : "вас") + " — imass";
+  const set = (id, t) => { document.getElementById(id).textContent = t; };
+  set("title", (q.get("n") ? quoted + ", " : "Вот ") + d.verbTitle);
+  set("lead", d.lead + " Набросок сделан специально для вас — посмотрите, как это выглядело бы.");
+  set("url", "imass.ru/demo — набросок, не настоящий сайт");
+  set("site-city", city);
+  set("site-h", d.h); set("site-lead", d.siteLead || "Выберите услугу и удобное время — запись займёт минуту, подтверждение придёт в Telegram."); set("site-cta", d.cta);
+  set("ava", name.replace(/[«»"']/g, "").trim().charAt(0).toUpperCase() || "B");
+  set("offer-h", d.offer + (q.get("n") ? quoted : "вас") + " за 2–7 дней");
+  document.getElementById("live").href = d.live;
+  document.getElementById("site-prices").innerHTML = "";
+  d.services.forEach(([s, p]) => { const li = document.createElement("li");
+    li.innerHTML = "<span></span><span></span>"; li.children[0].textContent = s; li.children[1].textContent = p;
+    document.getElementById("site-prices").appendChild(li); });
+  const gain = document.getElementById("gain");
+  d.gain.forEach(([h, p]) => { const div = document.createElement("div");
+    div.innerHTML = "<h3></h3><p></p>"; div.children[0].textContent = h; div.children[1].textContent = p; gain.appendChild(div); });
+  const tar = document.getElementById("tariffs");
+  d.tariffs.forEach(([s, p]) => { const div = document.createElement("div");
+    div.innerHTML = "<span></span><b></b>"; div.children[0].textContent = s; div.children[1].textContent = p; tar.appendChild(div); });
+
+  // диалог в телефоне
+  const isBook = ["salon","nails","barber","massage","groom","auto","kids"].includes(key) || !T[key];
+  const steps = [];
+  const svc = d.services.slice(0, 4).map(s => s[0]);
+  if (isBook) {
+    steps.push(["me", d.ask]);
+    steps.push(["bot", "Здравствуйте! Это бот " + (q.get("n") ? quoted : "записи") + ". Что вас интересует?", svc, d.pick]);
+    steps.push(["bot", "Свободное время в пятницу:", ["12:00","14:30","17:00","18:30"], "14:30"]);
+    steps.push(["bot", "Готово! Ждём вас в пятницу в 14:30. Напомню накануне вечером."]);
+    set("owner", "🔔 Новая запись: Анна, " + d.pick.toLowerCase() + ", пт 14:30");
+  } else if (key === "cafe") {
+    steps.push(["me", d.ask]);
+    steps.push(["bot", "Меню " + (q.get("n") ? quoted : "кофейни") + ". Что приготовить?", svc, d.pick]);
+    steps.push(["bot", "Когда заберёте?", ["Через 10 минут","Через 20 минут"], "Через 10 минут"]);
+    steps.push(["bot", "Заказ №34 принят. Капучино будет готов через 10 минут."]);
+    set("owner", "☕ Заказ №34: капучино 300 мл, заберут через 10 минут");
+  } else if (key === "flowers") {
+    steps.push(["me", d.ask]);
+    steps.push(["bot", "Каталог " + (q.get("n") ? quoted : "магазина") + ":", svc, d.pick]);
+    steps.push(["bot", "Как получить?", ["Доставка","Самовывоз"], "Доставка"]);
+    steps.push(["bot", "Заказ №58 оформлен. Доставим сегодня с 18:00 до 20:00."]);
+    set("owner", "💐 Заказ №58: букет «Нежность», доставка сегодня 18–20");
+  } else {
+    steps.push(["me", d.ask]);
+    steps.push(["bot", "Здравствуйте! Что нужно сделать?", svc, d.pick]);
+    steps.push(["bot", "Какая площадь?", ["до 30 м²","30–60 м²","60–90 м²","больше 90 м²"], "30–60 м²"]);
+    steps.push(["bot", "Спасибо! Заявка принята, перезвоним в течение 15 минут."]);
+    set("owner", "📩 Заявка: " + d.pick.toLowerCase() + ", 30–60 м², перезвонить");
+  }
+  const chat = document.getElementById("chat");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  steps.forEach(([who, text, kb, pick], i) => {
+    const m = document.createElement("div"); m.className = "msg" + (who === "me" ? " me" : "");
+    m.textContent = text;
+    if (kb) { const g = document.createElement("div"); g.className = "kb";
+      kb.forEach(k => { const s = document.createElement("span"); s.textContent = k; if (k === pick) s.className = "pick"; g.appendChild(s); });
+      m.appendChild(g); }
+    chat.appendChild(m);
+    setTimeout(() => m.classList.add("on"), still ? 0 : 400 + i * 900);
+  });
+
+  // Метрика: что открыли демо, без названия бизнеса
+  if (window.ym) ym(115196327, "reachGoal", "demo_view", {niche: key});
+  document.getElementById("contact").addEventListener("click", () => window.ym && ym(115196327, "reachGoal", "demo_contact", {niche: key}));
+})();
+</script>
+</body>
+</html>
