@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сколько клиентов теряет ваша запись — бесплатный расчёт | imass</title>
+<meta name="description" content="Пять вопросов, одна минута: посчитайте, сколько записей и денег уходит, пока клиент ждёт ответа, и посмотрите, как это решает бот записи.">
+<link rel="canonical" href="https://imass.ru/audit/">
+<meta property="og:title" content="Сколько клиентов теряет ваша запись?">
+<meta property="og:description" content="Бесплатный расчёт за минуту: записи, деньги и часы, которые уходят на переписку.">
+<meta property="og:image" content="https://imass.ru/og.png">
+<meta property="og:url" content="https://imass.ru/audit/">
+<link rel="icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;800&display=swap" rel="stylesheet">
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115196327', 'ym');
+    ym(115196327, 'init', {ssr:true, webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115196327" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<style>
+:root{
+  --bg:#000; --surface:#111214; --surface-2:#1a1c20; --white:#fff; --text:rgba(255,255,255,.86);
+  --muted:rgba(255,255,255,.58); --line:rgba(255,255,255,.14); --accent:#2aabee; --loss:#ff7a59;
+  --font:Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.55 var(--font)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--white);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.top .logo{line-height:0}
+.top svg{height:28px;width:auto}
+.top a.back{color:var(--muted);text-decoration:none;font-size:15px}
+.top a.back:hover{color:var(--white)}
+
+.intro{padding:56px 0 44px;max-width:820px}
+.intro h1{margin:0;color:var(--white);font-weight:800;font-size:clamp(38px,6vw,76px);line-height:1;letter-spacing:-.045em}
+.intro p{margin:22px 0 0;font-size:clamp(17px,1.5vw,20px);color:var(--muted);max-width:56ch}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:40px;align-items:start;padding-bottom:110px}
+@media (max-width:980px){.grid{grid-template-columns:1fr}}
+
+/* вопросы */
+.q{border-top:1px solid var(--line);padding:28px 0}
+.q:first-child{border-top:0;padding-top:0}
+.q legend{float:left;width:100%;display:flex;gap:14px;align-items:baseline;padding:0;margin:0 0 16px;color:var(--white);font-weight:600;font-size:19px;letter-spacing:-.01em}
+.q legend .n{color:var(--accent);font-weight:800;font-size:15px;min-width:18px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.q legend + *{clear:both}
+.hint{margin:-8px 0 14px 32px;color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding-left:32px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-block;padding:11px 18px;border-radius:999px;background:var(--surface);color:var(--text);
+  box-shadow:inset 0 0 0 1.5px var(--line);font-size:16px;cursor:pointer;transition:background .15s,box-shadow .15s,color .15s}
+.chips label:hover span{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.chips input:checked + span{background:var(--white);color:#000;box-shadow:none;font-weight:600}
+.chips input:focus-visible + span{outline:2px solid var(--white);outline-offset:3px}
+.row{display:flex;gap:12px;flex-wrap:wrap;padding-left:32px;align-items:center}
+.field{display:flex;flex-direction:column;gap:6px;flex:1 1 200px}
+.field small{color:var(--muted);font-size:14px}
+input[type=number],input[type=text]{width:100%;background:var(--surface);border:0;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--white);
+  font:500 18px var(--font);padding:12px 16px;border-radius:14px}
+input[type=number]:focus,input[type=text]:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--white)}
+.cur{display:flex;gap:6px}
+.cur label span{padding:11px 16px}
+
+/* результат */
+.result{position:sticky;top:20px;background:var(--surface);border-radius:26px;padding:30px 30px 26px}
+.result h2{margin:0;color:var(--white);font-size:15px;font-weight:600;letter-spacing:0;color:var(--muted)}
+.empty{margin:18px 0 6px;color:var(--muted);font-size:17px}
+.big{margin:16px 0 0;color:var(--white);font-weight:800;font-size:clamp(44px,5vw,64px);letter-spacing:-.04em;line-height:1}
+.big small{display:block;margin-top:8px;font-size:17px;font-weight:500;letter-spacing:0;color:var(--text)}
+.money{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:14px}
+.money div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.money b{color:var(--white);font-size:22px;letter-spacing:-.02em;white-space:nowrap}
+.money b.loss{color:var(--loss)}
+.fix{margin:22px 0 0;padding:18px 20px;border-radius:16px;background:var(--surface-2);font-size:16px;line-height:1.5}
+.fix strong{color:var(--white)}
+.acts{display:grid;gap:10px;margin-top:22px}
+.btn{display:flex;justify-content:center;align-items:center;gap:8px;border:0;cursor:pointer;text-decoration:none;text-align:center;
+  background:var(--white);color:#000;font:600 16px var(--font);padding:14px 22px;border-radius:999px;transition:opacity .2s}
+.btn:hover{opacity:.85}
+.btn.accent{background:var(--accent);color:#fff}
+.btn.ghost{background:transparent;color:var(--white);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+.btn.ghost:hover{opacity:1;box-shadow:inset 0 0 0 1.5px var(--white)}
+.alt{display:flex;justify-content:center;gap:18px;margin-top:6px;font-size:15px}
+.alt a,.alt button{color:var(--muted);background:none;border:0;font:inherit;cursor:pointer;padding:4px;text-decoration:underline;text-underline-offset:3px}
+.alt a:hover,.alt button:hover{color:var(--white)}
+details{margin-top:20px;border-top:1px solid var(--line);padding-top:14px;font-size:15px;color:var(--muted)}
+summary{cursor:pointer;color:var(--text)}
+details ul{margin:10px 0 0;padding-left:18px}
+details li{margin:4px 0}
+.hidden{display:none!important}
+.peek{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:none;justify-content:space-between;align-items:center;gap:12px;
+  background:var(--white);color:#000;border-radius:18px;padding:12px 14px 12px 18px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.5);text-decoration:none}
+.peek b{font-size:18px}
+.peek span.go{background:#000;color:#fff;border-radius:999px;padding:8px 14px;font-weight:600;white-space:nowrap}
+@media (max-width:980px){.peek.on{display:flex}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--white);color:#000;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="https://imass.ru/" aria-label="imass — на главную"><svg role="img" aria-label="imass" viewBox="0 0 379 100" fill="none"><rect x="8.0625" y="17.75" width="29.5625" height="10.75" rx="5.375" fill="#fff"/><rect x="8.0625" y="36.5625" width="45.6875" height="10.75" rx="5.375" fill="#fff"/><rect x="8.0625" y="55.375" width="59.125" height="10.75" rx="5.375" fill="#fff"/><rect x="8.0625" y="74.1875" width="72.5625" height="10.75" rx="5.375" fill="#2aabee"/><g transform="translate(115 0)"><circle cx="10" cy="19" r="9" fill="#2aabee"/><path d="M10 85V47M34 85V58a13 13 0 0 1 26 0V85M60 58a13 13 0 0 1 26 0V85M148 47V85" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><circle cx="129" cy="66" r="19" stroke="#fff" stroke-width="14"/><path d="M198 52C193 45 171 44 170 56C169 66 197 64 197 75C197 88 173 87 168 80 M245 52C240 45 218 44 217 56C216 66 244 64 244 75C244 88 220 87 215 80" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g></svg></a>
+    <a class="back" href="https://imass.ru/">Все услуги</a>
+  </header>
+
+  <section class="intro">
+    <h1>Сколько клиентов теряет ваша запись?</h1>
+    <p>Пять вопросов, одна минута. Посчитаем, сколько записей и денег уходит, пока клиент ждёт ответа, и сколько часов в месяц съедает переписка.</p>
+  </section>
+
+  <div class="grid">
+    <form id="f" autocomplete="off" onsubmit="return false">
+      <fieldset class="q">
+        <legend><span class="n">1</span>Какой у вас бизнес?</legend>
+        <div class="chips" data-name="type">
+          <label><input type="radio" name="type" value="salon"><span>Салон красоты</span></label>
+          <label><input type="radio" name="type" value="barber"><span>Барбершоп</span></label>
+          <label><input type="radio" name="type" value="nails"><span>Маникюр</span></label>
+          <label><input type="radio" name="type" value="massage"><span>Массаж и SPA</span></label>
+          <label><input type="radio" name="type" value="clinic"><span>Клиника, стоматология</span></label>
+          <label><input type="radio" name="type" value="cafe"><span>Кафе, доставка</span></label>
+          <label><input type="radio" name="type" value="other"><span>Другое</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend><span class="n">2</span><span id="q2">Сколько обращений в день?</span></legend>
+        <p class="hint">Звонки и сообщения вместе, в обычный день.</p>
+        <div class="chips">
+          <label><input type="radio" name="per_day" value="5"><span>около 5</span></label>
+          <label><input type="radio" name="per_day" value="10"><span>около 10</span></label>
+          <label><input type="radio" name="per_day" value="20"><span>около 20</span></label>
+          <label><input type="radio" name="per_day" value="40"><span>40 и больше</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend><span class="n">3</span><span id="q3">Как клиенты записываются сейчас?</span></legend>
+        <div class="chips">
+          <label><input type="radio" name="how" value="phone"><span>По телефону</span></label>
+          <label><input type="radio" name="how" value="dm"><span>Пишут в директ и мессенджеры</span></label>
+          <label><input type="radio" name="how" value="online"><span>Есть онлайн-запись, но всё равно пишут</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend><span class="n">4</span>Отвечаете вечером и в выходные?</legend>
+        <div class="chips">
+          <label><input type="radio" name="evening" value="always"><span>Да, почти всегда</span></label>
+          <label><input type="radio" name="evening" value="sometimes"><span>Иногда</span></label>
+          <label><input type="radio" name="evening" value="never"><span>Нет, только в рабочее время</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend><span class="n">5</span>Средний чек</legend>
+        <div class="row">
+          <div class="field">
+            <input type="number" id="check" name="check" min="1" step="1" inputmode="numeric" placeholder="например, 2500" aria-label="Средний чек">
+          </div>
+          <div class="chips cur" style="padding-left:0">
+            <label><input type="radio" name="cur" value="rub" checked><span>₽</span></label>
+            <label><input type="radio" name="cur" value="eur"><span>€</span></label>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend><span class="n">+</span>Чтобы показать пример с вашим названием</legend>
+        <p class="hint">Необязательно. Подставится в набросок и в сообщение, если решите написать.</p>
+        <div class="row">
+          <label class="field"><small>Название</small><input type="text" id="name" maxlength="40" placeholder="Например, Лаванда"></label>
+          <label class="field"><small>Город</small><input type="text" id="city" maxlength="30" placeholder="Например, Белград"></label>
+        </div>
+      </fieldset>
+    </form>
+
+    <aside class="result" id="res" aria-live="polite">
+      <h2>Ваш расчёт</h2>
+      <p class="empty" id="empty">Ответьте на вопросы слева — цифры появятся здесь сразу.</p>
+      <div id="out" class="hidden">
+        <p class="big"><span id="lost">0</span><small id="lost-l">клиентов в месяц не доходят до записи</small></p>
+        <div class="money">
+          <div><span>Недополученная выручка</span><b class="loss" id="rev">0</b></div>
+          <div><span>Времени на переписку</span><b id="hours">0</b></div>
+        </div>
+        <p class="fix" id="fix"></p>
+        <div class="acts">
+          <a class="btn accent hidden" id="demo" target="_blank" rel="noopener">Посмотреть, как это будет у вас</a>
+          <a class="btn" id="tg" target="_blank" rel="noopener">Обсудить с Ильёй в Telegram</a>
+          <div class="alt">
+            <a id="wa" href="https://wa.me/message/NDMLFIR2P5B6G1" target="_blank" rel="noopener">WhatsApp</a>
+            <a id="mail" href="mailto:ilyaimass1@gmail.com">Почта</a>
+            <button type="button" id="copy">Скопировать расчёт</button>
+          </div>
+        </div>
+        <details>
+          <summary>Как мы считаем</summary>
+          <ul id="how-list"></ul>
+          <p>Это ориентир по средним допущениям, а не обещание. Точнее посчитаем по вашим цифрам за месяц.</p>
+        </details>
+      </div>
+    </aside>
+  </div>
+</div>
+<a class="peek" id="peek" href="#res"><span>Теряете <b id="peek-n">≈ 0</b> <span id="peek-l">клиентов в месяц</span></span><span class="go">Расчёт</span></a>
+<footer><div class="wrap">imass — боты записи, заявок и автоматизация для малого бизнеса · <a href="https://imass.ru/">imass.ru</a></div></footer>
+
+<script>
+(() => {
+  const TG = "ilyaimass";
+  // Средний чек по умолчанию, если поле пустое
+  const CHECK = {salon:{rub:2500,eur:35}, barber:{rub:1500,eur:20}, nails:{rub:2000,eur:30}, massage:{rub:3000,eur:45},
+                 clinic:{rub:4000,eur:60}, cafe:{rub:900,eur:15}, other:{rub:2500,eur:35}};
+  // Какой набросок показывать на imass.ru/demo
+  const DEMO = {salon:"salon", barber:"barber", nails:"nails", massage:"massage", cafe:"cafe"};
+  const NAMES = {salon:"салон красоты", barber:"барбершоп", nails:"студия маникюра", massage:"массаж и SPA",
+                 clinic:"клиника", cafe:"кафе и доставка", other:"другое"};
+  // Допущения (показываются клиенту в «Как мы считаем»)
+  const WANT = 0.5;                                   // доля обращений, которые хотят записаться или заказать
+  const LOSS_EVENING = {always:.03, sometimes:.07, never:.12};  // не дождались ответа
+  const LOSS_HOW = {phone:.08, dm:.05, online:.02};   // не дозвонились / ушли, пока шла переписка
+  const MIN_PER = {phone:4, dm:5, online:2};          // минут на одну запись вручную
+  const DAYS = 26;                                     // рабочих дней в месяце
+
+  const f = document.getElementById("f");
+  const $ = (id) => document.getElementById(id);
+  const val = (n) => (f.querySelector(`input[name="${n}"]:checked`) || {}).value;
+  const fmt = (n) => Math.round(n).toLocaleString("ru-RU");
+  let done = false, last = "", shown = false, resVisible = false;
+  const peek = () => $("peek").classList.toggle("on", shown && !resVisible);
+  new IntersectionObserver((e) => { resVisible = e[0].isIntersecting; peek(); }, {threshold: .15}).observe(document.getElementById("res"));
+
+  function plural(n, one, few, many) {
+    const m10 = n % 10, m100 = n % 100;
+    return m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many;
+  }
+
+  function update() {
+    const type = val("type"), per = +val("per_day"), how = val("how"), ev = val("evening"), cur = val("cur");
+    const cafe = type === "cafe";
+    $("q2").textContent = cafe ? "Сколько заказов и обращений в день?" : "Сколько обращений в день?";
+    $("q3").textContent = cafe ? "Как принимаете заказы сейчас?" : "Как клиенты записываются сейчас?";
+    if (type && !$("check").value) $("check").placeholder = "например, " + fmt(CHECK[type][cur]);
+    if (!(type && per && how && ev)) return;
+
+    const check = +$("check").value || CHECK[type][cur];
+    const sign = cur === "eur" ? " €" : " ₽";
+    const want = per * DAYS * WANT;                         // желающих в месяц
+    const lossRate = Math.min(LOSS_EVENING[ev] + LOSS_HOW[how], .25);
+    const lost = Math.max(1, Math.round(want * lossRate));
+    const rev = lost * check;
+    const hours = want * MIN_PER[how] / 60;
+
+    $("empty").classList.add("hidden"); $("out").classList.remove("hidden");
+    $("lost").textContent = "≈ " + fmt(lost);
+    $("lost-l").textContent = (cafe ? plural(lost, "заказ", "заказа", "заказов") + " в месяц не доходят до вас"
+                                    : plural(lost, "клиент", "клиента", "клиентов") + " в месяц не доходят до записи");
+    $("rev").textContent = "≈ " + fmt(rev) + sign;
+    $("hours").textContent = "≈ " + fmt(hours) + " " + plural(Math.round(hours), "час", "часа", "часов");
+    $("fix").innerHTML = cafe
+      ? "<strong>Как это решает бот заказов:</strong> гость сам собирает заказ из меню в любое время, вы получаете его сразу с адресом и временем — без звонков и переписки."
+      : "<strong>Как это решает бот записи:</strong> клиент сам выбирает услугу и свободное время в любое время суток, вам приходит уведомление, клиенту — напоминание за день.";
+
+    const list = [
+      `Обращений в месяц: ${per} в день × ${DAYS} рабочих дней.`,
+      `Половина из них — желание записаться${cafe ? " или заказать" : ""} (остальное — вопросы).`,
+      `Из них не доходят до записи ≈ ${Math.round(lossRate * 100)}%: не дождались ответа вечером или в выходные и ушли, пока шли звонки и переписка.`,
+      `На одну запись вручную уходит ${MIN_PER[how]} мин.`,
+      `Средний чек: ${fmt(check)}${sign}${$("check").value ? "" : " (типичный для вашей сферы — впишите свой)"}.`,
+    ];
+    $("how-list").innerHTML = "";
+    list.forEach((t) => { const li = document.createElement("li"); li.textContent = t; $("how-list").appendChild(li); });
+
+    const name = $("name").value.trim(), city = $("city").value.trim();
+    const demo = $("demo");
+    if (DEMO[type]) {
+      const p = new URLSearchParams({t: DEMO[type]});
+      if (name) p.set("n", name);
+      if (city) p.set("c", city);
+      demo.href = "https://imass.ru/demo/?" + p.toString();
+      demo.classList.remove("hidden");
+    } else demo.classList.add("hidden");
+
+    last = `Расчёт imass.ru/audit: ${NAMES[type]}${name ? " «" + name + "»" : ""}${city ? ", " + city : ""}. ` +
+           `${per} обращений в день, ${{phone:"запись по телефону", dm:"запись в мессенджерах", online:"онлайн-запись"}[how]}, ` +
+           `вечером отвечаем: ${{always:"почти всегда", sometimes:"иногда", never:"нет"}[ev]}, чек ${fmt(check)}${sign}. ` +
+           `Теряем ≈ ${fmt(lost)} ${cafe ? "заказов" : "клиентов"} и ≈ ${fmt(rev)}${sign} в месяц, ≈ ${fmt(hours)} ч на переписку.`;
+    const msg = "Здравствуйте, Илья! " + last + " Хочу обсудить, как это исправить.";
+    $("tg").href = "https://t.me/" + TG + "?text=" + encodeURIComponent(msg);
+    $("mail").href = "mailto:ilyaimass1@gmail.com?subject=" + encodeURIComponent("Расчёт записи") + "&body=" + encodeURIComponent(msg);
+
+    $("peek-n").textContent = "≈ " + fmt(lost);
+    $("peek-l").textContent = (cafe ? plural(lost, "заказ", "заказа", "заказов") : plural(lost, "клиента", "клиентов", "клиентов")) + " в месяц";
+    shown = true; peek();
+    if (!done) { done = true; window.ym && ym(115196327, "reachGoal", "audit_done", {type}); }
+  }
+
+  f.addEventListener("input", update);
+  f.addEventListener("change", update);
+  $("demo").addEventListener("click", () => window.ym && ym(115196327, "reachGoal", "audit_demo"));
+  ["tg", "wa", "mail"].forEach((id) => $(id).addEventListener("click", () => window.ym && ym(115196327, "reachGoal", "audit_contact", {via: id})));
+  $("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(last); toast("Расчёт скопирован"); }
+    catch { toast("Не получилось скопировать"); }
+  });
+  function toast(t) {
+    const d = document.createElement("div"); d.className = "toast"; d.textContent = t; d.setAttribute("role", "status");
+    document.body.appendChild(d); setTimeout(() => d.remove(), 1800);
+  }
+})();
+</script>
+</body>
+</html>
