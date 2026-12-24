@@ -319,6 +319,10 @@
   .case ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; }
   .case li { padding-left: 24px; position: relative; }
   .case li::before { content: ""; position: absolute; left: 2px; top: 12px; width: 12px; height: 1.5px; background: rgba(255,255,255,.6); }
+  .cab-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; }
+  .cab-pic { display: block; border-radius: 14px; overflow: hidden; } .cab-pic img { display: block; width: 100%; height: auto; }
+  .cab .try { margin-top: 28px; }
+  @media (max-width: 900px) { .cab-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
   .case-demo { display: flex; flex-direction: column; gap: 14px; }
   .site-card { background: #f6f1ea; color: #2c2430; border-radius: 16px; padding: 16px 18px; font-size: 14px;
     box-shadow: 0 30px 60px -25px rgba(236,143,184,.55); }
@@ -695,6 +699,27 @@
   </div>
 </section>
 
+<!-- ================= КАБИНЕТ ================= -->
+<section class="case cab" id="kabinet">
+  <div class="wrap">
+    <div class="cab-grid">
+      <div class="info">
+        <div class="kind">Демо · веб-кабинет для салона</div>
+        <h2>Кабинет, где видно весь салон</h2>
+        <p class="task">Записи из Telegram, с сайта и по телефону собираются в одном календаре. Владелец видит выручку и зарплату, администратор ведёт запись, мастер открывает только свой день.</p>
+        <ul>
+          <li>Календарь по мастерам: запись переносится мышью, занятое время не отдаётся дважды</li>
+          <li>Клиенты с историей визитов и список тех, кто давно не был</li>
+          <li>Выручка по дням, услугам и мастерам, средний чек, неявки</li>
+          <li>Зарплата по проценту с отметкой о выплате</li>
+        </ul>
+        <div class="try"><a class="btn js-kab" href="/kabinet/" target="_blank" rel="noopener">Открыть демо кабинета</a></div>
+      </div>
+      <a class="cab-pic js-kab" href="/kabinet/" target="_blank" rel="noopener" aria-label="Открыть демо кабинета"><img src="/img/kabinet.webp" width="1400" height="945" alt="Календарь кабинета: записи четырёх мастеров на день" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
 <!-- ================= ИНТЕГРАЦИИ ================= -->
 <section id="integrations">
   <div class="wrap">
@@ -979,6 +1004,7 @@
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||!window.ym)return;
  if(a.classList.contains('js-contact'))ym(115196327,'reachGoal','contact_open');
  else if(/^mailto:|t\.me\/|max\.ru|kwork\.ru|vk\.com|vk\.ru|wa\.me/.test(a.href||'')&&!a.classList.contains('js-bot'))ym(115196327,'reachGoal','contact_click');
+ if(a.classList.contains('js-kab'))ym(115196327,'reachGoal','kabinet_open');
  if(a.classList.contains('js-bot'))ym(115196327,'reachGoal','demo_bot');});
 </script>
 </body>
