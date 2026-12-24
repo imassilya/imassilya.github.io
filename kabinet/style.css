@@ -1,6 +1,6 @@
 @font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(manrope-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(manrope-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+20BD,U+2190-2193,U+2212}
-:root{color-scheme:only light!important;--ink:#241d30;--mute:#50465d;--line:#ded6e7;--bg:#fff;--soft:#f3eef8;--deep:#33264a;--lav:#6b5494;--mark:#c9b8e6;--sun:#ffd166;--bad:#a8322d;--ok:#1f6b4a;--hour:68px}
+:root{color-scheme:only light!important;--ink:#241d30;--mute:#50465d;--line:#ded6e7;--bg:#fff;--soft:#f3eef8;--deep:#33264a;--lav:#6b5494;--mark:#c9b8e6;--sun:#ffd166;--bad:#a8322d;--ok:#1f6b4a;--hour:76px}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif}
 h1,h2,h3,p{margin:0}h1{font-size:30px;line-height:1.15;letter-spacing:-.02em;font-weight:700}h2{font-size:20px;line-height:1.25;font-weight:700}
@@ -18,7 +18,7 @@ input,select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px sol
 header{background:var(--deep);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}header .brand{padding:0 12px}
 nav{display:grid;gap:4px}nav button{background:none;border:0;color:#e6def2;text-align:left;padding:9px 12px}nav button:hover{background:#47375f}nav button[aria-current]{background:#fff;color:var(--deep)}
 .who{margin-top:auto;display:grid;gap:4px;font-size:14px}.who span{padding:0 12px 4px;color:#d8cee8}.who button{background:none;border:0;color:#fff;text-align:left;padding:8px 12px;font-size:14px}.who button:hover{background:#47375f}
-main{padding:26px clamp(16px,2.6vw,36px) 48px;max-width:1300px;width:100%}main:focus{outline:0}
+main{padding:26px clamp(16px,2.6vw,36px) 48px;max-width:1300px;width:100%}main:focus,main:focus-visible{outline:0;box-shadow:none}
 .top{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-bottom:18px}.top h1{margin-right:auto}.seg{display:flex;gap:0}.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0}.seg [aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
 .sum{color:var(--mute);margin:-8px 0 16px}
 /* календарь */
@@ -61,3 +61,7 @@ nav{position:fixed;inset:auto 0 0;background:var(--deep);display:flex;z-index:10
 .key{gap:10px 24px;margin-top:16px;font-size:16px;font-weight:600;color:var(--ink)}.key span{display:inline-flex;align-items:center}.key .tip{font-weight:400;flex-basis:100%}
 .key i{width:26px;height:20px;border-radius:5px;margin-right:9px;display:inline-grid;place-items:center;font:800 13px/1 Manrope,sans-serif}
 .k-b{background:#ffd95e}.k-c{background:#7355ab}.k-d{background:#9fdcb8;color:#0c3522}.k-n{background:#f2938b;color:#430d0a}
+/* аккуратные карточки: одинаковые отступы, короткие в одну строку */
+.v{left:5px;right:5px;padding:0}.v span{inset:6px 10px auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v b{margin-bottom:1px}
+.v.short span{inset:0 10px;display:flex;align-items:center}.v.short b{margin:0;flex:1}.v.done span,.v.noshow span{right:28px}
+.v.done::after,.v.noshow::after{top:5px;right:9px}.v.short.done::after,.v.short.noshow::after{top:50%;transform:translateY(-50%);line-height:1}
