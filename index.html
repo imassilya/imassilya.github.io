@@ -978,7 +978,7 @@
 <script>
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||!window.ym)return;
  if(a.classList.contains('js-contact'))ym(115196327,'reachGoal','contact_open');
- else if(/t\.me\/|max\.ru|kwork\.ru|vk\.com|vk\.ru|wa\.me/.test(a.href||'')&&!a.classList.contains('js-bot'))ym(115196327,'reachGoal','contact_click');
+ else if(/^mailto:|t\.me\/|max\.ru|kwork\.ru|vk\.com|vk\.ru|wa\.me/.test(a.href||'')&&!a.classList.contains('js-bot'))ym(115196327,'reachGoal','contact_click');
  if(a.classList.contains('js-bot'))ym(115196327,'reachGoal','demo_bot');});
 </script>
 </body>
