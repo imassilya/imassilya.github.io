@@ -65,3 +65,8 @@ nav{position:fixed;inset:auto 0 0;background:var(--deep);display:flex;z-index:10
 .v{left:5px;right:5px;padding:0}.v span{inset:6px 10px auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v b{margin-bottom:1px}
 .v.short span{inset:0 10px;display:flex;align-items:center}.v.short b{margin:0;flex:1}.v.done span,.v.noshow span{right:28px}
 .v.done::after,.v.noshow::after{top:5px;right:9px}.v.short.done::after,.v.short.noshow::after{top:50%;transform:translateY(-50%);line-height:1}
+/* зарплата */
+.led td{padding:8px 0}.led .tot td{border-bottom:0;border-top:2px solid var(--deep);font-size:18px}.link.small{font-size:14px;font-weight:500}.pay td:first-child{max-width:320px}.pay .link.small{color:var(--mute);white-space:normal}
+dialog:has(#rf){width:min(620px,calc(100vw - 24px))}dialog fieldset.by{display:block;border:0;margin:0;padding:0}.by legend{font-size:14px;color:var(--mute);padding:0 0 4px}.rb{display:grid;grid-template-columns:1.1fr 136px 84px 1.5fr;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}.rb .ex{text-align:right;grid-column:4}
+dialog label.ck{display:flex;gap:9px;align-items:center;font-size:16px;color:var(--ink);min-height:38px}label.ck input{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--lav)}dialog label>.small{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.rb{grid-template-columns:1fr 1fr}.rb>span:first-child{grid-column:1/-1;font-weight:600}.rb .ex{grid-column:1/-1;text-align:left}.kpi{grid-template-columns:1fr 1fr}}
