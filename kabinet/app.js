@@ -32,7 +32,7 @@ function draw(){if(!ui.role)return;$('#nav').innerHTML=ROLES[ui.role].tabs.map(t
 
 /* ---------- календарь ---------- */
 const phone=matchMedia('(max-width:860px)');phone.onchange=draw;
-function cal(){const d=ui.date,own=ui.role==='master',all=own?[ms('olga')]:S.staff,list=phone.matches&&!own?[ms(ui.mid)]:all,H=68;
+function cal(){const d=ui.date,own=ui.role==='master',all=own?[ms('olga')]:S.staff,list=phone.matches&&!own?[ms(ui.mid)]:all,H=76;
  const vs=S.visits.filter(v=>v.date===d&&all.some(m=>m.id===v.mid)),wait=vs.filter(v=>v.status==='booked').length;
  const sum=vs.filter(v=>v.status!=='noshow').reduce((a,v)=>a+v.price,0);
  const y=t=>(t-OPEN)/60*H;
@@ -40,7 +40,7 @@ function cal(){const d=ui.date,own=ui.role==='master',all=own?[ms('olga')]:S.sta
  +`<p class="sum">${vs.length?pl(vs.length,'запись','записи','записей')+(wait?`, не подтверждены: ${wait}`:'')+(ui.role==='owner'?`, ожидаемая выручка ${rub(sum)}`:''):'Записей пока нет'}</p>`
  +(phone.matches&&!own?`<div class="chips">${S.staff.map(m=>`<button data-m="${m.id}" aria-pressed="${m.id===ui.mid}">${m.name}</button>`).join('')}</div>`:'')
  +`<div class="cal" style="grid-template-columns:56px repeat(${list.length},minmax(0,1fr))"><div class="h"></div>${list.map(m=>`<div class="h"><b>${m.name}</b><span>${m.job}</span></div>`).join('')}
- <div class="col t">${[...Array(10)].map((_,i)=>`<span style="top:${i*H}px">${hm(OPEN+i*60)}</span>`).join('')}</div>${list.map(m=>works(m.id,d)?`<div class="col" data-m="${m.id}">${own?'':slots(m.id,d,30).map(t=>`<button class="slot" data-t="${t}" style="top:${y(t)}px" aria-label="Записать к мастеру ${m.name} на ${hm(t)}">${hm(t)}</button>`).join('')}${vs.filter(v=>v.mid===m.id).map(v=>`<button class="v ${v.status} ${v.id===ui.fresh?'new':''}" data-v="${v.id}" style="top:${y(v.start)+1}px;height:${v.dur/60*H-3}px"><span><b>${v.dur<60?hm(v.start)+' ':''}${esc(cl(v.cid).name)}</b>${v.dur<60?'':hm(v.start)+'–'+hm(v.start+v.dur)+'<br>'+esc(sv(v.sid).name)}</span></button>`).join('')}${d===today()&&nowMin()>OPEN&&nowMin()<CLOSE?`<div class="now" style="top:${y(nowMin())}px"></div>`:''}</div>`:`<div class="col off"><p>Выходной</p></div>`).join('')}</div>
+ <div class="col t">${[...Array(10)].map((_,i)=>`<span style="top:${i*H}px">${hm(OPEN+i*60)}</span>`).join('')}</div>${list.map(m=>works(m.id,d)?`<div class="col" data-m="${m.id}">${own?'':slots(m.id,d,30).map(t=>`<button class="slot" data-t="${t}" style="top:${y(t)}px" aria-label="Записать к мастеру ${m.name} на ${hm(t)}">${hm(t)}</button>`).join('')}${vs.filter(v=>v.mid===m.id).map(v=>`<button class="v ${v.dur<60?'short':''} ${v.status} ${v.id===ui.fresh?'new':''}" data-v="${v.id}" style="top:${y(v.start)+2}px;height:${v.dur/60*H-5}px"><span><b>${v.dur<60?hm(v.start)+' ':''}${esc(cl(v.cid).name)}</b>${v.dur<60?'':hm(v.start)+'–'+hm(v.start+v.dur)+'<br>'+esc(sv(v.sid).name)}</span></button>`).join('')}${d===today()&&nowMin()>OPEN&&nowMin()<CLOSE?`<div class="now" style="top:${y(nowMin())}px"></div>`:''}</div>`:`<div class="col off"><p>Выходной</p></div>`).join('')}</div>
  <div class="key"><span><i class="k-b"></i>Не подтверждена</span><span><i class="k-c"></i>Подтверждена</span><span><i class="k-d">✓</i>Оплачена</span><span><i class="k-n">✕</i>Не пришёл</span>${own||phone.matches?'':'<span class="tip">Запись можно перетащить на другое время или к другому мастеру</span>'}</div>`;
  $$('[data-d]').forEach(b=>b.onclick=()=>{const n=+b.dataset.d;ui.date=n?add(d,n):today();draw()});$$('.chips button').forEach(b=>b.onclick=()=>{ui.mid=b.dataset.m;draw()});
  $$('.slot').forEach(b=>b.onclick=()=>form({mid:b.parentNode.dataset.m,start:+b.dataset.t,date:d}));
@@ -50,7 +50,7 @@ function dragger(b,H){const v=S.visits.find(x=>x.id===+b.dataset.v);if(v.status=
  b.onpointerdown=e=>{if(e.pointerType!=='mouse'||e.button)return;const y0=e.clientY,x0=e.clientX,t0=b.offsetTop;let on=false,to=null;
   const mv=k=>{if(!on&&Math.hypot(k.clientX-x0,k.clientY-y0)<6)return;on=true;b.classList.add('drag');b.style.pointerEvents='none';
    const c=document.elementFromPoint(k.clientX,k.clientY)?.closest('.col[data-m]');if(c&&c!==b.parentNode)c.append(b);const m=b.parentNode.dataset.m;
-   const t=Math.max(OPEN,Math.min(CLOSE-v.dur,OPEN+Math.round((t0+k.clientY-y0)/H*2)*30));b.style.top=(t-OPEN)/60*H+1+'px';const ok=ms(m).does.includes(v.sid)&&can(m,v.date,t,v.dur,v.id);b.classList.toggle('no',!ok);to={m,t,ok};
+   const t=Math.max(OPEN,Math.min(CLOSE-v.dur,OPEN+Math.round((t0+k.clientY-y0)/H*2)*30));b.style.top=(t-OPEN)/60*H+2+'px';const ok=ms(m).does.includes(v.sid)&&can(m,v.date,t,v.dur,v.id);b.classList.toggle('no',!ok);to={m,t,ok};
    const l=b.firstChild.childNodes[1];if(l&&l.nodeType===3)l.data=hm(t)+'–'+hm(t+v.dur)};
   const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(!on)return;b.moved=1;
    if(to&&(to.m!==v.mid||to.t!==v.start)){if(to.ok)change(()=>{const x=S.visits.find(q=>q.id===v.id);x.mid=to.m;x.start=to.t},`${cl(v.cid).name}: ${hm(to.t)}, ${ms(to.m).name}. Клиенту уйдёт сообщение`);else{draw();toast(ms(to.m).does.includes(v.sid)?'Это время занято или уже прошло':ms(to.m).name+' не делает эту услугу')}}else draw()};
