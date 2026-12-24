@@ -267,6 +267,20 @@
   .contact .lead { margin: 20px auto 36px; color: rgba(255,255,255,.82); font-size: clamp(18px, 1.5vw, 21px); }
   .contact .mail-text { margin: 22px 0 0; color: rgba(255,255,255,.7); font-size: 15px; user-select: all; }
   .contact .actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .ask { max-width: 640px; margin: 0 auto; text-align: left; display: grid; gap: 16px; background: rgba(12,13,16,.86); border-radius: 24px; padding: clamp(20px, 4vw, 36px); }
+  .ask[hidden] { display: none; }
+  .ask .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .ask label { font-size: 15px; color: rgba(255,255,255,.82); display: block; }
+  .ask input:not([type=checkbox]), .ask textarea { display: block; width: 100%; margin-top: 6px; font: 400 17px/1.4 var(--font); color: #fff; background: #1a1c20;
+    border: 1px solid rgba(255,255,255,.34); border-radius: 12px; padding: 12px 14px; }
+  .ask textarea { resize: vertical; min-height: 110px; } .ask ::placeholder { color: rgba(255,255,255,.55); }
+  .ask input:focus-visible, .ask textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .ask [aria-invalid=true] { border-color: #ff9a80; }
+  .ask .agree { display: flex; gap: 12px; align-items: flex-start; padding: 6px 0; cursor: pointer; } .ask .agree input { width: 22px; height: 22px; margin: 1px 0 0; flex: none; accent-color: #2aabee; }
+  .ask .agree a { color: inherit; } .ask .trap { position: absolute; left: -9999px; }
+  .ask .err { margin: 0; color: #ffb3a0; font-size: 16px; } .ask .btn { justify-content: center; background: #0f7fba; } .ask .btn:hover { background: #0c6c9f; } .ask .btn:disabled { opacity: .6; }
+  .contact .done { font-size: 24px; font-weight: 600; color: #fff; margin: 0; } .contact .or { margin: 32px 0 16px; color: rgba(255,255,255,.8); }
+  @media (max-width: 560px) { .ask .two { grid-template-columns: 1fr; } }
   footer { padding: 28px 0 40px; color: var(--muted); font-size: 13.5px; }
   footer .wrap { display: flex; gap: 20px; justify-content: space-between; flex-wrap: wrap; }
 
@@ -777,6 +791,19 @@
   <div class="wrap">
     <h2>Расскажите, что нужно автоматизировать</h2>
     <p class="lead">Меня зовут Илья Имасс, проекты веду сам. Отвечу в течение дня: предложу решение, срок и цену. Если подойдёт готовый бот из портфолио — адаптирую его под вас быстрее и дешевле.</p>
+    <form class="ask ym-hide-content" id="ask" hidden novalidate>
+      <div class="two">
+        <label>Как вас зовут<input class="ym-disable-keys" name="name" maxlength="80" autocomplete="name" required></label>
+        <label>Телефон, почта или ник<input class="ym-disable-keys" name="contact" maxlength="120" required></label>
+      </div>
+      <label>Что нужно сделать<textarea class="ym-disable-keys" name="task" rows="4" maxlength="2500" placeholder="Например: запись в салон, три мастера"></textarea></label>
+      <label class="trap" aria-hidden="true">Не заполняйте<input name="site" tabindex="-1" autocomplete="off"></label>
+      <label class="agree"><input type="checkbox" name="agree" required><span>Даю <a href="/soglasie/" target="_blank">согласие на обработку персональных данных</a></span></label>
+      <p class="err" role="alert" hidden></p>
+      <button class="btn" type="submit">Отправить заявку</button>
+    </form>
+    <p class="done" id="askdone" role="status" tabindex="-1" hidden>Заявка у меня. Отвечу в течение дня.</p>
+    <p class="or" id="askor" hidden>Или напишите сами</p>
     <div class="actions">
       <a class="btn js-tg hidden" target="_blank" rel="noopener">Написать в Telegram</a>
       <a class="btn vk js-vk hidden" target="_blank" rel="noopener">Написать ВКонтакте</a>
@@ -828,6 +855,37 @@
     im.addEventListener("error", off);
     im.addEventListener("load", () => im.classList.remove("off"));
   });
+
+  /* ===== Форма заявки: видна, только когда сервер готов её принять ===== */
+  (() => {
+    const URL_ = "https://bots.imass.ru/forma/", f = document.getElementById("ask"), err = f.querySelector(".err"), btn = f.querySelector("button");
+    const el = f.elements, sect = document.getElementById("contact");
+    const check = () => fetch(URL_, { cache: "no-store" }).then((r) => { if (r.ok) { f.hidden = false; document.getElementById("askor").hidden = false; } }).catch(() => {});
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); check(); } }, { rootMargin: "1500px" }); io.observe(sect);
+    } else check();
+    const fail = (text, field) => { err.textContent = text; err.hidden = false; if (field) { field.setAttribute("aria-invalid", "true"); field.focus(); } };
+    f.addEventListener("input", (e) => { e.target.removeAttribute("aria-invalid"); err.hidden = true; });
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (btn.disabled) return;
+      if (!el.name.value.trim()) return fail("Напишите, как к вам обращаться.", el.name);
+      if (el.contact.value.trim().length < 4) return fail("Оставьте телефон, почту или ник, чтобы я мог ответить.", el.contact);
+      if (!el.agree.checked) return fail("Поставьте галочку согласия, без неё я не могу принять заявку.", el.agree);
+      btn.disabled = true; btn.textContent = "Отправляю…";
+      const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
+      try {
+        const r = await fetch(URL_, { method: "POST", signal: stop.signal, headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: el.name.value, contact: el.contact.value, task: el.task.value, site: el.site.value, agree: true }) });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok && d.ok) {
+          f.hidden = true; const ok = document.getElementById("askdone"); ok.hidden = false; ok.focus();
+          if (window.ym) ym(115196327, "reachGoal", "form_sent");
+        } else fail(d.error || "Заявка не отправилась. Попробуйте ещё раз через минуту или напишите в мессенджер ниже.");
+      } catch (x) { fail("Нет связи с сервером. Текст на месте: попробуйте ещё раз или напишите в мессенджер ниже."); }
+      clearTimeout(timer); btn.disabled = false; btn.textContent = "Отправить заявку";
+    });
+  })();
 
   /* ===== Даты в примере записи всегда ближайшие ===== */
   (() => {
