@@ -1,6 +1,6 @@
 @font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(manrope-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(manrope-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+20BD,U+2190-2193,U+2212}
-:root{color-scheme:only light!important;--ink:#241d30;--mute:#675d74;--line:#ded6e7;--bg:#fff;--soft:#f3eef8;--deep:#33264a;--lav:#6b5494;--mark:#c9b8e6;--sun:#ffd166;--bad:#a8322d;--ok:#1f6b4a;--hour:68px}
+:root{color-scheme:only light!important;--ink:#241d30;--mute:#50465d;--line:#ded6e7;--bg:#fff;--soft:#f3eef8;--deep:#33264a;--lav:#6b5494;--mark:#c9b8e6;--sun:#ffd166;--bad:#a8322d;--ok:#1f6b4a;--hour:68px}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif}
 h1,h2,h3,p{margin:0}h1{font-size:30px;line-height:1.15;letter-spacing:-.02em;font-weight:700}h2{font-size:20px;line-height:1.25;font-weight:700}
@@ -51,3 +51,13 @@ dialog{background:#fff;border:0;border-radius:14px;padding:24px;width:min(480px,
 nav{position:fixed;inset:auto 0 0;background:var(--deep);display:flex;z-index:10;padding:6px;gap:2px}nav button{flex:1;text-align:center;padding:6px 2px;font-size:13px}main{padding:18px 14px 32px}.top h1{width:100%;font-size:26px}.two{grid-template-columns:minmax(0,1fr)}.kpi{grid-template-columns:repeat(3,auto);padding:18px}.kpi div:first-child{grid-column:1/-1}.kpi b{font-size:20px}#toast{bottom:84px}.cal .h{position:static}}
 @media(max-width:600px){.roles{grid-template-columns:1fr}.roles button{padding:14px 18px}.hide{display:none}td,th{padding:9px 6px;font-size:14px}.chart small.odd{display:none}.top>button,.seg{flex:1 1 auto}.seg button{flex:1 0 auto;padding:9px 10px}}
 @media(prefers-reduced-motion:no-preference){.v.new{animation:p .7s 3}@keyframes p{50%{outline-color:transparent}}}
+/* статусы записей: цвет и знак */
+.v,.v.confirmed{background:#7355ab;color:#fff}.v:hover,.v.confirmed:hover{background:#5f4396}
+.v.booked{background:#ffd95e;color:#2b2200;box-shadow:none}.v.booked:hover{background:#f7c832}
+.v.done{background:#9fdcb8;color:#0c3522}.v.done:hover{background:#83cda1}
+.v.noshow{background:#f2938b;color:#430d0a}.v.noshow:hover{background:#ea7a71}
+.v.done span,.v.noshow span{right:26px}.v.done::after,.v.noshow::after{content:"✓";position:absolute;top:3px;right:8px;font-size:15px;font-weight:800;line-height:1.3}.v.noshow::after{content:"✕"}
+.v.no{background:#fff!important;color:#a8322d!important;box-shadow:inset 0 0 0 3px #a8322d!important}.v.new{outline-color:#241d30}
+.key{gap:10px 24px;margin-top:16px;font-size:16px;font-weight:600;color:var(--ink)}.key span{display:inline-flex;align-items:center}.key .tip{font-weight:400;flex-basis:100%}
+.key i{width:26px;height:20px;border-radius:5px;margin-right:9px;display:inline-grid;place-items:center;font:800 13px/1 Manrope,sans-serif}
+.k-b{background:#ffd95e}.k-c{background:#7355ab}.k-d{background:#9fdcb8;color:#0c3522}.k-n{background:#f2938b;color:#430d0a}
