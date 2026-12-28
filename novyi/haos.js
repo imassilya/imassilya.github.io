@@ -35,7 +35,7 @@ const geo=new T.PlaneGeometry(1.5,1,14,6),VS=`uniform float uB,uP;varying vec2 v
 const N=72,it=[],F=new T.Color('#0b0b0d');
 for(let i=0;i<N;i++){const k=i%4,m=new T.Mesh(geo,new T.ShaderMaterial({side:2,vertexShader:VS,fragmentShader:FS,uniforms:{a:{value:A[i%14]},b:{value:B[k][Math.floor(i/4)%3]},uB:{value:1},uP:{value:rnd(i)*6},uF:{value:F},uD:{value:0},uO:{value:0}}}));m.frustumCulled=false;sc.add(m);
  it.push({m,k,j:Math.floor(i/4),far:i%3===0,a:rnd(i)*6.283,r:rnd(i+.4),z:rnd(i+.7),sp:(.5+rnd(i+7))*(rnd(i+9)>.5?1:-1),s:.95+rnd(i+5)*.75,rx:(rnd(i+11)-.5)*1.5,ry:(rnd(i+12)-.5)*1.5,rz:(rnd(i+13)-.5)*1.7,d:rnd(i+17),ox:0,oy:0})}
-let w=0,h=0,mob=false,VW=1,VH=1;const size=()=>{w=cv.clientWidth;h=cv.clientHeight;mob=w<821;R.setPixelRatio(Math.min(devicePixelRatio,mob?1.6:1.75));R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();VH=2*20*TAN;VW=VH*cam.aspect};size();addEventListener('resize',size);
+let Q=1,w=0,h=0,mob=false,VW=1,VH=1;const size=()=>{w=cv.clientWidth;h=cv.clientHeight;mob=w<821;R.setPixelRatio(Math.min(devicePixelRatio,1.6)*Q);R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();VH=2*20*TAN;VW=VH*cam.aspect};size();addEventListener('resize',size);
 let p=0,first=true,mx=0,my=0,t0=0;const q1=new T.Quaternion,q2=new T.Quaternion,e=new T.Euler,P0=new T.Vector3,P1=new T.Vector3,dotEl=document.getElementById('tochka'),dark=new T.Color('#0b0b0d'),light=new T.Color('#f3f1ec');
 function draw(t){if(!t0)t0=t;const T0=t*.001;p+=((window.HP||0)-p)*(first||calm?1:.14);first=false;mx+=((window.MX||0)-mx)*.06;my+=((window.MY||0)-my)*.06;
  const intro=calm?1:1-Math.pow(1-clamp((t-t0)/1500,0,1),4);F.copy(dark).lerp(light,S(.2,.34,p));
@@ -50,4 +50,5 @@ function draw(t){if(!t0)t0=t;const T0=t*.001;p+=((window.HP||0)-p)*(first||calm?
   /* точка: всё сжимается в неё */if(c>0){const an=(1-c)*(2.4+o.d)*(o.k%2?1:-1),lx=o.m.position.x-dx,ly=o.m.position.y-dy,q=(1-c);o.m.position.set(dx+(lx*Math.cos(an*c)-ly*Math.sin(an*c))*q,dy+(lx*Math.sin(an*c)+ly*Math.cos(an*c))*q,Math.sin(c*Math.PI)*2.5);o.m.rotateZ(c*5*(o.d-.5));s*=1-c*.96}
   if(c>.985)land++;o.m.visible=c<.985;o.m.scale.setScalar(s*(k<.01?intro:1));u.uB.value=(1-k)*(.8+.5*Math.sin(T0*.8+o.a));u.uO.value=k;const dm=act>=0&&o.k!==act&&k>.95&&c<.02?.72:0;u.uD.value+=(dm-u.uD.value)*(calm?1:.14)}
  cam.position.x=mx*.5*(1-S(.1,.3,p));cam.position.y=-my*.35*(1-S(.1,.3,p));cam.lookAt(0,0,0);R.render(sc,cam);window.onHaos&&window.onHaos(p,land/N)}
-const loop=t=>{if(!window.HOLD&&window.H_ON!==false)draw(t);requestAnimationFrame(loop)};requestAnimationFrame(loop);window.__h=(x,t=4000)=>{window.HP=x;first=true;t0=1;draw(t)};document.documentElement.classList.add('ok3d')}
+/* если устройство не успевает, снижаем чёткость, а не скорость */
+let lt=0,av=16,cn=0;const loop=t=>{if(!window.HOLD&&window.H_ON!==false){draw(t);const d=t-lt;if(d<200){av+=(d-av)*.05;if(++cn>60&&av>23&&Q>.5){Q-=.2;cn=0;av=16;size()}}}lt=t;requestAnimationFrame(loop)};requestAnimationFrame(loop);window.__h=(x,t=4000)=>{window.HP=x;first=true;t0=1;draw(t)};document.documentElement.classList.add('ok3d')}
