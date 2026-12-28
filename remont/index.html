@@ -62,7 +62,7 @@
   .tape .mark{position:absolute;top:0;bottom:0;width:3px;background:var(--blue);pointer-events:none}
   .tape:focus-within{outline:3px solid #fff;outline-offset:3px}
   .total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(255,255,255,.18);margin-top:22px;padding-top:18px}
-  .total b{font:700 clamp(26px,3vw,36px)/1 var(--display)}
+  .total b{font:700 clamp(26px,3vw,36px)/1 var(--display);white-space:nowrap}
   .total small{color:rgba(255,255,255,.6);font-size:14px}
   .calc .btn{width:100%;margin-top:20px}
 
@@ -111,12 +111,13 @@
 
   @media (max-width:900px){
     nav.links{display:none}
-    .hero-grid,.order-grid{grid-template-columns:1fr}
+    .hero-grid,.order-grid{grid-template-columns:minmax(0,1fr)}
     .steps ol{grid-template-columns:1fr 1fr;gap:28px 20px}
     .facts{grid-template-columns:1fr}
     .estimate .row{grid-template-columns:1fr auto}
     .estimate .row span{grid-column:1/-1;grid-row:2}
   }
+  @media (max-width:480px){.calc{padding-left:18px;padding-right:18px}.calc .seg{grid-template-columns:1fr}}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
