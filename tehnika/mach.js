@@ -96,10 +96,10 @@ window.__pose=pose;const loop=t=>{if(!window.HOLD&&(first||window.DIG_ON!==false
 
 /* ================= 2. АВТОКРАН И ДОМ ================= */
 const B=stage('lift',30);
-if(B){const{sc,cam}=B;const FL=8,FH=3,BX=-9.5;{const c=B.sun.shadow.camera;c.left=-26;c.right=22;c.top=34;c.bottom=-12;c.far=130}B.sun.position.set(-26,46,34);B.sun.target.position.set(-3,10,0);
+if(B){const{sc,cam}=B;const FL=8,FH=2.8,BX=-9.5;{const c=B.sun.shadow.camera;c.left=-32;c.right=26;c.top=44;c.bottom=-18;c.far=150}B.sun.position.set(-26,46,34);B.sun.target.position.set(-3,10,0);
 const gr=mesh(new T.PlaneGeometry(400,400).rotateX(-Math.PI/2),std('#b98d5a',1),sc);gr.castShadow=false;
 /* шасси */
-const tr=new T.Group;sc.add(tr);tr.position.set(4.5,0,2.2);
+const tr=new T.Group;sc.add(tr);tr.position.set(6.4,0,11.5);
 mesh(box(11.4,.5,1.5,.05),M.k,tr,.6,1.15,0);mesh(box(8.2,.3,2.5,.05),M.y,tr,-.7,1.52,0);
 for(const x of[4.9,2.9,-2.3,-3.8])for(const z of[-1,1]){mesh(cyl(.56,.42,36),M.r,tr,x,.56,z);mesh(cyl(.3,.46),M.y,tr,x,.56,z);mesh(cyl(.13,.5),M.k,tr,x,.56,z)}
 {const s=new T.Shape([[4.1,.95],[6.55,.95],[6.6,1.6],[6.35,2.75],[6.1,2.9],[4.1,2.9]].map(q=>new T.Vector2(...q)));mesh(prof(s,2.5,.07),M.y,tr);mesh(prof([[4.75,1.9],[6.3,1.9],[6.12,2.66],[4.75,2.66]],2.58,.01),M.g,tr);mesh(box(.12,.75,2.1,.02),M.g,tr,6.42,2.25,0).rotation.z=.2;mesh(box(.2,.35,2.5,.05),M.k,tr,6.6,1.02,0);for(const z of[-.9,.9])mesh(box(.08,.18,.36,.02),M.w,tr,6.68,1.42,z)}
@@ -111,23 +111,23 @@ const piv=new T.Group;up.add(piv);piv.position.set(-1.1,1.35,0);const SEC=[],SL=
 const head=new T.Group;SEC[4].add(head);head.position.set(SL,0,0);mesh(cyl(.3,.34),M.k,head,.1,-.1,0);const lr=(()=>{const g=new T.Group,a=new T.CylinderGeometry(.19,.19,1,18);a.translate(0,.5,0);const b=mesh(a,M.k,g),c=mesh(a,M.s,g);c.scale.set(.62,1,.62);up.add(g);const q=V(),u=V(0,1,0);return(s,e)=>{q.copy(e).sub(s);const d=q.length();g.position.copy(s);g.quaternion.setFromUnitVectors(u,q.normalize());b.scale.y=2.4;c.scale.y=d}})();
 /* трос, крюк, плита */
 const rope=mesh(new T.CylinderGeometry(.035,.035,1,8),M.k,sc),hook=new T.Group;sc.add(hook);mesh(box(.42,.62,.3,.06),M.y,hook,0,0,0);mesh(new T.TorusGeometry(.17,.055,10,24,4.4),M.k,hook,0,-.5,0).rotation.z=2;
-const slab=box(9.4,.32,7,.03),sl=mesh(slab,M.c,sc),sg=[0,1,2,3].map(()=>mesh(new T.CylinderGeometry(.022,.022,1,6),M.k,sc));
+const slab=box(9.4,.32,7,.03),panel=box(3.1,.32,7,.03),side=box(3.14,.32,7,.03),sl=mesh(panel,M.c,sc),sg=[0,1,2,3].map(()=>mesh(new T.CylinderGeometry(.022,.022,1,6),M.k,sc));
 /* дом */
-const floors=[];for(let f=0;f<FL;f++){const g=new T.Group;g.position.set(BX,f*FH,0);for(const x of[-4,-1.35,1.35,4])for(const z of[-3,3])mesh(box(.42,FH-.3,.42,.02),M.c,g,x,(FH-.3)/2,z);const wl=mesh(box(.3,FH-.3,3.4,.02),M.c,g,0,(FH-.3)/2,-1);const gl=new T.Group;for(const x of[-2.68,0,2.68])mesh(box(2.2,FH-.5,.08,.01),M.g,gl,x,(FH-.3)/2,3);g.add(gl);const s=mesh(slab,M.c,g,0,FH-.16,0);g.userData={s,gl};sc.add(g);floors.push(g)}
+const floors=[];for(let f=0;f<FL;f++){const g=new T.Group;g.position.set(BX,f*FH,0);for(const x of[-4,-1.35,1.35,4])for(const z of[-3,3])mesh(box(.42,FH-.3,.42,.02),M.c,g,x,(FH-.3)/2,z);const wl=mesh(box(.3,FH-.3,3.4,.02),M.c,g,0,(FH-.3)/2,-1);const gl=new T.Group;for(const x of[-2.68,0,2.68])mesh(box(2.2,FH-.5,.08,.01),M.g,gl,x,(FH-.3)/2,3);g.add(gl);const s=mesh(panel,M.c,g,0,FH-.16,0),sd=[-1,1].map(k=>mesh(side,M.c,g,k*3.13,FH-.16,0));g.userData={s,gl,sd};sc.add(g);floors.push(g)}
 mesh(box(10,.3,7.6,.03),M.c,sc,BX,-.08,0);for(let i=0;i<FL-1;i++)0;
-const pile=[...Array(4)].map((_,i)=>mesh(slab,M.c,sc,BX,.2+i*.36,9));
-B.fit=()=>B.m?cam.setViewOffset(B.W,B.H,0,-B.H*.235,B.W,B.H):cam.setViewOffset(B.W,B.H,B.W*.15,0,B.W,B.H);B.fit();let q=0,first=true;const a=V(),b=V(),d=V(),ux=V(1,0,0);
+const pile=[...Array(4)].map((_,i)=>mesh(panel,M.c,sc,BX,.2+i*.36,9));
+B.fit=()=>B.m?cam.setViewOffset(B.W,B.H,0,-B.H*.235,B.W,B.H):cam.setViewOffset(B.W,B.H,B.W*.15,0,B.W,B.H);B.fit();let q=0,first=true,first0=true,HM=9;const a=V(),b=V(),d=V(),ux=V(1,0,0);
 function draw(t){q+=((window.UP||0)-q)*(first||calm?1:.12);first=false;const e=S(.03,.94,q)*0+clamp((q-.05)/.86,0,1)*FL,n=Math.min(FL-1,Math.floor(e)),u=e>=FL?1:e-n,put=S(.78,.9,u),fin=e>=FL;
- floors.forEach((g,i)=>{const built=i<n||(i===n&&(fin||u>.0));g.visible=i<n||fin||i===n;const gy=i<n||fin?1:S(0,.3,u);g.children.forEach(c=>{if(c.isMesh&&c!==g.userData.s)c.scale.y=Math.max(.001,gy),c.position.y=(FH-.3)/2*gy});g.userData.s.visible=i<n||fin;g.userData.gl.visible=i<n-1||fin;});
+ floors.forEach((g,i)=>{const built=i<n||(i===n&&(fin||u>.0));g.visible=i<n||fin||i===n;const gy=i<n||fin?1:S(0,.3,u);g.children.forEach(c=>{if(c.isMesh&&c!==g.userData.s&&!g.userData.sd.includes(c))c.scale.y=Math.max(.001,gy),c.position.y=(FH-.3)/2*gy});g.userData.s.visible=i<n||fin;{const w=i<n||fin?1:S(.22,.46,u);g.userData.sd.forEach((c,k)=>{c.visible=w>.01;c.scale.x=Math.max(.01,w);c.position.x=(k?1:-1)*(4.7-1.57*w)})}g.userData.gl.visible=i<n-1||fin;});
  const top=(n+1)*FH-.16,y0=1.7,lift=S(.08,.6,u),over=S(.56,.78,u);let sx=BX,sy=mix(mix(y0,top+1.6,lift),top,put),sz=mix(9,0,over);if(fin){sy=top+2.4+S(0,.06,q-.94)*1.5;sz=0}else if(u>.9){sy=top+S(.9,1,u)*1.6}
  sl.visible=!fin&&u<=.9;sl.position.set(sx,sy,sz);pile.forEach((o,i)=>o.visible=!fin);
  const hy=sl.visible?sy+2.3:sy+2.2+(fin?0:0),bz=u>.9&&!fin?mix(0,9,S(.9,1,u)):sz;const sway=calm?0:Math.sin(t*.0011)*.12;hook.position.set(sx+sway,hy,sl.visible?sz:bz);
- const H=Math.max(hy+2.6,(n+(over>0?1:.6))*FH+6);a.set(sx,H,hook.position.z);/* носок стрелы */
+ /* стрела проходит выше ближнего угла дома */const lev=fin?FL:n+S(0,.3,u),H=Math.max(hy+2.6,sy+5.2,3+(lev*FH+1.5-3)/.655);HM=first0||calm?H:mix(HM,H,H>HM?.3:.12);first0=false;a.set(sx,H,hook.position.z);/* носок стрелы */
  tr.updateMatrixWorld(true);b.copy(a).sub(tr.position).sub(up.position);const yaw=Math.atan2(-b.z,b.x);up.rotation.y=yaw;const R=Math.hypot(b.x,b.z)+1.1,h=b.y-1.35,L=Math.hypot(R,h),an=Math.atan2(h,R);piv.rotation.z=an;const ext=clamp((L-SL)/4,.3,SL-.7);SEC.forEach((g,i)=>g.position.x=i*ext);
  lr(d.set(.7,.7,0).clone(),V(-1.1+Math.cos(an)*4.2+Math.sin(an)*.4,1.35+Math.sin(an)*4.2-Math.cos(an)*.4,0));
  rope.position.set((a.x+hook.position.x)/2,(H+hy)/2,hook.position.z);rope.scale.y=H-hy;rope.rotation.z=Math.atan2(a.x-hook.position.x,H-hy)*-1;
- sg.forEach((g,i)=>{g.visible=sl.visible;if(!g.visible)return;const x=sx+(i%2?3.6:-3.6),z=sz+(i<2?2.6:-2.6),A1=V(x,sy+.1,z),B1=V(hook.position.x,hy-.5,hook.position.z);d.copy(B1).sub(A1);g.scale.y=d.length();g.position.copy(A1).add(B1).multiplyScalar(.5);g.quaternion.setFromUnitVectors(V(0,1,0),d.normalize())});
- const cy=mix(B.m?4.6:8.5,top*.55+(B.m?3:4),S(0,B.m?.2:.6,q)),D=B.m?mix(62,108,S(.1,1,q)):Math.max(mix(44,56,S(.1,1,q)),mix(56,78,S(.1,1,q))/cam.aspect);cam.position.set(B.m?4:9+(window.MX||0)*1.2,cy*.5+3,D);cam.lookAt(B.m?-3.6:-8.5,cy,0);B.R.render(sc,cam);window.onFloor&&window.onFloor(fin?FL:n+(u>.88?1:0),H)}
-const loop=t=>{if(!window.HOLD&&(first||window.UP_ON))draw(t);requestAnimationFrame(loop)};requestAnimationFrame(loop);window.__up=x=>{window.UP=x;first=true;draw(0)}}
+ sg.forEach((g,i)=>{g.visible=sl.visible;if(!g.visible)return;const x=sx+(i%2?1.2:-1.2),z=sz+(i<2?2.6:-2.6),A1=V(x,sy+.1,z),B1=V(hook.position.x,hy-.5,hook.position.z);d.copy(B1).sub(A1);g.scale.y=d.length();g.position.copy(A1).add(B1).multiplyScalar(.5);g.quaternion.setFromUnitVectors(V(0,1,0),d.normalize())});
+ const K=Math.max(HM,B.m?20:22),cy=K*.46,D0=Math.max((K+2.5-cy)/.268,(cy+2)/.268+13),D=B.m?D0*1.8:Math.max(D0,58/cam.aspect);cam.position.set(B.m?1:2+(window.MX||0)*1.5,cy+2.5,D);cam.lookAt(B.m?-2.5:-4,cy,0);B.R.render(sc,cam);window.onFloor&&window.onFloor(fin?FL:n+(u>.88?1:0),H)}
+const loop=t=>{if(!window.HOLD&&(first||window.UP_ON))draw(t);requestAnimationFrame(loop)};requestAnimationFrame(loop);window.__clr=()=>{/* зазор между стрелой и верхом дома */const p0=piv.getWorldPosition(V()),p1=head.getWorldPosition(V()),top=Math.max(...floors.filter(g=>g.visible).map(g=>g.position.y+FH*(g.children[0].scale.y)));let m=99;for(let i=0;i<=400;i++){const c=p0.clone().lerp(p1,i/400);if(Math.abs(c.x-BX)<4.9&&Math.abs(c.z)<3.7)m=Math.min(m,c.y-top)}return m};window.__up=x=>{window.UP=x;first=first0=true;draw(0)}}
 
 export{T,M,mesh,prof,box,cyl,sky,A,B};if(A){A.root=A.sc.children.find(o=>o.isGroup)}if(B){B.tr=B.sc.children.find(o=>o.isGroup)}
