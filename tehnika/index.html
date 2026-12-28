@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Большое плечо — аренда строительной техники (демо-сайт)</title>
+<meta name="description" content="Демо-сайт вымышленной компании: аренда строительной техники с машинистом, цены за час и смену, расчёт с доставкой.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#b9d9ea">
+<link rel="icon" href="icon.svg"><link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" href="fonts/sofia-sans-extra-condensed-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head><body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top" id="top"><a class="logo" href="#top" aria-label="Большое плечо, наверх"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M41 40 32 14 14 9 11 26"/><path class="f" d="M4 26h14l-2 10-9 2z"/></svg><span>Большое плечо</span></a>
+<nav aria-label="Разделы"><a href="#park">Техника</a><a href="#vysota">Высота</a><a href="#raschet">Расчёт</a><a href="#usloviya">Условия</a></nav>
+<a class="btn" href="#zayavka">Оставить заявку</a>
+<button class="burger" aria-expanded="false" aria-controls="mm" aria-label="Меню"><i></i><i></i></button></header>
+<div class="mm" id="mm" hidden><nav aria-label="Меню"><a href="#park">Техника</a><a href="#vysota">Высота</a><a href="#raschet">Расчёт</a><a href="#usloviya">Условия</a><a href="#zayavka">Заявка</a></nav></div>
+<main id="main">
+
+<section class="hero" id="hero" data-tone="sky"><div class="pin">
+  <div class="hd"><h1><span>Копнём</span> <span>глубже</span></h1></div>
+  <canvas id="dig" aria-hidden="true"></canvas>
+  <div class="intro"><p>Аренда строительной техники с машинистом: Краснодар и 150 км вокруг. От 1 500 ₽ за час, топливо уже в цене.</p><div class="acts"><a class="btn" href="#park">Выбрать машину</a><a class="btn line" href="#raschet">Посчитать аренду</a></div></div>
+  <span class="dm">1 м</span><span class="dm">2 м</span><span class="dm">3 м</span>
+  <div class="depth" id="depth"><b id="dn">0,0 м</b><div class="ds"><div><h2>Вода и кабель</h2><p>Узкая траншея до метра. Справится мини-экскаватор, 1 600 ₽ за час.</p></div><div><h2>Фундамент и септик</h2><p>Два метра берёт экскаватор-погрузчик, 2 000 ₽ за час.</p></div><div><h2>Подвал или бассейн</h2><p>Здесь нужен гусеничный экскаватор на 21 тонну, 2 500 ₽ за час.</p></div></div></div>
+</div></section>
+
+<section class="park" id="park" data-tone="soil"><div class="wrap"><div class="phead"><h2>Девять машин<br>с машинистами</h2><div class="fl" role="group" aria-label="Что нужно сделать"><button aria-pressed="true" data-g="">Все</button><button aria-pressed="false" data-g="k">Копать</button><button aria-pressed="false" data-g="p">Поднимать</button><button aria-pressed="false" data-g="v">Возить</button><button aria-pressed="false" data-g="r">Ровнять</button></div></div>
+<div class="grid" id="grid"></div></div></section>
+
+<section class="up" id="vysota" data-tone="sky"><div class="pin"><canvas id="lift" aria-hidden="true"></canvas>
+  <div class="utxt"><h2>И поднимем выше</h2><p class="fl-n"><b id="fn">1</b><span>этаж</span></p><div class="us"><div><h3>Крыша частного дома</h3><p>Автовышка на 22 метра, 1 500 ₽ за час. В люльке помещаются двое с инструментом.</p></div><div><h3>Фасад, окна, вывески</h3><p>Всё ещё хватает автовышки. Выше седьмого этажа она уже не достаёт.</p></div><div><h3>Плиты, балки, оборудование</h3><p>Автокран на 25 тонн со стрелой 31 метр, 2 000 ₽ за час.</p></div></div></div>
+</div></section>
+
+<section class="calc" id="raschet" data-tone="sand"><div class="wrap"><h2>Сколько это стоит</h2>
+  <div class="cg"><div class="cl"><fieldset><legend>Машина</legend><div class="chips" id="chips"></div></fieldset>
+   <label class="rg"><span>Сколько смен <b id="so">1 смена</b></span><input type="range" id="sm" min="1" max="30" value="1"></label></div>
+   <div class="tot" aria-live="polite"><p class="odo" id="odo" role="text"></p><ul id="bill"></ul><a class="btn" href="#zayavka">Отправить этот расчёт</a></div></div></div>
+  <div class="road"><div class="car" id="car"><img id="carimg" src="tral.webp" width="1500" height="403" alt=""></div><div class="asph"><i></i></div><div class="wrap kmr"><label class="rg"><span>Сколько до объекта <b id="ko">20 км</b></span><input type="range" id="km" min="0" max="150" step="5" value="20"></label><div class="kms" aria-hidden="true"><span>База</span><span>50 км</span><span>100 км</span><span>150 км</span></div></div></div>
+</section>
+
+<section class="flat" id="usloviya" data-tone="asph"><div class="pin"><h2 id="flat" aria-label="Цена без ям"></h2><div class="ln"><img id="rol" src="katok.webp" width="1500" height="798" alt=""></div>
+ <div class="wrap terms"><div><h3>Всё внутри</h3><p>В часе уже есть машинист, топливо и обслуживание. Отдельно только доставка, её видно в расчёте.</p></div><div><h3>Сломалась, заменим</h3><p>Привозим другую машину за свой счёт. Простой по нашей вине вы не оплачиваете.</p></div><div><h3>Документы сразу</h3><p>Договор, путевой лист и акт. Работаем с компаниями по счёту и с частными заказчиками.</p></div></div></div></section>
+
+<section class="ask" id="zayavka" data-tone="yel"><div class="wrap ag"><form id="f" novalidate><h2>Когда выезжаем?</h2><p class="pick" id="pick"></p>
+ <label>Что нужно сделать<textarea id="f-t" rows="2" placeholder="Котлован под дом 10 на 12, глубина 2 метра"></textarea></label>
+ <div class="two"><label>Дата<input type="date" id="f-d"></label><label>Имя<input id="f-n" autocomplete="given-name"></label></div>
+ <label>Телефон<input id="f-p" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></label>
+ <label class="agree"><input type="checkbox" id="f-a"><span>Согласен на обработку персональных данных</span></label>
+ <p class="err" id="er" role="alert"></p><button class="btn big">Отправить заявку</button></form>
+ <div class="done" id="done" hidden tabindex="-1"><h2 id="dt"></h2><p id="dp"></p><button class="btn line" id="again">Изменить заявку</button></div>
+ <figure><img src="https://images.unsplash.com/photo-1583024011792-b165975b52f5?auto=format&fit=crop&w=1300&q=78" alt="Экскаватор в поле на закате" loading="lazy"></figure></div></section>
+</main>
+<footer data-tone="asph"><div class="wrap"><div><b>+7 (900) 000-00-00</b><span>Каждый день с 7:00 до 21:00</span></div><div><b>info@example.com</b><span>Краснодар, ул. Примерная, 31</span></div><div class="fd"><span>Демо-сайт: компания, машины и цены вымышлены, порядок цен взят с рынка Краснодара. Фото: Unsplash.</span><a href="https://imass.ru/">Сайт сделал imass</a></div></div></footer>
+<script src="lib/lenis.min.js"></script><script src="app.js?v=1"></script><script type="module" src="mach.js?v=1"></script>
+</body></html>
