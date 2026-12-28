@@ -41,7 +41,7 @@ const top=$('.top'),hero=$('#hero'),up=$('#vysota'),flat=$('#usloviya'),dp=$('#d
 window.onDepth=(d,p)=>{$('#dn').textContent=d.toFixed(1).replace('.',',')+NB+'м';const on=p>.075&&p<(innerWidth<821?.985:.93);dp.classList.toggle('on',on);const i=d<1.15?0:d<2.25?1:2;if(i!==di){di=i;ds.forEach((e,k)=>e.classList.toggle('on',k===i))}};
 window.onFloor=n=>{$('#fn').textContent=Math.max(1,n);const i=n<3?0:n<7?1:2;if(i!==ui){ui=i;us.forEach((e,k)=>e.classList.toggle('on',k===i))}};window.onDepth(0,0);window.onFloor(1);
 function frame(){const v=innerHeight,y=scrollY;const pr=s=>{const r=s.getBoundingClientRect();return[cl(-r.top/(r.height-v)),r]};
- {const[q,r]=pr(hero);window.DIG=q;window.DIG_ON=r.bottom>0;hero.style.setProperty('--h',cl(q/.12).toFixed(3))}
+ {let[q,r]=pr(hero);if(window.NO3D)q=0;window.DIG=q;window.DIG_ON=r.bottom>0;hero.style.setProperty('--h',cl(q/.12).toFixed(3))}
  {const[q,r]=pr(up);window.UP=q;window.UP_ON=r.top<v&&r.bottom>0;up.style.setProperty('--cut',(9*(1-cl((v-r.top)/v))).toFixed(2)+'vw')}
  cards.forEach(c=>{const r=c.getBoundingClientRect();if(!c.hidden&&r.top<v*.9)c.classList.add('in');if(!calm&&r.top<v&&r.bottom>0)c.style.setProperty('--y',cl((v-r.top)/(v+r.height)).toFixed(3))});
  {const[q]=pr(flat),W=innerWidth,w=rol.clientWidth||300,k=calm?1:cl(q/.72),x=-w+k*(W+w*1.05);rol.style.setProperty('--x',x.toFixed(1)+'px');const f=x+w*.8;lt.forEach(e=>{const r=e.offsetLeft+e.offsetWidth/2;e.style.setProperty('--k',cl((r-f)/(W*.05)).toFixed(2))});tm.forEach((e,i)=>e.style.setProperty('--o',calm?1:cl((k-.18-i*.24)/.2).toFixed(2)))}
