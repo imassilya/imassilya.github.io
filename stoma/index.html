@@ -6,17 +6,17 @@
 <link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preload" href="fonts/noto-serif-display-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 </head><body>
 <a class="skip" href="#main">К содержанию</a>
 <header class="top" id="top">
   <a class="logo" href="#top" aria-label="Белый час, наверх"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19.5"/><path d="M22 2.500A19.500 19.500 0 1 1 2.500 22" /><path d="M22 11v11l7 5"/></svg><span>Белый час</span></a>
-  <nav aria-label="Разделы"><a href="#uslugi">Услуги</a><a href="#implant">Имплантация</a><a href="#vizit">Первый визит</a><a href="#ceny">Цены</a><a href="#klinika">Клиника</a></nav>
+  <nav aria-label="Разделы"><a href="#uslugi">Услуги</a><a href="#implant">Имплантация</a><a href="#vizit">Первый визит</a><a href="#vrachi">Врачи</a><a href="#ceny">Цены</a><a href="#klinika">Клиника</a></nav>
   <a class="btn light" href="#zapis">Записаться</a>
   <button class="burger" aria-expanded="false" aria-controls="mm" aria-label="Меню"><i></i><i></i></button>
 </header>
-<div class="mm" id="mm" hidden><nav aria-label="Меню"><a href="#uslugi">Услуги</a><a href="#implant">Имплантация</a><a href="#vizit">Первый визит</a><a href="#ceny">Цены</a><a href="#klinika">Клиника</a><a href="#zapis">Записаться</a></nav></div>
+<div class="mm" id="mm" hidden><nav aria-label="Меню"><a href="#uslugi">Услуги</a><a href="#implant">Имплантация</a><a href="#vizit">Первый визит</a><a href="#vrachi">Врачи</a><a href="#ceny">Цены</a><a href="#klinika">Клиника</a><a href="#zapis">Записаться</a></nav></div>
 <main id="main">
 
 <section class="hero" data-p="hero"><div class="pin">
@@ -59,19 +59,21 @@
   <div class="rtxt wrap"><h2>Тише, чем вы ожидаете</h2><p>Большие окна, мягкий свет, двери не пропускают звук. Инструменты вскрываем при вас.</p></div></div></section>
 <section class="duo wrap"><figure class="par"><img src="https://images.unsplash.com/photo-1606811842243-af7e16970c1f?auto=format&fit=crop&w=1300&q=78" alt="Врач разговаривает с пациенткой в кресле" loading="lazy"></figure><div class="dtx"><h2 class="rise">Сначала разговор, потом инструменты</h2><p>Если вы боитесь, скажите об этом в первую минуту. Договоримся о знаке рукой: вы его показываете, и врач сразу останавливается.</p><p>Лечим под микроскопом и с местной анестезией. Если нужна седация, её проводит анестезиолог.</p></div></section>
 
+<section class="docs" id="vrachi"><div class="wrap dhead"><h2 class="rise">Врача можно выбрать</h2><p>Он ведёт вас от первого снимка до последнего осмотра и зовёт коллег, когда нужен другой специалист.</p></div><div class="dl" id="dl" tabindex="0" role="group" aria-label="Врачи клиники"></div></section>
+
 <section class="price" id="ceny"><div class="wrap"><div class="pt"><h2 class="rise">Цены</h2><p>Стоимость называем до начала лечения и записываем в план. Она не меняется по ходу работы.</p></div><div class="rows" id="rows"></div></div></section>
 
 <section class="book" id="zapis"><div class="wrap"><form id="f" novalidate>
   <h2 class="sr">Запись на приём</h2>
-  <p class="sent">Запишите меня на <span class="sel"><select id="b-s" aria-label="Услуга"></select></span> <span class="nw"><span class="sel"><select id="b-d" aria-label="День"></select></span></span> <span class="nw">к <span class="sel"><select id="b-t" aria-label="Время"></select>.</span></span> Меня зовут <input id="b-n" aria-label="Имя" autocomplete="given-name" placeholder="имя">, мой телефон <input id="b-p" aria-label="Телефон" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00">.</p>
+  <p class="sent">Запишите меня на <span class="sel"><select id="b-s" aria-label="Услуга"></select></span> <span class="nw">к <span class="sel"><select id="b-v" aria-label="Врач"></select></span></span> <span class="nw"><span class="sel"><select id="b-d" aria-label="День"></select></span></span> <span class="nw">к <span class="sel"><select id="b-t" aria-label="Время"></select>.</span></span> Меня зовут <input id="b-n" aria-label="Имя" autocomplete="given-name" placeholder="имя">, мой телефон <input id="b-p" aria-label="Телефон" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00">.</p>
   <label class="agree"><input type="checkbox" id="b-a"><span>Согласен на обработку персональных данных</span></label>
   <p class="err" id="er" role="alert"></p>
   <button class="btn light big">Записаться</button>
 </form>
-<div class="done" id="done" hidden tabindex="-1"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" pathLength="1"/><path d="M38 62l15 15 30-33" pathLength="1"/></svg><h2 id="dt"></h2><p>Администратор позвонит за день до приёма. Это демо-сайт, поэтому запись никуда не отправлена.</p><button class="link" id="again">Изменить запись</button></div></div></section>
+<div class="done" id="done" hidden tabindex="-1"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" pathLength="1"/><path d="M38 62l15 15 30-33" pathLength="1"/></svg><h2 id="dt"></h2><p><span id="dv"></span>Администратор позвонит за день до приёма. Это демо-сайт, поэтому запись никуда не отправлена.</p><button class="link" id="again">Изменить запись</button></div></div></section>
 </main>
 <footer><div class="wrap fgrid"><div><b>Краснодар, ул. Примерная, 7</b><span>пн–сб, 9:00–21:00</span></div><div><b>+7 (900) 000-00-00</b><span>info@example.com</span></div><div class="fdemo"><span>Демо-сайт: клиника, врачи и цены вымышлены. Фото: Unsplash.</span><a href="https://imass.ru/">Сайт сделал imass</a></div></div>
 <div class="fname" aria-hidden="true">Белый час</div>
 <p class="warn">Имеются противопоказания. Необходима консультация специалиста.</p></footer>
-<script src="lib/lenis.min.js"></script><script src="app.js?v=3"></script><script type="module" src="tooth.js?v=3"></script>
+<script src="lib/lenis.min.js"></script><script src="app.js?v=4"></script><script type="module" src="tooth.js?v=4"></script>
 </body></html>
