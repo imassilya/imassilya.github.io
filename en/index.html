@@ -19,7 +19,7 @@
 
 <title>Telegram bots, websites and automation for small business | imass</title>
 <meta name="description" content="Telegram bots for bookings, requests and sales from €30. Websites from €115. Connected to your CRM and Google Sheets. Turnkey, with launch and support.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230b0b0c%22/%3E%3Cg%20transform%3D%22translate%289.6%209.6%29%20scale%28.7%29%22%20fill%3D%22none%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2211%22%20r%3D%227%22%20fill%3D%22%232aabee%22/%3E%3Crect%20x%3D%226%22%20y%3D%2222%22%20width%3D%2212%22%20height%3D%2237%22%20rx%3D%226%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2222%22%20width%3D%2214%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2232%22%20width%3D%2222%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2242%22%20width%3D%2228%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2252%22%20width%3D%2234%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22%232aabee%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="canonical" href="https://imass.ru/en/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="imass">
@@ -387,6 +387,8 @@
   .site:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; border-radius: 10px; }
   .sites .note { color: var(--muted); font-size: 15px; margin: 36px 0 0; }
   @media (max-width: 900px) { .site-list { grid-template-columns: minmax(0, 1fr); } }
+  .sv { color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(255,255,255,.35); } .sv:hover { text-decoration-color: currentColor; }
+  .usl { display: flex; flex-wrap: wrap; gap: 8px 26px; } .usl a { color: var(--text); }
 </style>
 <!--alt--><link rel="alternate" hreflang="ru" href="https://imass.ru/"><link rel="alternate" hreflang="sr-Latn" href="https://imass.ru/sr/"><link rel="alternate" hreflang="en" href="https://imass.ru/en/"><link rel="alternate" hreflang="x-default" href="https://imass.ru/en/"><style>.lang{position:relative;flex:none}.lang summary{list-style:none;cursor:pointer;color:#fff;font-size:15px;padding:10px 4px;display:flex;align-items:center;gap:6px}.lang summary::-webkit-details-marker{display:none}.lang summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}.lang[open] summary::after{transform:translateY(2px) rotate(225deg)}.lang div{position:absolute;right:0;top:100%;min-width:132px;background:#16171a;border-radius:12px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.6);z-index:40}.lang div a{display:block;padding:10px 12px;border-radius:8px;color:#fff;text-decoration:none;font-size:15px;line-height:1.3}.lang div a:hover,.lang div a:focus-visible{background:#2a2c31}.lang div a[aria-current]{color:#6ab3f3}.lang summary:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}details.lang{border:0;margin:0;padding:0}.top .back{margin-left:auto;margin-right:20px}nav .btn{white-space:nowrap}@media(max-width:480px){nav .bar{gap:10px}nav .btn{padding:8px 14px}}@media(max-width:374px){nav a.l.keep{display:none}}</style><!--/alt--></head>
 <body>
@@ -737,6 +739,7 @@ Choose a day:</div>
     <h2>Beyond Telegram</h2>
     <p class="lead">The same scenarios work in other channels too, and some of the routine can be removed without any messenger.</p>
     <div class="feat">
+      <div><b>MAX bot</b><p>Bookings, requests and answers in the Russian messenger MAX. I can build a new bot or move yours from Telegram and keep one shared client base.</p></div>
       <div><b>VK bot</b><p>Requests, bookings and answers to common questions in your VK community messages. A good fit if your clients are Russian-speaking and write to you on VK.</p></div>
       <div><b>VK mini app</b><p>A menu, catalogue or booking with a neat interface inside VK. The order goes straight to a manager in community messages or in Telegram.</p></div>
       <div><b>Website chat</b><p>A window on the website collects the client’s name, phone and task and passes the request to a manager in Telegram or the CRM.</p></div>
@@ -823,7 +826,7 @@ Choose a day:</div>
 </section>
 
 <footer>
-  <div class="wrap"><span>imass. Routine stops here. </span><span>The companies in the examples are fictional, these are portfolio demos. The bot features are real and work as described.</span><span>Ilya Imass, self-employed (Russia), tax number (INN) 230113132436. <a href="/en/privacy/">Privacy</a></span><span>Photos: Unsplash</span></div>
+  <div class="wrap"><!--sv--><span class="usl"><a href="/en/audit/">Booking calculator</a></span><!--/sv--><span>imass. Routine stops here. </span><span>The companies in the examples are fictional, these are portfolio demos. The bot features are real and work as described.</span><span>Ilya Imass, self-employed (Russia), tax number (INN) 230113132436. <a href="/en/privacy/">Privacy</a></span><span>Photos: Unsplash</span></div>
 </footer>
 
 <script>

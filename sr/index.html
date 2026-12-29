@@ -19,7 +19,7 @@
 
 <title>Telegram botovi, sajtovi i automatizacija za mala preduzeća | imass</title>
 <meta name="description" content="Telegram botovi za zakazivanje, upite i prodaju od 30 €. Sajtovi od 115 €. Povezivanje sa CRM-om i Google tabelama. Ključ u ruke, uz puštanje u rad.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230b0b0c%22/%3E%3Cg%20transform%3D%22translate%289.6%209.6%29%20scale%28.7%29%22%20fill%3D%22none%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2211%22%20r%3D%227%22%20fill%3D%22%232aabee%22/%3E%3Crect%20x%3D%226%22%20y%3D%2222%22%20width%3D%2212%22%20height%3D%2237%22%20rx%3D%226%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2222%22%20width%3D%2214%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2232%22%20width%3D%2222%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2242%22%20width%3D%2228%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2252%22%20width%3D%2234%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22%232aabee%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="canonical" href="https://imass.ru/sr/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="imass">
@@ -387,6 +387,8 @@
   .site:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; border-radius: 10px; }
   .sites .note { color: var(--muted); font-size: 15px; margin: 36px 0 0; }
   @media (max-width: 900px) { .site-list { grid-template-columns: minmax(0, 1fr); } }
+  .sv { color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(255,255,255,.35); } .sv:hover { text-decoration-color: currentColor; }
+  .usl { display: flex; flex-wrap: wrap; gap: 8px 26px; } .usl a { color: var(--text); }
 </style>
 <!--alt--><link rel="alternate" hreflang="ru" href="https://imass.ru/"><link rel="alternate" hreflang="sr-Latn" href="https://imass.ru/sr/"><link rel="alternate" hreflang="en" href="https://imass.ru/en/"><link rel="alternate" hreflang="x-default" href="https://imass.ru/en/"><style>.lang{position:relative;flex:none}.lang summary{list-style:none;cursor:pointer;color:#fff;font-size:15px;padding:10px 4px;display:flex;align-items:center;gap:6px}.lang summary::-webkit-details-marker{display:none}.lang summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}.lang[open] summary::after{transform:translateY(2px) rotate(225deg)}.lang div{position:absolute;right:0;top:100%;min-width:132px;background:#16171a;border-radius:12px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.6);z-index:40}.lang div a{display:block;padding:10px 12px;border-radius:8px;color:#fff;text-decoration:none;font-size:15px;line-height:1.3}.lang div a:hover,.lang div a:focus-visible{background:#2a2c31}.lang div a[aria-current]{color:#6ab3f3}.lang summary:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}details.lang{border:0;margin:0;padding:0}.top .back{margin-left:auto;margin-right:20px}nav .btn{white-space:nowrap}@media(max-width:480px){nav .bar{gap:10px}nav .btn{padding:8px 14px}}@media(max-width:374px){nav a.l.keep{display:none}}</style><!--/alt--></head>
 <body>
@@ -737,6 +739,7 @@ Izaberite dan:</div>
     <h2>Ne samo Telegram</h2>
     <p class="lead">Isti scenariji rade i na drugim kanalima, a deo rutine može da se ukloni i bez mesindžera.</p>
     <div class="feat">
+      <div><b>MAX bot</b><p>Zakazivanje, upiti i odgovori u ruskom mesindžeru MAX. Pravim novog bota ili prenosim vašeg iz Telegrama, a baza klijenata ostaje zajednička.</p></div>
       <div><b>VK bot</b><p>Upiti, zakazivanje i odgovori na česta pitanja u porukama VK zajednice. Pogodno ako vam klijenti iz Rusije pišu preko mreže VK.</p></div>
       <div><b>VK mini aplikacija</b><p>Meni, katalog ili zakazivanje sa lepim interfejsom unutar mreže VK. Porudžbina odmah stiže menadžeru u poruke zajednice ili u Telegram.</p></div>
       <div><b>Čet na sajtu</b><p>Prozor na sajtu prikuplja ime, telefon i zadatak klijenta i odmah prosleđuje upit menadžeru u Telegram ili CRM.</p></div>
@@ -755,13 +758,13 @@ Izaberite dan:</div>
     <table class="price-table">
       <thead><tr><th>Rešenje</th><th>Šta je uključeno</th><th>Rok</th><th>Cena</th></tr></thead>
       <tbody>
-        <tr><td><b>Onlajn zakazivanje</b></td><td>Usluge, slobodni termini, podsetnici, otkazivanje, raspored za recepciju</td><td>od 2 dana</td><td>od 35 €</td></tr>
-        <tr><td><b>Prijem upita</b></td><td>Upitnik, statusi, obaveštenja za menadžere, Google tabela, izvoz u Excel</td><td>od 2 dana</td><td>od 30 €</td></tr>
-        <tr><td><b>Prodavnica u Telegramu</b></td><td>Katalog sa slikama, korpa, dostava i preuzimanje, statusi, upravljanje proizvodima</td><td>od 4 dana</td><td>od 55 €</td></tr>
+        <tr><td><b><a class="sv" href="/sr/zakazivanje-termina/">Onlajn zakazivanje</a></b></td><td>Usluge, slobodni termini, podsetnici, otkazivanje, raspored za recepciju</td><td>od 2 dana</td><td>od 35 €</td></tr>
+        <tr><td><b><a class="sv" href="/sr/telegram-bot/">Prijem upita</a></b></td><td>Upitnik, statusi, obaveštenja za menadžere, Google tabela, izvoz u Excel</td><td>od 2 dana</td><td>od 30 €</td></tr>
+        <tr><td><b><a class="sv" href="/sr/telegram-bot/">Prodavnica u Telegramu</a></b></td><td>Katalog sa slikama, korpa, dostava i preuzimanje, statusi, upravljanje proizvodima</td><td>od 4 dana</td><td>od 55 €</td></tr>
         <tr><td><b>Plaćena pretplata</b></td><td>Paketi, plaćanje zvezdicama, pristup kanalu, podsetnici, automatsko uklanjanje, podrška</td><td>od 3 dana</td><td>od 45 €</td></tr>
         <tr><td><b>Mini App</b></td><td>Aplikacija unutar Telegrama: meni, katalog ili zakazivanje sa lepim interfejsom</td><td>od 7 dana</td><td>od 80 €</td></tr>
         <tr><td><b>MAX bot</b></td><td>Novi bot u ruskom mesindžeru MAX ili prenos vašeg Telegram bota: zakazivanje, upiti, obaveštenja</td><td>od 3 dana</td><td>od 45 €</td></tr>
-        <tr><td><b>Sajt za prijem upita</b></td><td>Jednostrani sajt sa kog vam upiti odmah stižu u Telegram</td><td>od 3 dana</td><td>od 115 €</td></tr>
+        <tr><td><b><a class="sv" href="/sr/izrada-sajta/">Sajt za prijem upita</a></b></td><td>Jednostrani sajt sa kog vam upiti odmah stižu u Telegram</td><td>od 3 dana</td><td>od 115 €</td></tr>
         <tr><td><b>Sajt + admin bot</b></td><td>Sajt sa cenama i akcijama koje vlasnik menja iz Telegrama, plus bot za zakazivanje ili upite</td><td>od 5 dana</td><td>od 170 €</td></tr>
         <tr><td><b>Panel za salon</b></td><td>Kalendar po majstorima, klijenti, prihod i plate, pristup za vlasnika, recepciju i majstore. Posle puštanja u rad 7 dana besplatnih ispravki</td><td>od 7 dana</td><td>od 230 €</td></tr>
         <tr><td><b>AI asistent</b></td><td>Odgovori iz vašeg cenovnika i usluga, zakazivanje, prosleđivanje pitanja čoveku</td><td>od 1 nedelje</td><td>od 170 €</td></tr>
@@ -823,7 +826,7 @@ Izaberite dan:</div>
 </section>
 
 <footer>
-  <div class="wrap"><span>imass. Stavljam tačku na rutinu. </span><span>Firme u primerima su izmišljene, ovo su demo projekti za portfolio. Funkcije botova su prave i rade kako je opisano.</span><span>Ilya Imass, samozaposleni, registrovan u Rusiji, poreski broj (INN) 230113132436. <a href="/sr/privacy/">Privatnost</a></span><span>Fotografije: Unsplash</span></div>
+  <div class="wrap"><!--sv--><span class="usl"><a href="/sr/izrada-sajta/">Izrada sajta</a><a href="/sr/telegram-bot/">Telegram botovi</a><a href="/sr/zakazivanje-termina/">Onlajn zakazivanje</a><a href="/sr/audit/">Obračun</a></span><!--/sv--><span>imass. Stavljam tačku na rutinu. </span><span>Firme u primerima su izmišljene, ovo su demo projekti za portfolio. Funkcije botova su prave i rade kako je opisano.</span><span>Ilya Imass, samozaposleni, registrovan u Rusiji, poreski broj (INN) 230113132436. <a href="/sr/privacy/">Privatnost</a></span><span>Fotografije: Unsplash</span></div>
 </footer>
 
 <script>
