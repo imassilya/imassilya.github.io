@@ -36,7 +36,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preload" href="/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fonts/onest.css?v=2">
+<link rel="stylesheet" href="/fonts/onest.css?v=3">
 <style>
   /* ===== Токены: см. DESIGN.md ===== */
   :root {
@@ -412,7 +412,7 @@
   .sites .note { color: var(--muted); font-size: 15px; margin: 36px 0 0; }
   @media (max-width: 900px) { .site-list { grid-template-columns: minmax(0, 1fr); } }
 </style>
-</head>
+<!--alt--><link rel="alternate" hreflang="ru" href="https://imass.ru/"><link rel="alternate" hreflang="sr-Latn" href="https://imass.ru/sr/"><link rel="alternate" hreflang="en" href="https://imass.ru/en/"><link rel="alternate" hreflang="x-default" href="https://imass.ru/en/"><style>.lang{position:relative;flex:none}.lang summary{list-style:none;cursor:pointer;color:#fff;font-size:15px;padding:10px 4px;display:flex;align-items:center;gap:6px}.lang summary::-webkit-details-marker{display:none}.lang summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}.lang[open] summary::after{transform:translateY(2px) rotate(225deg)}.lang div{position:absolute;right:0;top:100%;min-width:132px;background:#16171a;border-radius:12px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.6);z-index:40}.lang div a{display:block;padding:10px 12px;border-radius:8px;color:#fff;text-decoration:none;font-size:15px;line-height:1.3}.lang div a:hover,.lang div a:focus-visible{background:#2a2c31}.lang div a[aria-current]{color:#6ab3f3}.lang summary:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}details.lang{border:0;margin:0;padding:0}.top .back{margin-left:auto;margin-right:20px}nav .btn{white-space:nowrap}@media(max-width:480px){nav .bar{gap:10px}nav .btn{padding:8px 14px}}@media(max-width:374px){nav a.l.keep{display:none}}</style><!--/alt--></head>
 <body>
 <script>document.documentElement.classList.add("js")</script>
 
@@ -425,7 +425,7 @@
     <a class="l" href="#more">Не только Telegram</a>
     <a class="l keep" href="#prices">Цены</a>
     <a class="l" href="#how">Как работаю</a>
-    <a class="btn js-contact" href="#contact">Написать</a>
+    <!--lang--><details class="lang"><summary aria-label="Язык: Русский">RU</summary><div><a href="/" hreflang="ru" lang="ru" aria-current="true">Русский</a><a href="/sr/" hreflang="sr-Latn" lang="sr-Latn">Srpski</a><a href="/en/" hreflang="en" lang="en">English</a></div></details><!--/lang--><a class="btn js-contact" href="#contact">Написать</a>
   </div>
 </nav>
 
@@ -1036,5 +1036,5 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a|
  if(a.classList.contains('js-kab'))ym(115196327,'reachGoal','kabinet_open');
  if(a.classList.contains('js-bot'))ym(115196327,'reachGoal','demo_bot');});
 </script>
-</body>
+<!--cl--><script>document.addEventListener("click",e=>document.querySelectorAll(".lang[open]").forEach(d=>d.contains(e.target)||(d.open=false)));document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".lang[open]").forEach(d=>{d.open=false;d.firstElementChild.focus()})})</script><!--/cl--></body>
 </html>
