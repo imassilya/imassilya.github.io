@@ -910,6 +910,8 @@
 
   /* ===== Форма заявки: видна, только когда сервер готов её принять ===== */
   (() => {
+    const FORM_ON = false;   // форма скрыта 29.12.2026: сервер заявок не в России. Вернуть: true
+    if (!FORM_ON) return;
     const URL_ = "https://bots.imass.ru/forma/", f = document.getElementById("ask"), err = f.querySelector(".err"), btn = f.querySelector("button");
     const el = f.elements, sect = document.getElementById("contact");
     const check = () => fetch(URL_, { cache: "no-store" }).then((r) => { if (r.ok) { f.hidden = false; document.getElementById("askor").hidden = false; } }).catch(() => {});
