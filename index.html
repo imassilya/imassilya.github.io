@@ -309,6 +309,18 @@
   .card .pic { box-shadow: 0 30px 60px -25px color-mix(in srgb, var(--c) 60%, transparent); }
 
 
+  /* ===== Бот-витрина ===== */
+  .case.vit { border-top: 0; background: radial-gradient(45% 50% at 80% 45%, rgba(42,171,238,.20), transparent 70%), #000; }
+  .vit .task { max-width: 46ch; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; text-decoration: none; font-size: 16px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.28); }
+  .chips a:hover { background: var(--tg-out); box-shadow: none; }
+  .vit .try { margin-top: 26px; } .vit .nb { color: var(--muted); font-size: 15px; margin: 16px 0 0; max-width: 44ch; }
+  .vt { background: var(--tg-bg); border-radius: 22px; padding: 22px; max-width: 440px; width: 100%; justify-self: center; display: grid; gap: 6px; font-size: 16px; line-height: 1.45; }
+  .vt .in { background: var(--tg-in); border-radius: 14px; padding: 12px 15px; } .vt .in:not(:first-child) { margin-top: 12px; }
+  .vt .own { background: var(--staff); } .vt small { display: block; color: var(--tg-link); font-size: 14px; margin-bottom: 5px; } .vt .own small { color: #f0c674; }
+  .vt .kb { display: flex; gap: 6px; max-width: none; margin: 0; } .vt .kb span { flex: 1; text-align: center; background: var(--tg-key); color: #fff; border-radius: 9px; padding: 9px 6px; font-size: 15px; }
+
   /* ===== Кейс: сайт + бот-админка ===== */
   .case { border-top: 1px solid var(--line); background:
       radial-gradient(40% 45% at 85% 40%, rgba(236,143,184,.16), transparent 70%), #000; }
@@ -459,7 +471,7 @@
     <p class="slogan">Ставлю точку в рутине<span class="sdot" aria-hidden="true"></span></p>
     <p>Боты и сайты, которые записывают клиентов, принимают заявки и заказы, берут оплату и напоминают о визите.</p>
     <div class="actions">
-      <a class="btn" href="#bots">Посмотреть ботов</a>
+      <a class="btn js-bot" href="https://t.me/imass_sborka_bot" target="_blank" rel="noopener">Собрать своего бота</a>
       <a class="btn ghost" href="#sites">Посмотреть сайты</a>
       <a class="btn ghost js-contact" href="#contact">Обсудить задачу</a>
     </div>
@@ -481,8 +493,31 @@
       <a class="js-kwork hidden" target="_blank" rel="noopener">Kwork</a>
     </div>
   </div>
-  <a class="scroll-hint" href="#intro">Листайте вниз</a>
+  <a class="scroll-hint" href="#sobrat">Листайте вниз</a>
 </header>
+
+<!--vit-->
+<section class="case vit" id="sobrat">
+  <div class="wrap">
+    <div class="cab-grid">
+      <div class="info">
+        <h2>Соберите своего бота за минуту</h2>
+        <p class="task">Выберите, чем занимаетесь, впишите название и цены. Бот сразу заговорит от имени вашего дела: сначала вы клиент, потом владелец, которому пришла заявка.</p>
+        <div class="chips"><a class="js-bot" href="https://t.me/imass_sborka_bot?start=salon" target="_blank" rel="noopener">Салон</a><a class="js-bot" href="https://t.me/imass_sborka_bot?start=cafe" target="_blank" rel="noopener">Кафе</a><a class="js-bot" href="https://t.me/imass_sborka_bot?start=auto" target="_blank" rel="noopener">Автосервис</a><a class="js-bot" href="https://t.me/imass_sborka_bot?start=repair" target="_blank" rel="noopener">Ремонт</a><a class="js-bot" href="https://t.me/imass_sborka_bot?start=flower" target="_blank" rel="noopener">Цветы</a><a class="js-bot" href="https://t.me/imass_sborka_bot?start=tutor" target="_blank" rel="noopener">Репетитор</a><a class="js-bot" href="https://t.me/imass_sborka_bot?start=tech" target="_blank" rel="noopener">Аренда техники</a><a class="js-bot" href="https://t.me/imass_sborka_bot?start=other" target="_blank" rel="noopener">Другое дело</a></div>
+        <div class="try"><a class="btn js-bot" href="https://t.me/imass_sborka_bot" target="_blank" rel="noopener">Собрать в Telegram</a></div>
+        <p class="nb">Бесплатно. Имя и телефон бот не спрашивает, ваш пример удалит через сутки.</p>
+      </div>
+      <div class="vt" role="img" aria-label="Переписка с ботом: клиент записался на маникюр, владелец получил уведомление">
+        <div class="in"><small>Вы клиент, Студия Анны</small>Маникюр<br>пятница, 10:00<br>2 000 ₽</div>
+        <div class="kb"><span>Записаться</span></div>
+        <div class="in own"><small>А это в ту же секунду приходит вам, владельцу</small><b>Новая запись</b><br>Маникюр, пятница, 10:00</div>
+        <div class="kb"><span>Подтвердить</span><span>Отклонить</span></div>
+        <div class="in"><small>Это сразу получает клиент</small>Запись подтверждена. Ждём вас! За день я напомню.</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!--/vit-->
 
 <!-- ================= ПЕРЕХОД ================= -->
 <section class="intro" id="intro">
